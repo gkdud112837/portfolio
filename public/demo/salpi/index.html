@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>살피 — 데모</title>
+<style>
+/* ============================================================
+   살피 데모 — 1120 x 700 뷰포트. 배포 사이트(1280 x 800)를 그대로 캡처한 화면을
+   유저플로우 순서로 이어 붙였다: 시세 대시보드 → 재료 상세 → 나의 가게(내일 준비 · 원가율)
+   → 원가율 → 영수증 읽기 · 고치기 · 저장 → 원가율 다시 계산 → 챗봇 질문 2개.
+   좌표는 캡처 기준(1280 x 800) 값에 0.875를 곱해 쓴다.
+   ============================================================ */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1120px; height: 700px; overflow: hidden; background: #f4f6f1; font-family: Pretendard, -apple-system, "Segoe UI", "Noto Sans KR", sans-serif; }
+.stage { position: absolute; inset: 0; overflow: hidden; }
+.screen { position: absolute; inset: 0; opacity: 0; transition: opacity .45s ease; overflow: hidden; background: #f4f6f1; }
+.screen.on { opacity: 1; z-index: 2; }
+.screen img { display: block; width: 1120px; }
+/* 긴 페이지는 위 메뉴(고정)를 따로 덮고, 본문만 아래로 스크롤한다 */
+.screen .rail { transition: transform 1.8s cubic-bezier(.45,0,.2,1); }
+.screen .head { position: absolute; left: 0; right: 0; top: 0; height: 56px; overflow: hidden; z-index: 3; box-shadow: 0 1px 0 #e9ece4; }
+
+/* 탭 하이라이트 */
+.tap { position: absolute; z-index: 40; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 999px; background: rgba(61,125,12,.36); opacity: 0; pointer-events: none; }
+.tap.go { animation: tap .65s ease-out; }
+@keyframes tap { 0% { opacity: 1; transform: scale(.35); } 100% { opacity: 0; transform: scale(1.5); } }
+
+/* 지금 보는 단계 */
+.step { position: absolute; left: 16px; bottom: 16px; z-index: 30; display: flex; align-items: center; gap: 8px; padding: 8px 14px 8px 8px; border-radius: 999px; background: rgba(16,21,34,.78); color: #fff; font-size: 13px; font-weight: 800; letter-spacing: -.01em; transition: opacity .3s ease; }
+.step i { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 999px; background: #8cc63f; color: #10220a; font-style: normal; font-size: 11.5px; font-weight: 950; }
+.step.hide { opacity: 0; }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <section class="screen" data-s="home"><img src="assets/home.jpg" alt="첫 화면 · 시세 대시보드"></section>
+  <section class="screen" data-s="dash"><img src="assets/dash.jpg" alt="야채별 4주 시세 · 7일 예측"></section>
+  <section class="screen" data-s="item">
+    <div class="rail"><img src="assets/item-full.jpg" alt="재료 상세 · 시세판 · 예측 이유"></div>
+    <div class="head"><img src="assets/item-full.jpg" alt=""></div>
+  </section>
+  <section class="screen" data-s="store">
+    <div class="rail"><img src="assets/store-full.jpg" alt="나의 가게 · 내일 준비 · 메뉴별 원가율"></div>
+    <div class="head"><img src="assets/store-full.jpg" alt=""></div>
+  </section>
+  <section class="screen" data-s="costb"><img src="assets/cost-before.jpg" alt="지금 메뉴별 원가율"></section>
+  <section class="screen" data-s="rstart"><img src="assets/r-start.jpg" alt="영수증 분석 · 예시 영수증"></section>
+  <section class="screen" data-s="rread"><img src="assets/r-reading.jpg" alt="살피가 영수증을 읽는 중"></section>
+  <section class="screen" data-s="rtop"><img src="assets/r-result-top.jpg" alt="AI가 읽은 품목 · 양 · 금액"></section>
+  <section class="screen" data-s="redit"><img src="assets/r-edited.jpg" alt="사장님이 날짜 고치기"></section>
+  <section class="screen" data-s="rbot"><img src="assets/r-result-bottom.jpg" alt="확인했어요, 저장"></section>
+  <section class="screen" data-s="rsaved"><img src="assets/r-saved.jpg" alt="영수증 저장 완료"></section>
+  <section class="screen" data-s="costa"><img src="assets/cost-after.jpg" alt="다시 계산된 메뉴별 원가율"></section>
+  <section class="screen" data-s="rmodal"><img src="assets/r-modal.jpg" alt="저장한 영수증 사진과 품목"></section>
+  <section class="screen" data-s="c0t"><img src="assets/c0-typed.jpg" alt="챗봇 질문 입력"></section>
+  <section class="screen" data-s="c0w"><img src="assets/c0-wait.jpg" alt="살피가 살펴보는 중"></section>
+  <section class="screen" data-s="c0a"><img src="assets/c0-answer.jpg" alt="내일 김치찌개 판매 예측 답변"></section>
+  <section class="screen" data-s="c1t"><img src="assets/c1-typed.jpg" alt="원가 · 마진 질문 입력"></section>
+  <section class="screen" data-s="c1w"><img src="assets/c1-wait.jpg" alt="살피가 살펴보는 중"></section>
+  <section class="screen" data-s="c1a"><img src="assets/c1-answer.jpg" alt="비빔밥 원가 · 마진 · 시세 비교 답변"></section>
+  <div class="tap" id="tap"></div>
+  <div class="step" id="step"><i>1</i><span>시세 대시보드</span></div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var K = 0.875;   // 캡처(1280) → 데모(1120)
+  var screens = {};
+  document.querySelectorAll('.screen').forEach(function (s) { screens[s.dataset.s] = s; });
+  var tapEl = document.getElementById('tap');
+  var stepEl = document.getElementById('step');
+
+  function show(name) {
+    Object.keys(screens).forEach(function (k) { screens[k].classList.toggle('on', k === name); });
+    var rail = screens[name].querySelector('.rail');
+    if (rail) { rail.style.transition = 'none'; rail.style.transform = 'translateY(0)'; void rail.offsetWidth; rail.style.transition = ''; }
+  }
+  function scroll(name, y) { screens[name].querySelector('.rail').style.transform = 'translateY(' + (-y) + 'px)'; }
+  function tap(x, y) {   // 캡처 좌표로 받는다
+    tapEl.style.left = (x * K) + 'px'; tapEl.style.top = (y * K) + 'px';
+    tapEl.classList.remove('go'); void tapEl.offsetWidth; tapEl.classList.add('go');
+  }
+  function step(n, text) {
+    stepEl.classList.add('hide');
+    setTimeout(function () { stepEl.querySelector('i').textContent = n; stepEl.querySelector('span').textContent = text; stepEl.classList.remove('hide'); }, 250);
+  }
+
+  /* [시각(ms), 동작] */
+  var SCRIPT = [
+    [0, function () { show('home'); step(1, '시세 대시보드 · 다음 주 예측'); }],
+    [2600, function () { tap(1201, 112); }],
+    [2900, function () { show('dash'); }],
+    [5200, function () { tap(717, 33); }],
+    [5600, function () { show('item'); step(2, '재료 상세 · 그렇게 본 이유'); }],
+    [7400, function () { scroll('item', 760); }],
+    [9800, function () { scroll('item', 1330); }],
+    [12400, function () { tap(1097, 32); }],
+    [12800, function () { show('store'); step(3, '나의 가게 · 내일 판매 예상 · 주문량'); }],
+    [15200, function () { show('costb'); step(3, '지금 메뉴별 원가율'); }],
+    [18000, function () { show('rstart'); step(4, '영수증 올리기 · 손글씨 영수증'); }],
+    [19600, function () { tap(1092, 349); }],
+    [20000, function () { show('rread'); step(4, 'AI가 품목 · 양 · 금액 읽는 중'); }],
+    [22200, function () { show('rtop'); step(5, '읽은 내용 확인 · 틀린 곳 고치기'); }],
+    [25200, function () { tap(267, 249); }],
+    [25600, function () { show('redit'); }],
+    [27400, function () { show('rbot'); }],
+    [28800, function () { tap(1126, 658); }],
+    [29200, function () { show('rsaved'); step(6, '저장 → 원가율 다시 계산'); }],
+    [31600, function () { show('costa'); step(6, '원가율 다시 계산 · 바뀐 만큼 표시'); }],
+    [35400, function () { show('rmodal'); step(6, '저장한 영수증 사진 · 품목 · kg당 단가'); }],
+    [38800, function () { show('c0t'); step(7, '챗봇 · "내일 김치찌개 얼마나 팔릴까?"'); }],
+    [40400, function () { tap(1075, 715); }],
+    [40800, function () { show('c0w'); }],
+    [42300, function () { show('c0a'); step(7, '판매 기록으로 예측 · 모자란 재료 주문량'); }],
+    [47300, function () { show('c1t'); step(8, '챗봇 · 원가 · 마진 · 시세 비교'); }],
+    [49300, function () { tap(1075, 715); }],
+    [49700, function () { show('c1w'); }],
+    [51200, function () { show('c1a'); step(8, '원가율 · 남는 돈 · 도매 시세와 비교'); }],
+    [58000, null]
+  ];
+  var timers = [];
+  function play() {
+    timers.forEach(clearTimeout); timers = [];
+    SCRIPT.forEach(function (s) { timers.push(setTimeout(s[1] || play, s[0])); });
+  }
+
+  show('home');
+  var started = false;
+  function start() { if (started) return; started = true; play(); }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { start(); o.disconnect(); } }, { threshold: 0.05 }).observe(document.getElementById('stage'));
+  }
+  setTimeout(start, 1200);
+})();
+</script>
+</body>
+</html>

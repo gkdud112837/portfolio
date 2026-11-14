@@ -8,4 +8,6 @@
 /public/*
 !/public/demo/
 !/public/intro/
+!/public/cert/
+!/public/strength/
 /ssafy_s/
