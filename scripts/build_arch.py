@@ -4,6 +4,8 @@
    사용: python -X utf8 scripts/build_arch.py <살피1-1_..._moving.html 경로>
    ?embed=arch|flow|seq 로 열면 그림 하나만 머리말 없이 보여 준다 (포트폴리오 iframe 용)."""
 import re, sys, pathlib
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from gaejo import convert_html  # 설명 글은 개조식
 
 src = pathlib.Path(sys.argv[1]).read_text(encoding="utf-8")
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -31,7 +33,7 @@ def between(text, start, end, new):
 
 base = sub_once(src, "</style>", EMBED_CSS)
 base = sub_once(base, 'const ONLY = new URLSearchParams(location.search).get("only");', EMBED_JS)
-(ROOT / "public/demo/salpi/arch.html").write_text(base, encoding="utf-8")
+(ROOT / "public/demo/salpi/arch.html").write_text(convert_html(base), encoding="utf-8")
 
 # ---------- 숨길 ----------
 g = base
@@ -163,5 +165,5 @@ g = between(g, "/* ① 아키텍처 */", "/* ② 데이터 플로우 */", ARCH)
 g = between(g, "/* ② 데이터 플로우 */", "/* ③ 시퀀스 */", FLOW)
 g = re.sub(r"  const actors = \[.*?\n  \];\n  const M = \[.*?\n  \];\n", lambda m: SEQ_ACTORS, g, count=1, flags=re.S)
 assert "영수증" not in g.split("<script>")[1], "살피 내용이 남음"
-(ROOT / "public/demo/soomgil/arch.html").write_text(g, encoding="utf-8")
+(ROOT / "public/demo/soomgil/arch.html").write_text(convert_html(g), encoding="utf-8")
 print("ok")

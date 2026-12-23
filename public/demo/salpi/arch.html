@@ -74,26 +74,26 @@ html[data-embed=arch] #arch,html[data-embed=flow] #flow,html[data-embed=seq] #se
 <header>
   <div class="k">살피 · 대구 음식점 사장님의 재료값 · 원가 관리 AI + 전통시장 상인 최저가 홍보</div>
   <h1>움직이는 아키텍처 · 데이터 플로우 · 시퀀스</h1>
-  <p>시스템 아키텍처 설계서 그림 1 · 6-1 · 6-2를 움직이는 그림으로 옮긴 것. 상자에 마우스를 올리면 연결과 설명이 보입니다.</p>
+  <p>시스템 아키텍처 설계서 그림 1 · 6-1 · 6-2를 움직이는 그림으로 옮긴 것<br>상자에 마우스를 올리면 연결과 설명이 보임</p>
   <nav><a href="#arch">① 아키텍처</a><a href="#flow">② 데이터 플로우</a><a href="#seq">③ 시퀀스</a></nav>
 </header>
 
 <section class="card" id="arch">
   <h2><span class="no">1</span>시스템 아키텍처</h2>
-  <div class="desc">사장님 화면 → Vercel(서울) 위 FastAPI 서버 → Supabase(PostgreSQL · Auth · Storage) · 외부 연계. 초록 점은 화면 요청, 주황 점은 매일 06:00 예약 작업과 알림.</div>
+  <div class="desc">사장님 화면 → Vercel(서울) 위 FastAPI 서버 → Supabase(PostgreSQL · Auth · Storage) · 외부 연계<br>초록 점은 화면 요청, 주황 점은 매일 06:00 예약 작업과 알림</div>
   <div class="legend"><span><i style="background:#5E9A1E"></i>살피 서버</span><span><i style="background:#1C9A78"></i>데이터 (Supabase)</span><span><i style="background:#E86A2E"></i>외부 연계 · 예약 작업</span><span><i style="background:#E3E8E0;border:1px solid #bbb"></i>사용자 기기</span></div>
   <div id="archSvg"></div><div class="cap" id="archCap"></div>
 </section>
 
 <section class="card" id="flow">
   <h2><span class="no">2</span>데이터 플로우</h2>
-  <div class="desc">세 갈래 — <b style="color:var(--g)">영수증 한 장 → 원가율 · 3가지 제안</b> (AI는 글자 읽기만, 숫자는 계산) / <b style="color:var(--o)">매일 06:00 시세 예측</b> (자료 수집 → 재학습 · 시험 → 나을 때만 교체 → 첫 화면) / <b style="color:var(--t)">전통시장 상인 홍보</b> (상품 올리기 → 같은 양 참가격 비교 → 월 30,000원 결제 → 첫 화면 전통시장 최저가).</div>
+  <div class="desc">세 갈래 — <b style="color:var(--g)">영수증 한 장 → 원가율 · 3가지 제안</b> (AI는 글자 읽기만, 숫자는 계산) / <b style="color:var(--o)">매일 06:00 시세 예측</b> (자료 수집 → 재학습 · 시험 → 나을 때만 교체 → 첫 화면) / <b style="color:var(--t)">전통시장 상인 홍보</b> (상품 올리기 → 같은 양 참가격 비교 → 월 30,000원 결제 → 첫 화면 전통시장 최저가)</div>
   <div id="flowSvg"></div><div class="cap" id="flowCap"></div>
 </section>
 
 <section class="card" id="seq">
   <h2><span class="no">3</span>시퀀스 — 영수증 읽기 · 저장 · 원가율</h2>
-  <div class="desc">한 단계씩 차례로 켜지고, 점이 지금 오가는 요청을 따라 움직입니다. 끝나면 처음부터 다시.</div>
+  <div class="desc">한 단계씩 차례로 켜지고, 점이 지금 오가는 요청을 따라 움직임<br>끝나면 처음부터 다시</div>
   <div id="seqSvg"></div>
   <div class="ctrl"><button id="seqPlay">일시 정지</button><button id="seqRestart">처음부터</button><span class="cap" id="seqCap" style="border:0;margin:0;padding:0"></span></div>
 </section>

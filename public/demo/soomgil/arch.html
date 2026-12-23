@@ -74,13 +74,13 @@ html[data-embed=arch] #arch,html[data-embed=flow] #flow,html[data-embed=seq] #se
 <header>
   <div class="k">숨길 · 대구 서구 악취 예측 · 생활 안내 AI 에이전트</div>
   <h1>움직이는 아키텍처 · 데이터 플로우 · 시퀀스</h1>
-  <p>숨길 시스템 아키텍처 설계도를 움직이는 그림으로 옮긴 것. 상자에 마우스를 올리면 연결과 설명이 보입니다.</p>
+  <p>숨길 시스템 아키텍처 설계도를 움직이는 그림으로 옮긴 것<br>상자에 마우스를 올리면 연결과 설명이 보임</p>
   <nav><a href="#arch">① 아키텍처</a><a href="#flow">② 데이터 플로우</a><a href="#seq">③ 시퀀스</a></nav>
 </header>
 
 <section class="card" id="arch">
   <h2><span class="no">1</span>시스템 아키텍처</h2>
-  <div class="desc">주민 · 구청 · 관리자 화면 → Vercel 위 FastAPI 서버(API 48개, 요청마다 역할 확인) → AI 에이전트 5개 + 계산 코드 → Supabase. 초록 점은 화면 요청, 주황 점은 예약 작업 · AI · 알림.</div>
+  <div class="desc">주민 · 구청 · 관리자 화면 → Vercel 위 FastAPI 서버(API 48개, 요청마다 역할 확인) → AI 에이전트 5개 + 계산 코드 → Supabase. 초록 점은 화면 요청, 주황 점은 예약 작업 · AI · 알림</div>
   <div class="legend"><span><i style="background:#5E9A1E"></i>숨길 서버</span><span><i style="background:#1C9A78"></i>데이터 (Supabase)</span><span><i style="background:#E86A2E"></i>외부 연계 · AI · 예약 작업</span><span><i style="background:#E3E8E0;border:1px solid #bbb"></i>사용자 기기</span></div>
   <div id="archSvg"></div><div class="cap" id="archCap"></div>
 </section>
@@ -93,7 +93,7 @@ html[data-embed=arch] #arch,html[data-embed=flow] #flow,html[data-embed=seq] #se
 
 <section class="card" id="seq">
   <h2><span class="no">3</span>시퀀스 — 주민 제보 → 확인 → 예보 반영</h2>
-  <div class="desc">한 단계씩 차례로 켜지고, 점이 지금 오가는 요청을 따라 움직입니다. 끝나면 처음부터 다시.</div>
+  <div class="desc">한 단계씩 차례로 켜지고, 점이 지금 오가는 요청을 따라 움직임<br>끝나면 처음부터 다시</div>
   <div id="seqSvg"></div>
   <div class="ctrl"><button id="seqPlay">일시 정지</button><button id="seqRestart">처음부터</button><span class="cap" id="seqCap" style="border:0;margin:0;padding:0"></span></div>
 </section>
