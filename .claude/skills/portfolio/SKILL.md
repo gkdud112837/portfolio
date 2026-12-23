@@ -32,6 +32,12 @@ description: 이하영 커리어 위키(wiki/)를 원본으로 포트폴리오(h
 - 웹 데모는 `laptop-frame` 안 `data-demo data-src=... data-w data-h`, 폰 데모는 `phone-wrap--bare` + `phone-shell` + `demo-embed--bare`(440 × 880). 전체보기 버튼은 JS가 자동으로 붙인다.
 - 순서: 주 사용자 웹 → 관리자 화면 → 담당자 화면 → 모바일 앱.
 - 첫 화면(`#intro`)의 4단계(문제 찾기 · AI로 풀기 · 검증하기 · 끝까지 운영)는 `wiki/profile.md` 표가 근거다. 항목마다 `<a class="work-link" href="#project-<id>">`로 프로젝트에 연결한다.
+- 섹션 순서: 자기소개 → 강점 → `#ai` AI 경험(모델 · 작업 카드 / AI 학습 / AI 활용) → `#backend` → `#frontend` → `#projects` → `#troubles` → 기술 스택 → 팀업 후기. FAB 메뉴도 같은 순서.
+  - `#backend`: 프로젝트 탭(`.proj-tabs` → `.proj-panel`)마다 `stat-row` + 움직이는 그림(`data-diag="<id>"`, `public/demo/<id>/arch.html?embed=arch|flow|seq`) + API 묶음별 수 · 공통 규칙.
+    그림은 `scripts/build_arch.py`가 살피 최종산출물의 움직이는 그림 엔진으로 만든다(숨길 내용은 스크립트 안). 새 프로젝트는 같은 방식으로 내용만 바꿔 추가.
+  - `#frontend`: 프론트 아키텍처(`.fa-pipe` 4칸 + `.fa-back` + `.fa-chips`)와 사용자 흐름 보드(`public/demo/<id>/board/`, `.shot` 으로 크게 보기, 세로로 긴 보드는 `board-tall data-tall`). 둘 다 필수.
+  - `#troubles`: 프로젝트마다 `tb-card` 하나(문제 → 원인 → 해결 + 결과 전후 숫자 막대), `#project-<id>` 로 자세히 링크. 숫자가 없으면 전후 말로만, 숫자를 지어내지 않는다.
+  - 최종산출물(화면설계서 · API 설계서 · 아키텍처)을 근거로 쓴다. 비밀키 · .env · firebase json 은 열지도 싣지도 않는다.
 - 담당과 팀 몫을 나눠 쓴다(`역할` 칸 = 내 몫, `팀` 칸 = 팀원별).
 - 쓰기 규칙은 `PORTFOLIO_GUIDE.md`를 따른다(수식어 금지, 숫자 · 사실, 한 줄 = 한 사실).
 
