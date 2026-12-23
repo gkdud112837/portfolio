@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이하영 이력서</title>
+<!-- wiki/ 에서 scripts/build_resume.py 로 만든 파일입니다. 직접 고치지 말고 위키를 고치세요. -->
+<style>
+  :root { --ink:#101522; --sub:#5b6577; --line:#e3e7ee; --accent:#3f7f17; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; color:var(--ink); background:#f4f6f8; line-height:1.55; }
+  main { max-width:860px; margin:32px auto; background:#fff; padding:48px 56px; border-radius:14px; }
+  h1 { margin:0; font-size:30px; } h1 small { font-size:15px; color:var(--sub); margin-left:8px; }
+  .role-line { margin:4px 0 0; font-weight:800; color:var(--accent); }
+  .headline { margin:12px 0 0; font-size:17px; font-weight:700; }
+  .contact { margin:10px 0 0; color:var(--sub); font-size:14px; } .contact a { color:inherit; }
+  h2 { font-size:14px; letter-spacing:.12em; color:var(--accent); border-bottom:2px solid var(--line); padding-bottom:6px; margin:34px 0 14px; }
+  ul { margin:0; padding:0; list-style:none; } li { margin:4px 0; }
+  .list li span { display:inline-block; min-width:150px; color:var(--sub); font-size:14px; }
+  .list li em, article em { display:block; font-style:normal; color:var(--sub); font-size:13.5px; padding-left:150px; }
+  .skills li b { display:inline-block; min-width:130px; }
+  article { padding:14px 0; border-bottom:1px solid var(--line); } article:last-child { border:0; }
+  article header { display:flex; justify-content:space-between; gap:12px; align-items:baseline; flex-wrap:wrap; }
+  article h3 { margin:0; font-size:18px; } article h3 small { color:var(--sub); font-size:12px; letter-spacing:.08em; }
+  article header span { color:var(--sub); font-size:13.5px; }
+  article p { margin:6px 0 0; } .role b { color:var(--accent); margin-right:6px; }
+  .metrics { display:flex; flex-wrap:wrap; gap:6px 18px; margin-top:6px; font-size:14px; } .metrics b { color:var(--accent); }
+  .stack { color:var(--sub); font-size:13.5px; } .links a { margin-right:12px; font-size:13.5px; color:var(--accent); }
+  @media (max-width:640px) { main { padding:28px 20px; margin:0; border-radius:0; } .list li em { padding-left:0; } }
+  @media print { body { background:#fff; } main { margin:0; padding:0; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>이하영<small>Hayoung Lee</small></h1>
+  <p class="role-line">AX · AI 서비스 개발자 (웹 · 앱 풀스택)</p>
+  <p class="headline">현장의 문제를 데이터로 찾고, AI 에이전트로 풀고, 숫자로 검증하는 개발자</p>
+  <p class="contact"><a href="mailto:gkdud112837@gmail.com">gkdud112837@gmail.com</a> · <a href="https://github.com/gkdud112837">GitHub</a> · <a href="hy_gkdud.html">포트폴리오</a></p>
+
+  <h2>EDUCATION · TRAINING</h2>
+  <ul class="list"><li><span>2019.03 ~ 2023.08</span><b>금오공과대학교</b> 신소재공학부 · 졸업</li><li><span>2025.07 ~ 2026.06</span><b>삼성청년 SW·AI 아카데미 (SSAFY) 14기</b> · 수료<em>웹 · 모바일 팀 프로젝트 4개 (번역의 민족 · 오라카이 · 싸브리타임 외)</em></li><li><span>2026.10 ~ 2027.01</span><b>CJ 올리브네트웍스 AX 부트캠프 LLM 아카데미 1기</b> · 진행 중<em>실전 AX 프로젝트 2개 (살피 · 숨길)</em></li></ul>
+
+  <h2>PROJECTS</h2>
+  
+  <article>
+    <header><h3>살피 <small>SALPI</small></h3><span>2026.10.28 ~ 2026.12.04 · 3명 · 완료</span></header>
+    <p>대구 외식업 사장님의 메뉴 원가 관리 AI 에이전트 (웹 + 안드로이드 앱)</p>
+    <p class="role"><b>담당</b> 기획 · 브랜드 · 백엔드 · AI 에이전트 · 예측 모델 · 앱 · 배포 (팀 3명 중 커밋 442)</p>
+    <ul class="metrics"><li><b>37.6 → 17.2%</b> 시세 예측 오답률(정반대) · 매일 재학습</li><li><b>177.7 → 11.4초</b> 챗봇 8문제 응답 시간</li><li><b>100%</b> 시연 영수증 20장 금액 · 재료 읽기</li></ul>
+    <p class="stack">JavaScript · HTML/CSS · Python · FastAPI · Supabase · Groq · Gemini · 그래디언트 부스팅(numpy) · GitHub Actions · Vercel · Capacitor · FCM · 토스페이먼츠</p>
+    <p class="links"><a href="https://jangbaguni-ten.vercel.app/">web</a> <a href="https://jangbaguni-ten.vercel.app/app">app</a></p>
+  </article>
+  <article>
+    <header><h3>숨길 <small>SOOMGIL</small></h3><span>2026.12.07 ~ 2026.12.19 · 5명 · 완료</span></header>
+    <p>대구 서구 악취를 동네마다 1~5단계로 미리 알려 주는 AI 에이전트 (주민 앱 + 구청 화면)</p>
+    <p class="role"><b>담당</b> 조장 · 백엔드 · AI · 예측 모델 · 안드로이드 앱 · 배포 (팀 5명 중 커밋 277)</p>
+    <ul class="metrics"><li><b>85.7%</b> 1시간 뒤 냄새 적중 (지금 값 유지 83.9%)</li><li><b>5개</b> AI 에이전트 (예측 · 코치 · 제보 확인 · 리포트 · 검증)</li><li><b>13,451건</b> 2023 서구 악취 민원 (2022년 173건)</li></ul>
+    <p class="stack">Python · FastAPI · Supabase · LightGBM · Groq(gpt-oss-120b) · JavaScript · Three.js · Capacitor · Firebase FCM · GitHub Actions · Vercel</p>
+    <p class="links"><a href="https://soomgil-daegu.vercel.app/">web</a> <a href="https://soomgil-daegu.vercel.app/app">app</a> <a href="https://github.com/LLM-Academy/llm-02-p2-team01">github</a></p>
+  </article>
+  <article>
+    <header><h3>번역의 민족 <small>BUNMIN</small></h3><span>2026.04 ~ 2026.05 · 6명 · 완료</span></header>
+    <p>외국인 유학생을 위한 온디바이스 AI 실시간 강의 번역 웹 (강의자료 · 자막 · 음성)</p>
+    <p class="role"><b>담당</b> 프론트엔드 개발 · 디자인</p>
+    <ul class="metrics"><li><b>300~500ms → 50ms 이하</b> 화면 공유 지연</li></ul>
+    <p class="stack">React · TypeScript · WebRTC · WebSocket · Canvas · Zustand</p>
+    
+  </article>
+  <article>
+    <header><h3>오라카이 <small>ORAcarEE</small></h3><span>2026.02 ~ 2026.04 · 6명 · 완료</span></header>
+    <p>자율주행 시뮬레이터(MORAI · ROS) 연동 로보택시 호출 앱</p>
+    <p class="role"><b>담당</b> 모바일 앱 프론트엔드 개발 · 디자인 (Android 단독)</p>
+    
+    <p class="stack">Kotlin · Android · Jetpack Compose · STOMP WebSocket · StateFlow · Kakao Map API</p>
+    
+  </article>
+  <article>
+    <header><h3>싸브리타임 <small>SSABREE-TIME</small></h3><span>2026.01 ~ 2026.02 · 6명 · 완료</span></header>
+    <p>SSAFY 교육생 종합 커뮤니티 모바일 앱</p>
+    <p class="role"><b>담당</b> 모바일 앱 프론트엔드 개발 · 디자인</p>
+    
+    <p class="stack">Kotlin · Android · Jetpack Compose · ViewModel</p>
+    
+  </article>
+  <article>
+    <header><h3>황금어장 <small>GOLDEN FISHERY</small></h3><span>2026.08 ~ 진행 중 · 4명 · 진행 중</span></header>
+    <p>낚시 기록 · 포인트 지도 · 물고기 도감 커뮤니티 앱</p>
+    <p class="role"><b>담당</b> 모바일 앱 프론트엔드 개발 · 디자인</p>
+    
+    <p class="stack">React Native · Expo · TypeScript · Zustand · React Query</p>
+    
+  </article>
+
+  <h2>SKILLS</h2>
+  <ul class="skills"><li><b>AI · 데이터</b>LLM 에이전트 설계 · Groq · Gemini API · LightGBM · 그래디언트 부스팅(numpy 직접 구현) · k-평균 군집 · Pandas</li><li><b>백엔드 · 배포</b>Python · FastAPI · Supabase(PostgreSQL) · Vercel · GitHub Actions · Firebase FCM</li><li><b>웹</b>JavaScript · HTML/CSS · React · TypeScript · Vue.js · Three.js · WebRTC · WebSocket</li><li><b>앱</b>Kotlin · Jetpack Compose · Capacitor · PWA · React Native</li><li><b>디자인</b>Figma · AI 이미지 프롬프팅(캐릭터 · 브랜드)</li></ul>
+
+  <h2>AWARDS · PATENTS</h2>
+  <ul><li>SSAFY 자율 프로젝트 우수상 1위</li><li>SSAFY 프로젝트 전시 발표회 전시부문 3위</li><li>제7기 IP Meister Program 우수상</li><li>특허 제10-1986269호 스탠드-업 보행 보조기 <em>2017.12 출원 · 2019.05 등록</em></li><li>특허 제10-1834501호 손수레 <em>2016.12 출원 · 2018.02 등록</em></li></ul>
+</main>
+</body>
+</html>

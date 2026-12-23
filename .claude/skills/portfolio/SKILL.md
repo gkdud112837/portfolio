@@ -1,0 +1,42 @@
+---
+name: portfolio
+description: 이하영 커리어 위키(wiki/)를 원본으로 포트폴리오(hy_gkdud.html)와 이력서(resume.html)를 만들거나 고친다. "포트폴리오 반영", "apply", "새 프로젝트 추가", "이력서 갱신", "위키 정리", 프로젝트 폴더 경로를 주며 "넣어줘"라고 할 때 사용.
+---
+
+# 포트폴리오 스킬
+
+원본은 항상 `wiki/`다. HTML을 먼저 고치지 말고, 위키를 고친 뒤 위키에서 HTML로 옮긴다.
+
+## 1. 새 프로젝트를 받았을 때 (경로를 받음)
+
+1. 저장소의 `README.md`, `CLAUDE.md`/`AGENTS.md`, `docs/`, `.github/readme/`(화면 캡처)를 읽는다.
+2. 내 몫은 커밋으로 확인한다: `git -C <경로> log --no-merges --author=gkdud112837 --format='%ad %s' --date=short`
+   (작성자 이름 `lhy`도 같은 사람). 팀원별 커밋 수: `git shortlog -sn --no-merges`.
+3. 공개 여부 확인: `curl -s -o /dev/null -w '%{http_code}' https://api.github.com/repos/<owner>/<repo>` — 404면 비공개, `links.github`를 비운다. 배포 주소도 200인지 확인한다.
+4. `wiki/projects/_template.md`를 복사해 `wiki/projects/<id>.md`를 채운다. 모르는 칸은 비운다. 숫자는 README · 커밋에 있는 것만.
+5. 화면 파일을 `public/demo/<id>/`로 복사하고 `media:`에 적는다. (`.gitignore`가 `public/demo/`만 올리게 되어 있다.)
+6. 문제 해결 이야기(트러블슈팅)는 `fix`·`feat` 커밋 본문에서 고른다. 증상 → 원인 → 해결 → 숫자 순서.
+
+## 2. 위키 → 포트폴리오 반영 (apply)
+
+`hy_gkdud.html`은 base64 이미지가 박혀 있어 3MB가 넘는다. 통째로 읽지 말고 grep으로 필요한 줄만 본다:
+`sed -E 's/base64,[A-Za-z0-9+\/=]{100,}/base64,…/g' hy_gkdud.html > "$TEMP/p.html"` 후 `grep -n`.
+
+- 프로젝트 하나 = `<article class="project <id>" id="project-<id>">`. 기존 article(살피 · 숨길)을 복사해 구조를 그대로 쓴다:
+  `.project-cover`(색 · 제목 · 캐릭터 · 데모) / `.project-info`(제목 · proj-lead · proj-metrics · 프로젝트 정보 · 역할 · 팀) / `.trouble-card`.
+- 카드 배너 · 펼치기는 JS가 `.project-cover`에서 자동으로 만든다. 따로 만들지 않는다.
+- 화면 갤러리: `<button class="shot" data-shot="경로" data-title="설명"><img ...></button>` — 누르면 크게 보기가 열린다.
+- 웹 데모(iframe)는 `data-demo data-src=... data-w data-h`, 폰 데모는 `demo-embed--bare`.
+- 첫 화면(`#intro`)의 4단계(문제 찾기 · AI로 풀기 · 검증하기 · 끝까지 운영)는 `wiki/profile.md` 표가 근거다. 항목마다 `<a class="work-link" href="#project-<id>">`로 프로젝트에 연결한다.
+- 담당과 팀 몫을 나눠 쓴다(`역할` 칸 = 내 몫, `팀` 칸 = 팀원별).
+- 쓰기 규칙은 `PORTFOLIO_GUIDE.md`를 따른다(수식어 금지, 숫자 · 사실, 한 줄 = 한 사실).
+
+## 3. 이력서
+
+`python -X utf8 scripts/build_resume.py` → `resume.html`. 위키만 고치고 다시 실행한다. resume.html을 직접 고치지 않는다.
+
+## 4. 끝내기 전 확인
+
+- 브라우저로 `hy_gkdud.html`을 열어 새 카드가 펼쳐지는지, 화면 크게 보기가 열리는지, `#project-<id>` 링크가 그 카드를 여는지 본다.
+- 개인정보(전화번호 · 키) 노출, 비공개 저장소 링크가 없는지 확인한다.
+- `main` 브랜치에 push하면 Netlify가 배포한다(사이트 설정의 Production branch가 main인지 한 번 확인).
