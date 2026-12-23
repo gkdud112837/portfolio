@@ -1,6 +1,6 @@
-"""숨길 로컬 서버(127.0.0.1:8000)를 실제로 조작하며 단계마다 캡처하고 타임라인(JSON)을 남긴다.
-결과(<flow>-NN.jpg, <flow>.json)를 public/demo/soomgil/flows/ 에 넣으면 player.html#<flow> 가 재생한다.
-python -I -X utf8 scripts/capture_soomgil_demo.py <web|app|officer|admin> <outdir> [로그인 storage_state.json]
+"""숨길 · 살피 로컬 서버(127.0.0.1:8000)를 실제로 조작하며 단계마다 캡처하고 타임라인을 남긴다.
+결과(<flow>-NN.jpg, <flow>.js)를 public/demo/<프로젝트>/flows/ 에 넣으면 public/demo/player.html#<프로젝트>/<화면> 이 재생한다.
+python -I -X utf8 scripts/capture_demo.py <web|app|officer|admin|salpi> <outdir> [로그인 storage_state.json]
 """
 import asyncio, json, sys
 from pathlib import Path
@@ -9,7 +9,7 @@ from playwright.async_api import async_playwright
 BASE = "http://127.0.0.1:8000"
 FLOW, OUT = sys.argv[1], Path(sys.argv[2])
 STATE = sys.argv[3] if len(sys.argv) > 3 else None
-MOBILE = FLOW == "app"
+MOBILE = FLOW in ("app", "salpi")
 W, H = (390, 844) if MOBILE else (1280, 800)
 # 데모 화면에 내 캡처 도구 흔적이 남지 않게 스크롤바만 숨긴다
 INIT = "addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent='::-webkit-scrollbar{display:none}';document.head.appendChild(s)})"
@@ -100,6 +100,27 @@ async def main():
             step(3, "악취 현황 리포트 · AI 종합 의견")
             await go("/screens/public.html?view=weekly", 8000)
             await shot(4200)
+        elif FLOW == "salpi":
+            await go("/", 9000)
+            step(1, "시세 대시보드 · 다음 주 예측")
+            await shot(3600)
+            await click("#nextSlide", 2200)
+            await shot(3000)
+            step(2, "살피 예측률 · 최근 1년 성적 공개")
+            await click("button:visible:has-text('살피 예측률')", 4500)
+            await shot(3400)
+            await scroll(600)
+            await shot(3000)
+            step(3, "가격 비교 · 참가격 · 전통시장 최저가")
+            await click("button:visible:has-text('가격 비교')", 4500)
+            await shot(3400)
+            await scroll(600)
+            await shot(3000)
+            step(4, "살피 챗봇 · 근거 숫자와 함께 답")
+            await click("button:visible:has-text('살피 챗봇')", 3500)
+            await shot(3000)
+            await click("button:visible:has-text('다음 주에 오를 야채 알려줘')", 16000)
+            await shot(5200)
         elif FLOW == "admin":
             await go("/screens/admin.html", 7000)
             step(1, "AI가 판단하지 못한 제보 목록")
@@ -114,7 +135,8 @@ async def main():
             await go("/screens/admin-service.html", 6000)
             await shot(3600)
 
-        (OUT / f"{FLOW}.json").write_text(json.dumps({"w": W, "h": H, "frames": frames}, ensure_ascii=False, indent=1), encoding="utf-8")
+        tl = json.dumps({"w": W, "h": H, "frames": frames}, ensure_ascii=False)
+        (OUT / f"{FLOW}.js").write_text(f"window.FLOW = {tl};\n", encoding="utf-8")
         print(FLOW, len(frames), "frames")
         await b.close()
 

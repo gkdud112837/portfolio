@@ -3,29 +3,30 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>숨길 — 데모</title>
+<title>데모</title>
 <style>
 /* ============================================================
-   숨길 데모 — 실제 서비스(로컬 서버)를 조작하며 단계마다 캡처한 화면을 이어 재생한다.
-   player.html#web | #officer | #admin : 웹 1280 x 800
-   player.html#app                    : 폰 데모 규격 440 x 880 (안의 폰 380 x 800, 좌 30 · 상 40)
-   타임라인은 flows/<이름>.json — { w, h, frames: [{ img, hold(ms), tap:[x,y]|null, step:[번호, 글] }] }
+   실제 서비스를 조작하며 단계마다 캡처한 화면을 이어 재생한다. 주소: player.html#<프로젝트>/<화면>
+   예) #soomgil/web · #soomgil/officer · #soomgil/admin : 웹 1280 x 800
+       #soomgil/app · #salpi/app (이름이 app 이면 폰)  : 폰 데모 규격 440 x 880 (안의 폰 380 x 800, 좌 30 · 상 40)
+   타임라인은 <프로젝트>/flows/<화면>.js — window.FLOW = { w, h, frames: [{ img, hold(ms), tap:[x,y]|null, step:[번호, 글] }] }
+   (fetch 대신 script 로 읽어 파일로 직접 열어도(file://) 재생된다)
    ============================================================ */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { overflow: hidden; background: #eef3f6; font-family: Pretendard, -apple-system, "Segoe UI", "Noto Sans KR", sans-serif; }
-body.app { background: transparent; }
+html.app, html.app body { background: transparent; }
 .stage { position: absolute; left: 0; top: 0; overflow: hidden; background: #fff; }
 .phone { position: absolute; left: 30px; top: 40px; width: 380px; height: 800px; border: 10px solid #16161a; border-radius: 34px; overflow: hidden; background: #fbfbfb; }
 .phone .stage { border-radius: 24px; }
 .screen { position: absolute; inset: 0; opacity: 0; transition: opacity .4s ease; }
 .screen.on { opacity: 1; z-index: 2; }
 .screen img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
-.tap { position: absolute; z-index: 40; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 999px; background: rgba(22,112,138,.42); opacity: 0; pointer-events: none; }
+.tap { position: absolute; z-index: 40; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 999px; background: rgba(16,21,34,.3); opacity: 0; pointer-events: none; }
 .tap.go { animation: tap .65s ease-out; }
 @keyframes tap { 0% { opacity: 1; transform: scale(.35); } 100% { opacity: 0; transform: scale(1.5); } }
 .step { position: absolute; left: 16px; bottom: 16px; z-index: 30; display: flex; align-items: center; gap: 8px; padding: 8px 14px 8px 8px; border-radius: 999px; background: rgba(16,21,34,.8); color: #fff; font-size: 13px; font-weight: 800; letter-spacing: -.01em; transition: opacity .3s ease; }
-.app .step { left: 10px; right: 10px; bottom: 70px; font-size: 12px; }
-.step i { display: grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: 999px; background: #7fc8d8; color: #062631; font-style: normal; font-size: 11.5px; font-weight: 950; }
+html.app .step { left: 10px; right: 10px; bottom: 70px; font-size: 12px; }
+.step i { display: grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: 999px; background: #fff; color: #101522; font-style: normal; font-size: 11.5px; font-weight: 950; }
 .step.hide { opacity: 0; }
 .step:empty { display: none; }
 </style>
@@ -34,10 +35,11 @@ body.app { background: transparent; }
 <script>
 (function () {
   'use strict';
-  var flow = (location.hash.slice(1).split('+')[0]) || 'web';
+  var path = (location.hash.slice(1).split('+')[0]) || 'soomgil/web';
+  var dir = path.split('/')[0] + '/flows/', flow = path.split('/')[1];
   var isApp = flow === 'app';
   var SW = isApp ? 360 : 1280, SH = isApp ? 780 : 800;   // 화면(스테이지) 크기
-  document.body.classList.toggle('app', isApp);
+  document.documentElement.classList.toggle('app', isApp);
   document.documentElement.style.width = document.body.style.width = (isApp ? 440 : 1280) + 'px';
   document.documentElement.style.height = document.body.style.height = (isApp ? 880 : 800) + 'px';
 
@@ -49,11 +51,15 @@ body.app { background: transparent; }
   var tapEl = document.createElement('div'); tapEl.className = 'tap'; stage.appendChild(tapEl);
   var stepEl = document.createElement('div'); stepEl.className = 'step'; stage.appendChild(stepEl);
 
-  fetch('flows/' + flow + '.json').then(function (r) { return r.json(); }).then(function (tl) {
+  var js = document.createElement('script');
+  js.src = dir + flow + '.js';
+  js.onload = function () { run(window.FLOW); };
+  document.body.appendChild(js);
+  function run(tl) {
     var k = SW / tl.w;                                   // 캡처 좌표 → 스테이지 좌표
     var screens = tl.frames.map(function (f) {
       var s = document.createElement('section'); s.className = 'screen';
-      var img = document.createElement('img'); img.src = 'flows/' + f.img; img.alt = f.step ? f.step[1] : '';
+      var img = document.createElement('img'); img.src = dir + f.img; img.alt = f.step ? f.step[1] : '';
       s.appendChild(img); stage.insertBefore(s, tapEl); return s;
     });
     var lastStep = '';
@@ -75,7 +81,7 @@ body.app { background: transparent; }
       setTimeout(function () { show((i + 1) % screens.length); }, f.hold);
     }
     show(0);
-  });
+  }
 })();
 </script>
 </body>

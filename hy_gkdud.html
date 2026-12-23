@@ -1079,7 +1079,8 @@ footer { padding:34px 0 60px; text-align:center; color:var(--muted); font-size:1
 /* ===== 숨길 ===== */
 .soomgil .project-cover { background:linear-gradient(140deg,#0b3b4f 0%,#16708a 55%,#7fc8d8 100%); min-height:0; }
 .soomgil .laptop-wrap { position:relative; left:auto; right:auto; bottom:auto; margin:30px -26px 0; }
-.soomgil .phone-wrap { position:relative; left:auto; bottom:auto; transform:none; margin:0 auto; }
+.soomgil-multi { display:flex; justify-content:center; margin-top:22px; }
+.salpi .phone-wrap, .soomgil .phone-wrap { position:relative; left:auto; bottom:auto; transform:none; margin:0 auto; }
 .soomgil .laptop-screen { height:auto; aspect-ratio:1440/900; }
 .soomgil .cover-character { width:160px; height:180px; }
 .soomgil .project-cover p { max-width:340px; }
@@ -1104,7 +1105,7 @@ footer { padding:34px 0 60px; text-align:center; color:var(--muted); font-size:1
 .proj-links { display:flex; flex-wrap:wrap; gap:8px; }
 @media (max-width: 980px) {
   .soomgil .laptop-wrap { margin:24px -14px 0; }
-  .soomgil .phone-wrap { left:auto; transform:none; }
+  .salpi .phone-wrap, .soomgil .phone-wrap { left:auto; transform:none; }
   .phone-row { grid-template-columns:repeat(2, 1fr); }
 }
 
@@ -1629,6 +1630,14 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
               <li>챗봇 "내일 김치찌개 얼마나 팔릴까?"<span>판매 기록으로 예측 · 모자란 재료 주문량</span></li>
               <li>챗봇 "비빔밥 5,000원에 팔면 남아?"<span>원가율 · 남는 돈 · 도매 시세와 비교</span></li>
             </ol>
+            <div class="cover-sub">살피 모바일 · 안드로이드 앱</div>
+            <div class="phone-wrap phone-wrap--bare">
+              <div class="phone-shell" aria-hidden="true"></div>
+              <div class="demo-embed demo-embed--bare" data-demo data-src="public/demo/player.html#salpi/app" data-w="440" data-h="880" data-fit="contain">
+                <div class="demo-embed__scaler"></div>
+                <div class="demo-embed__shield" aria-hidden="true"></div>
+              </div>
+            </div>
           </div>
         </div>
         <div class="project-info">
@@ -1721,7 +1730,7 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
             <div class="laptop-frame">
               <div class="laptop-bar duo-bar"><b>주민 웹</b><span>악취 예보 · 냄새 흐름 재생 · 제보 · 동네별 비교 · 지난 예보</span></div>
               <div class="laptop-screen">
-                <div class="demo-embed" data-demo data-src="public/demo/soomgil/player.html#web" data-w="1280" data-h="800">
+                <div class="demo-embed" data-demo data-src="public/demo/player.html#soomgil/web" data-w="1280" data-h="800">
                   <div class="demo-embed__scaler"></div>
                   <div class="demo-embed__shield" aria-hidden="true"></div>
                 </div>
@@ -1732,7 +1741,7 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
             <div class="laptop-frame">
               <div class="laptop-bar duo-bar"><b>구청 담당자 화면</b><span>실시간 악취 현황 · 배출 변경 시뮬레이션 · 리포트</span></div>
               <div class="laptop-screen">
-                <div class="demo-embed" data-demo data-src="public/demo/soomgil/player.html#officer" data-w="1280" data-h="800">
+                <div class="demo-embed" data-demo data-src="public/demo/player.html#soomgil/officer" data-w="1280" data-h="800">
                   <div class="demo-embed__scaler"></div>
                   <div class="demo-embed__shield" aria-hidden="true"></div>
                 </div>
@@ -1743,17 +1752,18 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
             <div class="laptop-frame">
               <div class="laptop-bar duo-bar"><b>숨길 관리자 화면</b><span>AI가 판단하지 못한 제보 · 이용 현황 · 서비스 상태</span></div>
               <div class="laptop-screen">
-                <div class="demo-embed" data-demo data-src="public/demo/soomgil/player.html#admin" data-w="1280" data-h="800">
+                <div class="demo-embed" data-demo data-src="public/demo/player.html#soomgil/admin" data-w="1280" data-h="800">
                   <div class="demo-embed__scaler"></div>
                   <div class="demo-embed__shield" aria-hidden="true"></div>
                 </div>
               </div>
             </div>
           </div>
+          <div class="soomgil-multi"><button type="button" class="duo-expand" data-dual-expand data-w="1280" data-h="800" data-dual-frames='[["public/demo/player.html#soomgil/web","주민 웹"],["public/demo/player.html#soomgil/officer","구청 담당자 화면"],["public/demo/player.html#soomgil/admin","숨길 관리자 화면"]]' data-expand-title="숨길 · 주민 / 구청 / 관리자 화면 동시 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>세 화면 동시에 전체보기</button></div>
           <div class="cover-sub">주민 앱 · 안드로이드</div>
           <div class="phone-wrap phone-wrap--bare">
             <div class="phone-shell" aria-hidden="true"></div>
-            <div class="demo-embed demo-embed--bare" data-demo data-src="public/demo/soomgil/player.html#app" data-w="440" data-h="880" data-fit="contain">
+            <div class="demo-embed demo-embed--bare" data-demo data-src="public/demo/player.html#soomgil/app" data-w="440" data-h="880" data-fit="contain">
               <div class="demo-embed__scaler"></div>
               <div class="demo-embed__shield" aria-hidden="true"></div>
             </div>
@@ -2704,17 +2714,25 @@ function openPhoneDemo(btn, title) {
 }
 
 function openDualDemo(btn) {
-  const w = 1120, h = 700, gap = 14;
+  const list = btn.dataset.dualFrames ? JSON.parse(btn.dataset.dualFrames)
+    : [['public/demo/bunmin/index.html#autoplay+kiosk+sync', '강의자 화면'], ['public/demo/bunmin/index.html#autoplay-student+kiosk+sync', '수강자 화면']];
+  const w = parseFloat(btn.dataset.w || 1120), h = parseFloat(btn.dataset.h || 700), gap = 14, n = list.length;
   const W = window.innerWidth * 0.96 - 48, H = window.innerHeight * 0.92 - 100;
-  const kRow = Math.min((W - gap) / 2 / w, H / h);
-  const kCol = Math.min(W / w, (H - gap) / 2 / h);
-  const k = Math.max(kRow, kCol);
+  /* 1열 ~ n열 중 화면이 가장 크게 보이는 배치를 고른다 */
+  let best = { k: 0, cols: n };
+  for (let cols = 1; cols <= n; cols++) {
+    const rows = Math.ceil(n / cols);
+    const k = Math.min((W - gap * (cols - 1)) / cols / w, (H - gap * (rows - 1)) / rows / h);
+    if (k > best.k) best = { k, cols };
+  }
   const wrap = document.createElement('div');
-  wrap.className = 'lb-dual' + (kRow >= kCol ? '' : ' is-col');
+  wrap.className = 'lb-dual';
+  wrap.style.display = 'grid';
+  wrap.style.gridTemplateColumns = `repeat(${best.cols}, auto)`;
+  wrap.style.justifyContent = 'center';
   const frames = [];
-  [['public/demo/bunmin/index.html#autoplay+kiosk+sync', '강의자 화면'],
-   ['public/demo/bunmin/index.html#autoplay-student+kiosk+sync', '수강자 화면']].forEach(([src, label]) => {
-    const f = scaledFrame(src, label, w, h, k);
+  list.forEach(([src, label]) => {
+    const f = scaledFrame(src, label, w, h, best.k);
     const chip = document.createElement('span');
     chip.className = 'lb-chip';
     chip.textContent = label;
@@ -2722,7 +2740,7 @@ function openDualDemo(btn) {
     wrap.appendChild(f.holder);
     frames.push(f.iframe);
   });
-  /* 두 화면이 모두 준비되면 같은 순간에 출발 */
+  /* 함께 맞춰 출발하는(sync) 데모는 모두 준비됐을 때 같은 순간에 출발 */
   const ready = new Set();
   const onMsg = (e) => {
     if (!e.data || e.data.type !== 'demo-ready') return;
@@ -2733,7 +2751,7 @@ function openDualDemo(btn) {
   };
   window.addEventListener('message', onMsg);
   lightboxCleanup = () => window.removeEventListener('message', onMsg);
-  showStage(wrap, btn.dataset.expandTitle || '번역의 민족 · 강의자 / 수강자 화면', 'is-dual');
+  showStage(wrap, btn.dataset.expandTitle || '화면 동시 보기', 'is-dual');
 }
 
 document.querySelectorAll('[data-dual-expand]').forEach((btn) => btn.addEventListener('click', () => openDualDemo(btn)));

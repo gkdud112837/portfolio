@@ -27,8 +27,8 @@ description: 이하영 커리어 위키(wiki/)를 원본으로 포트폴리오(h
 - 카드 배너 · 펼치기는 JS가 `.project-cover`에서 자동으로 만든다. 따로 만들지 않는다.
 - **데모는 모두 왼쪽(`.project-cover`)에만** 둔다. 오른쪽(`.project-info`)에는 화면 캡처를 다시 넣지 않는다.
 - 사진을 나열하지 않는다. 실제 서비스를 조작한 단계별 캡처 + 누른 자리 + 단계 자막으로 자동 재생하는 데모로 만든다.
-  예: 살피 `public/demo/salpi/index.html`, 숨길 `public/demo/soomgil/player.html#web|officer|admin|app`
-  (캡처: `scripts/capture_soomgil_demo.py`, 배포 사이트가 멈춰 있으면 프로젝트를 로컬에서 띄워 캡처).
+  예: 살피 `public/demo/salpi/index.html`, 공용 재생기 `public/demo/player.html#<프로젝트>/<화면>` (예: `#soomgil/web`, `#salpi/app`, 타임라인은 `public/demo/<프로젝트>/flows/<화면>.js`)
+  (캡처: `scripts/capture_demo.py`, 배포 사이트가 멈춰 있으면 프로젝트를 로컬에서 띄워 캡처).
 - 웹 데모는 `laptop-frame` 안 `data-demo data-src=... data-w data-h`, 폰 데모는 `phone-wrap--bare` + `phone-shell` + `demo-embed--bare`(440 × 880). 전체보기 버튼은 JS가 자동으로 붙인다.
 - 순서: 주 사용자 웹 → 담당자 · 관리자 화면 → 모바일 앱.
 - 첫 화면(`#intro`)의 4단계(문제 찾기 · AI로 풀기 · 검증하기 · 끝까지 운영)는 `wiki/profile.md` 표가 근거다. 항목마다 `<a class="work-link" href="#project-<id>">`로 프로젝트에 연결한다.
