@@ -25,8 +25,12 @@ description: 이하영 커리어 위키(wiki/)를 원본으로 포트폴리오(h
 - 프로젝트 하나 = `<article class="project <id>" id="project-<id>">`. 기존 article(살피 · 숨길)을 복사해 구조를 그대로 쓴다:
   `.project-cover`(색 · 제목 · 캐릭터 · 데모) / `.project-info`(제목 · proj-lead · proj-metrics · 프로젝트 정보 · 역할 · 팀) / `.trouble-card`.
 - 카드 배너 · 펼치기는 JS가 `.project-cover`에서 자동으로 만든다. 따로 만들지 않는다.
-- 화면 갤러리: `<button class="shot" data-shot="경로" data-title="설명"><img ...></button>` — 누르면 크게 보기가 열린다.
-- 웹 데모(iframe)는 `data-demo data-src=... data-w data-h`, 폰 데모는 `demo-embed--bare`.
+- **데모는 모두 왼쪽(`.project-cover`)에만** 둔다. 오른쪽(`.project-info`)에는 화면 캡처를 다시 넣지 않는다.
+- 사진을 나열하지 않는다. 실제 서비스를 조작한 단계별 캡처 + 누른 자리 + 단계 자막으로 자동 재생하는 데모로 만든다.
+  예: 살피 `public/demo/salpi/index.html`, 숨길 `public/demo/soomgil/player.html#web|officer|admin|app`
+  (캡처: `scripts/capture_soomgil_demo.py`, 배포 사이트가 멈춰 있으면 프로젝트를 로컬에서 띄워 캡처).
+- 웹 데모는 `laptop-frame` 안 `data-demo data-src=... data-w data-h`, 폰 데모는 `phone-wrap--bare` + `phone-shell` + `demo-embed--bare`(440 × 880). 전체보기 버튼은 JS가 자동으로 붙인다.
+- 순서: 주 사용자 웹 → 담당자 · 관리자 화면 → 모바일 앱.
 - 첫 화면(`#intro`)의 4단계(문제 찾기 · AI로 풀기 · 검증하기 · 끝까지 운영)는 `wiki/profile.md` 표가 근거다. 항목마다 `<a class="work-link" href="#project-<id>">`로 프로젝트에 연결한다.
 - 담당과 팀 몫을 나눠 쓴다(`역할` 칸 = 내 몫, `팀` 칸 = 팀원별).
 - 쓰기 규칙은 `PORTFOLIO_GUIDE.md`를 따른다(수식어 금지, 숫자 · 사실, 한 줄 = 한 사실).
