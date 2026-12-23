@@ -30,7 +30,7 @@ description: 이하영 커리어 위키(wiki/)를 원본으로 포트폴리오(h
   예: 살피 `public/demo/salpi/index.html`, 공용 재생기 `public/demo/player.html#<프로젝트>/<화면>` (예: `#soomgil/web`, `#salpi/app`, 타임라인은 `public/demo/<프로젝트>/flows/<화면>.js`)
   (캡처: `scripts/capture_demo.py`, 배포 사이트가 멈춰 있으면 프로젝트를 로컬에서 띄워 캡처).
 - 웹 데모는 `laptop-frame` 안 `data-demo data-src=... data-w data-h`, 폰 데모는 `phone-wrap--bare` + `phone-shell` + `demo-embed--bare`(440 × 880). 전체보기 버튼은 JS가 자동으로 붙인다.
-- 순서: 주 사용자 웹 → 담당자 · 관리자 화면 → 모바일 앱.
+- 순서: 주 사용자 웹 → 관리자 화면 → 담당자 화면 → 모바일 앱.
 - 첫 화면(`#intro`)의 4단계(문제 찾기 · AI로 풀기 · 검증하기 · 끝까지 운영)는 `wiki/profile.md` 표가 근거다. 항목마다 `<a class="work-link" href="#project-<id>">`로 프로젝트에 연결한다.
 - 담당과 팀 몫을 나눠 쓴다(`역할` 칸 = 내 몫, `팀` 칸 = 팀원별).
 - 쓰기 규칙은 `PORTFOLIO_GUIDE.md`를 따른다(수식어 금지, 숫자 · 사실, 한 줄 = 한 사실).
