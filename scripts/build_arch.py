@@ -15,6 +15,7 @@ EMBED_CSS = """
 .embed header,.embed footer{display:none}
 .embed .card{display:none;max-width:none;margin:0;box-shadow:none;border-radius:0;padding:14px 20px 10px}
 html[data-embed=arch] #arch,html[data-embed=flow] #flow,html[data-embed=seq] #seq{display:block}
+.embed .card .desc,.embed .card .legend{display:none}
 </style>"""
 EMBED_JS = """const ONLY = new URLSearchParams(location.search).get("only");
 const EMBED = new URLSearchParams(location.search).get("embed");
