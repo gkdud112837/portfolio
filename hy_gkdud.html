@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <title>이하영 | 문제를 찾고 AI로 빠르게 푸는 개발자</title>
 <style>
 :root {
@@ -15,7 +16,7 @@
 * { box-sizing:border-box; }
 html { scroll-behavior:smooth; }
 body {
-  margin:0; font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;
+  margin:0; font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,sans-serif;
   background:var(--page); color:var(--ink); line-height:1.65; letter-spacing:0.025em;
 }
 a { color:inherit; text-decoration:none; }
@@ -83,16 +84,6 @@ header {
   font-size:11.5px; font-weight:800; color:#2c3a56; white-space:nowrap;
 }
 .tech svg { width:15px; height:15px; flex:none; }
-/* 담당한 결과물 */
-.role-work { list-style:none; margin:0; padding:0; display:grid; gap:6px; }
-.role-work li { position:relative; padding-left:13px; font-size:13px; line-height:1.6; color:#43506d; word-break:keep-all; }
-.role-work li::before { content:''; position:absolute; left:0; top:.62em; width:5px; height:5px; border-radius:999px; background:var(--violet); }
-/* 어떤 프로젝트의 경험인지 표시 */
-.work-proj {
-  display:inline-block; margin-left:6px; padding:1px 7px; border-radius:999px;
-  background:#efe9ff; color:#5b43e0; font-style:normal; font-size:11px; font-weight:900;
-  letter-spacing:-.01em; vertical-align:1px; white-space:nowrap;
-}
 .intro-media > video, .intro-media > img { display:block; width:100%; height:100%; object-fit:contain; border:0; }
 /* 영상 사각형 가장자리를 투명하게 풀어 뒤 배경과 섞는다 */
 .intro-media > video { -webkit-mask-image:radial-gradient(ellipse closest-side at 50% 50%, #000 80%, transparent 100%); mask-image:radial-gradient(ellipse closest-side at 50% 50%, #000 80%, transparent 100%); }
@@ -158,7 +149,7 @@ h1 { position:relative; z-index:1; margin:30px 0 0; font-size:clamp(34px,4.2vw,5
 /* 자기소개 카드 — 주제별 블록 */
 .intro-block { position:relative; z-index:1; margin-top:34px; }
 .intro-block h3 { margin:0 0 12px; font-size:clamp(23px,2.2vw,29px); font-weight:950; letter-spacing:-.045em; line-height:1.35; }
-.intro-block p, .intro-block li { color:#475467; font-size:17px; line-height:1.82; word-break:keep-all; }
+.intro-block p, .intro-block li { color:#344054; font-size:19px; line-height:1.8; word-break:keep-all; }
 .intro-block p { margin:0; }
 .intro-block ol { margin:0; padding-left:22px; display:grid; gap:14px; }
 .intro-block ol li::marker { color:var(--violet); font-weight:900; }
@@ -353,7 +344,7 @@ h2 { margin:0; font-size:clamp(30px,3.5vw,46px); line-height:1.15; letter-spacin
 .sl-text { padding:24px 28px 28px; }
 .sl-no { display:inline-block; margin-right:10px; vertical-align:2px; font-size:14px; font-weight:950; letter-spacing:.12em; color:var(--violet); }
 .sl-text h3 { margin:0 0 8px; font-size:22px; letter-spacing:-.04em; }
-.sl-text p { margin:0; font-size:15.5px; line-height:1.8; word-break:keep-all; }
+.sl-text p { margin:0; font-size:16.5px; line-height:1.8; word-break:keep-all; }
 
 /* 01 기기 */
 .sl-devices { background:radial-gradient(120% 90% at 30% 20%,#fdfcff 0%,#ece8ff 55%,#dcd6ff 100%); }
@@ -366,17 +357,15 @@ h2 { margin:0; font-size:clamp(30px,3.5vw,46px); line-height:1.15; letter-spacin
 .dv-phone { position:absolute; right:10%; top:58px; width:23%; padding:6px; border-radius:22px; background:linear-gradient(160deg,#4a4f66,#20243a); box-shadow:inset 0 2px 0 rgba(255,255,255,.2), 0 22px 30px rgba(76,60,170,.3); transform:rotate(6deg); }
 .dv-pscreen { aspect-ratio:9/19.5; border-radius:16px; overflow:hidden; background:#fff; }
 
-/* 02 캐릭터 지도 — 가운데 나, 왼쪽 번역의 민족 · 살피, 오른쪽 오라카이 · 황금어장 · 싸브리타임 */
-.sl-charmap { background:radial-gradient(circle at 50% 54%,rgba(255,255,255,.95) 0 17%,rgba(255,255,255,0) 34%); }
-.cm-lines { position:absolute; inset:0; width:100%; height:100%; }
-.cm-lines path { fill:none; stroke:#a99dff; stroke-width:.5; stroke-dasharray:1.6 1.6; vector-effect:non-scaling-stroke; }
-.cm-char { position:absolute; transform:translate(-50%,-50%); width:auto; object-fit:contain; filter:drop-shadow(0 12px 16px rgba(40,30,110,.22)); }
-.cm-me { left:50%; top:54%; height:68%; }
-.cm-bunmin { left:22%; top:30%; height:40%; }
-.cm-salpi { left:27%; top:73%; height:38%; }
-.cm-ora { left:71%; top:26%; height:34%; }
-.cm-gold { left:88%; top:53%; height:40%; }
-.cm-ssa { left:71%; top:77%; height:38%; }
+/* 01 문제 찾기 — 주제를 정한 숫자 두 개 */
+.sl-find { display:grid; align-content:center; gap:22px; padding:24px 28px; background:#fbfaff; }
+.fd-row { display:grid; grid-template-columns:auto 1fr; column-gap:16px; align-items:center; }
+.fd-k { grid-column:1 / -1; font-size:12.5px; font-weight:900; color:#667085; margin-bottom:2px; }
+.fd-big { font-size:40px; font-weight:900; letter-spacing:-.04em; color:var(--violet); line-height:1; font-variant-numeric:tabular-nums; }
+.fd-row p { margin:0; font-size:13.5px; line-height:1.5; color:#344054; word-break:keep-all; }
+.fd-bar { grid-column:1 / -1; display:grid; gap:3px; margin-top:10px; }
+.fd-bar i { display:block; height:8px; border-radius:0 4px 4px 0; background:var(--violet); min-width:3px; }
+.fd-bar i.old { background:#8b93a5; }
 
 /* 03 그래프 — 수정 전(회색)은 기준선, 수정 후(보라)가 주인공. 값은 막대 끝에 직접 표기 */
 .sl-chart { padding:22px 26px 16px; background:#fbfaff; display:flex; flex-direction:column; }
@@ -425,7 +414,6 @@ h2 { margin:0; font-size:clamp(30px,3.5vw,46px); line-height:1.15; letter-spacin
 @media (prefers-reduced-motion:reduce) { .rt-pen, .rt-freeze { animation:none !important; } .rt-bad .rt-freeze { opacity:1; } }
 @media (max-width:720px) {
   .sl-visual { height:250px; }
-  .cm-me { height:56%; } .cm-bunmin, .cm-salpi, .cm-ssa, .cm-gold { height:32%; } .cm-ora { height:28%; }
   .sl-rt { gap:6px; padding:0 10px; } .rt-view { height:120px; } .rt-top span { display:none; }
   .ch-row { grid-template-columns:80px 1fr; }
   .sl-chart { height:auto; }
@@ -1069,13 +1057,23 @@ footer { padding:34px 0 60px; text-align:center; color:var(--muted); font-size:1
 .rn-no { font-style:normal; margin-right:8px; font-size:13px; font-weight:950; letter-spacing:.12em; color:var(--violet); }
 .role-node b { margin-bottom:8px; }
 .rn-claim { margin:0 0 11px; font-size:13px; line-height:1.6; color:#43506d; word-break:keep-all; }
-.rn-proof { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
-.proof { display:inline-flex; align-items:center; padding:4px 10px; border-radius:999px; background:#f2f5fb; border:1px solid #e4eaf6; font-size:11.5px; font-weight:800; color:#2c3a56; white-space:nowrap; }
-.work-link { display:block; border-radius:8px; margin:-2px -6px; padding:2px 6px; transition:background .15s ease; }
-.work-link:hover, .work-link:focus-visible { background:rgba(107,92,255,.1); outline:none; }
-.work-link:hover .work-proj { background:var(--violet); color:#fff; }
+.intro-wrap { grid-template-rows:auto repeat(6, 1fr); row-gap:12px; }
+.intro-media { grid-row:2 / span 6; }
+.role-node[data-pos$="l"] { grid-column:1; justify-self:end; }
+.role-node[data-pos$="r"] { grid-column:3; justify-self:start; }
+.role-node[data-pos="1l"] { grid-row:2 / span 2; animation-delay:.35s; }
+.role-node[data-pos="2r"] { grid-row:3 / span 2; animation-delay:.6s; }
+.role-node[data-pos="3l"] { grid-row:4 / span 2; animation-delay:.85s; }
+.role-node[data-pos="4r"] { grid-row:5 / span 2; animation-delay:1.1s; }
+.role-node[data-pos="5l"] { grid-row:6 / span 2; animation-delay:1.35s; }
+.role-node[data-pos] { width:min(440px, 100%); padding:20px 24px; }
+.role-node b { font-size:20px; margin-bottom:8px; }
+.rn-no { font-size:15px; }
+.rn-claim { margin:0; font-size:16px; line-height:1.6; }
 @media (max-width: 980px) {
   .intro-head { grid-row:auto; order:-2; margin-top:52px; }
+  .intro-wrap { grid-template-rows:auto; }
+  .role-node[data-pos] { grid-column:1; justify-self:stretch; }
   .intro-media, .role-node[data-pos] { grid-row:auto; }
 }
 
@@ -1327,23 +1325,22 @@ details.more > summary em { font-style:normal; font-size:13.5px; font-weight:700
 .lv-cmp b { font-weight:950; color:var(--violet); }
 .lv-cmp em { font-style:normal; font-weight:800; color:#98a2b3; }
 .lv-cmp:first-of-type b, .lv-cmp:first-of-type em { font-size:12px; color:#667085; }
-/* 활용 모델 */
-.model-list { display:grid; gap:8px; }
-.mrow { display:grid; grid-template-columns:48px minmax(0,1.3fr) 104px minmax(0,2fr); align-items:center; gap:16px; padding:14px 18px; border-radius:16px; background:rgba(255,255,255,.86); border:1px solid #e4eaf6; }
-.mrow.mhead { background:none; border:0; padding:0 18px; font-size:12.5px; font-weight:900; color:#667085; letter-spacing:.04em; }
-.mi { display:grid; place-items:center; width:44px; height:44px; border-radius:14px; }
-.mi svg { width:24px; height:24px; }
-.mi-llm, .mi-agent { background:#fff1e8; color:#e86a2e; }
-.mi-train, .mi-cluster, .mi-tune { background:#e7f7f0; color:#128553; }
-.mi-device, .mi-vision { background:#efedff; color:var(--violet); }
+/* 활용 모델 — 프로젝트별로 묶고, 아이콘은 배경 없는 선 */
+.model-list { display:grid; gap:14px; }
+.mgroup { display:grid; grid-template-columns:120px minmax(0,1fr); gap:20px; padding:18px 22px; border-radius:18px; background:rgba(255,255,255,.86); border:1px solid #e4eaf6; }
+.mproj { margin:12px 0 0; font-size:16px; font-weight:900; letter-spacing:-.03em; color:#101522; }
+.mrows { display:grid; }
+.mrow { display:grid; grid-template-columns:28px minmax(0,1.2fr) minmax(0,1.8fr); align-items:start; gap:16px; padding:12px 0; }
+.mrow + .mrow { border-top:1px solid #edf0f7; }
+.mi { display:block; color:#475467; padding-top:2px; }
+.mi svg { display:block; width:26px; height:26px; }
 .mname b { display:block; font-size:16px; letter-spacing:-.03em; color:#101522; line-height:1.4; word-break:keep-all; }
-.mname small { font-size:12.5px; font-weight:800; color:#667085; }
-.mrow .ai-proj-tag { justify-self:start; }
-.mrow p { margin:0; font-size:14.5px; line-height:1.6; color:#344054; word-break:keep-all; }
+.mname small { font-size:12.5px; font-weight:700; color:#667085; }
+.mrow p { margin:0; font-size:15px; line-height:1.6; color:#344054; word-break:keep-all; }
 @media (max-width:900px) {
   .as-learn { grid-template-columns:1fr !important; }
-  .mrow { grid-template-columns:44px 1fr; } .mrow.mhead { display:none; }
-  .mrow .ai-proj-tag, .mrow p { grid-column:2; }
+  .mgroup { grid-template-columns:1fr; gap:4px; } .mproj { margin:0; }
+  .mrow { grid-template-columns:28px 1fr; } .mrow p { grid-column:2; }
   .proj-more { padding:8px 22px 24px; }
 }
 
@@ -1597,39 +1594,36 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
     <svg class="intro-links" aria-hidden="true"></svg>
 
     <div class="intro-head">
-      <p class="ih-kicker">Problem Solver · AX Developer</p>
-      <h1>현장의 문제를 <mark>먼저 찾고</mark>, AI로 <mark>빠르게 풀어</mark>, <mark>숫자로 검증</mark>함</h1>
+      <p class="ih-kicker">Product Planning · AX Development</p>
+      <h1><mark>기획하는</mark> 개발자, <mark>만들 줄 아는</mark> 기획자</h1>
     </div>
-    <div class="role-node" data-pos="tl">
+    <div class="role-node" data-pos="1l">
       <b><i class="rn-no">01</i>문제를 먼저 찾음</b>
-      <p class="rn-claim">만들기 전에 현장 글 · 민원 · 공공 데이터로 문제가 진짜인지 잼</p>
-      <div class="rn-proof"><span class="proof">카페 글 497장</span><span class="proof">민원 173 → 13,451건</span><span class="proof">음식점 3만 곳 군집</span></div>
-      <ul class="role-work"><li><a class="work-link" href="#project-salpi">사장님 글 497장 분류 → 원가 계산 고민 52%<em class="work-proj">살피</em></a></li><li><a class="work-link" href="#project-soomgil">서구 악취 민원 77배 → '냄새 예보'로 정의<em class="work-proj">숨길</em></a></li></ul>
+      <p class="rn-claim">만들기 전에 현장 글 · 민원 · 공공 데이터로<br>문제가 진짜인지 확인함</p>
     </div>
 
-    <div class="role-node" data-pos="tr">
-      <b><i class="rn-no">02</i>AI로 빠르게 풂 · AX</b>
-      <p class="rn-claim">AI 도구로 기획부터 배포까지 빠르게 만들고, 판단에 쓰는 숫자는 코드와 학습 모델이 냄</p>
-      <div class="rn-proof"><span class="proof">2주 만에 웹 · 앱 배포</span><span class="proof">AI 에이전트 5개</span><span class="proof">챗봇 177.7 → 11.4초</span></div>
-      <ul class="role-work"><li><a class="work-link" href="#project-salpi">안내 + 시세 · 원가 · 재고 담당 에이전트 챗봇<em class="work-proj">살피</em></a></li><li><a class="work-link" href="#project-soomgil">예측 · 코치 · 제보 확인 · 리포트 · 검증 에이전트<em class="work-proj">숨길</em></a></li><li><a class="work-link" href="#project-bunmin">온디바이스 AI 실시간 강의 번역<em class="work-proj">번역의 민족</em></a></li></ul>
+    <div class="role-node" data-pos="2r">
+      <b><i class="rn-no">02</i>AI로 빠르게 만듦 · AX</b>
+      <p class="rn-claim">AI 도구로 기획부터 배포까지 2주 만에<br>판단에 쓰는 숫자는 코드와 학습 모델이 냄</p>
     </div>
 
     <div class="intro-media">
       <video src="public/intro/hy_notebook_8x9.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
     </div>
 
-    <div class="role-node" data-pos="bl">
+    <div class="role-node" data-pos="3l">
       <b><i class="rn-no">03</i>고치기 전에 검증함</b>
-      <p class="rn-claim">채점 도구부터 만들고, 기준을 넘을 때만 바꿈</p>
-      <div class="rn-proof"><span class="proof">오답률 37.6 → 17.2%</span><span class="proof">1시간 뒤 적중 85.7%</span><span class="proof">지연 300 → 50ms</span></div>
-      <ul class="role-work"><li><a class="work-link" href="#project-salpi">5년치 되돌려 채점 · 매일 재학습<em class="work-proj">살피</em></a></li><li><a class="work-link" href="#project-soomgil">센서 흔들림을 냄새로 배운 정답 기준 재정의<em class="work-proj">숨길</em></a></li><li><a class="work-link" href="#project-bunmin">JPEG → WebRTC 전환으로 화면 공유 지연 해결<em class="work-proj">번역의 민족</em></a></li><li><a class="work-link" href="#project-oracaree">좌표 보정 + 보간으로 지도 마커 튐 해결<em class="work-proj">오라카이</em></a></li></ul>
+      <p class="rn-claim">채점 도구부터 만들고<br>기준을 넘을 때만 바꿈</p>
     </div>
 
-    <div class="role-node" data-pos="br">
+    <div class="role-node" data-pos="4r">
       <b><i class="rn-no">04</i>끝까지 운영함</b>
-      <p class="rn-claim">웹 · 안드로이드 앱 배포, 매일 학습 · 자동 채점 · 알림까지 직접 돌림</p>
-      <div class="rn-proof"><span class="proof">웹 + 앱 배포 2개</span><span class="proof">GitHub Actions</span><span class="proof">팀장 2회</span></div>
-      <ul class="role-work"><li><a class="work-link" href="#project-salpi">팀장 · 앱 알림 · 카카오 아침 시세 · 구독 결제<em class="work-proj">살피</em></a></li><li><a class="work-link" href="#project-soomgil">팀장 · 서버 · 앱 알림 · 매시 예측 검증<em class="work-proj">숨길</em></a></li><li><a class="work-link" href="#project-oracaree">Kotlin · Compose 안드로이드 앱<em class="work-proj">오라카이</em><em class="work-proj">싸브리타임</em></a></li></ul>
+      <p class="rn-claim">웹 · 안드로이드 앱 배포<br>매일 재학습 · 자동 채점 · 알림까지 직접 운영</p>
+    </div>
+
+    <div class="role-node" data-pos="5l">
+      <b><i class="rn-no">05</i>UX/UI · 캐릭터 디자인</b>
+      <p class="rn-claim">프로젝트마다 컨셉 · 캐릭터를 직접 만들고<br>Figma로 화면을 설계함</p>
     </div>
   </div>
 </section>
@@ -1641,26 +1635,29 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
   <div class="container hero-grid">
     <div class="hero-card summary-panel">
       <div class="intro-block">
-        <h3>웹과 앱을 모두 개발</h3>
+        <h3>문제를 찾고 푸는 방식</h3>
         <ol>
-          <li>React·TypeScript로 실시간 강의 번역 웹, <br>Vue.js·Django로 영화 추천 웹을 개발했음<br>JavaScript·FastAPI로 원가 계산 · 시세 예측 웹을 개발하고 있음</li>
-          <li>Kotlin·Jetpack Compose로 Android 앱 2개를 개발했음<br>자율주행 택시 호출 앱은 Android 단독 개발, <br>교육생 커뮤니티 앱은 UI 설계와 주요 화면을 구현했음</li>
+          <li>만들기 전에 현장 데이터부터 모음<br>살피: 자영업자 카페 글 497장 분류 → 원가 계산 고민 52%<br>숨길: 서구 악취 민원 173건 → 13,451건 (2022 → 2023)</li>
+          <li>문제를 한 문장으로 정하고, 누가 · 언제 쓰는지에 맞춰 기능 범위를 자름</li>
+          <li>AI 도구로 빠르게 만들어 배포하고, 실제 데이터로 다시 확인함</li>
         </ol>
       </div>
 
       <div class="intro-block">
-        <h3>실시간 문제를 해결</h3>
+        <h3>데이터 검증 먼저</h3>
         <ol>
-          <li>WebRTC 전환으로 화면 공유 지연을, 좌표 보정으로 지도 마커 튐을 해결했음</li>
-          <li>비동기 데이터를 한 곳에서 관리함<br>슬라이드, 번역, 자막이 서로 다른 시점에 도착하던 문제를 Zustand 단일 store와 요청·완료 단계 분리로 해결했음</li>
+          <li>고치기 전에 채점 도구부터 만듦<br>살피 시세 예측을 5년치 과거 자료로 되돌려 채점 → 정반대 예측 41.5% → 26.2%</li>
+          <li>숨길 예측 모델이 센서의 작은 흔들림까지 냄새로 배운 것을 찾아 정답 기준부터 다시 정함<br>→ 1시간 뒤 냄새 적중 85.7%</li>
+          <li>AI에는 영수증 '읽기'까지만 맡기고, 원가율처럼 판단에 쓰는 숫자는 규칙으로 계산함</li>
         </ol>
       </div>
 
       <div class="intro-block">
-        <h3>고치기 전에 데이터 검증 먼저</h3>
+        <h3>실시간 문제 해결 경험</h3>
         <ol>
-          <li>시세 예측 공식을 5년치 과거 자료로 되돌려 채점해, 정반대로 말하는 예측을 41.5%에서 26.2%로 줄였음</li>
-          <li>AI에는 영수증 '읽기'까지만 맡기고, 원가율처럼 판단에 쓰는 숫자는 규칙으로 계산하도록 나눴음</li>
+          <li>강의 화면 공유: JPEG 반복 전송 → WebRTC 전환<br>지연 300~500ms → 50ms 이하</li>
+          <li>지도 차량 마커가 튀고 뒤로 가던 문제를 좌표 보정 + 보간으로 해결</li>
+          <li>슬라이드 · 번역 · 자막이 서로 다른 시점에 도착하던 문제를 Zustand 단일 store와 요청 · 완료 단계 분리로 해결</li>
         </ol>
       </div>
 
@@ -1700,26 +1697,29 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
     </div>
     <div class="role-fit">
       <article class="role-card sl">
-        <div class="sl-visual sl-devices" aria-hidden="true">
-          <div class="dv-laptop">
-            <div class="dv-lid"><div class="dv-screen"><img src="public/demo/salpi/assets/home.jpg" alt=""></div></div>
-            <div class="dv-base"></div>
-          </div>
-          <div class="dv-phone"><div class="dv-pscreen"><img src="public/strength/oracaree-phone.jpg" alt=""></div></div>
+        <div class="sl-visual sl-find">
+          <div class="fd-row"><span class="fd-k">살피</span><b class="fd-big">52%</b><p>자영업자 카페 글 497장을 직접 분류<br>1위 고민은 '원가 계산'</p>
+            <div class="fd-bar"><i style="width:52%"></i></div></div>
+          <div class="fd-row"><span class="fd-k">숨길</span><b class="fd-big">77배</b><p>서구 악취 민원 2022년 173건<br>→ 2023년 13,451건</p>
+            <div class="fd-bar two"><i class="old" style="width:1.3%"></i><i style="width:100%"></i></div></div>
         </div>
-        <div class="sl-text"><h3><span class="sl-no">01</span>웹도 앱도 만듦</h3><p>React · Vue.js로 웹을, Kotlin · Jetpack Compose와 React Native로 앱을 만들었음<br>한쪽에 치우치지 않고 필요한 쪽을 맡을 수 있음</p></div>
+        <div class="sl-text"><h3><span class="sl-no">01</span>문제 찾기</h3><p>만들기 전에 현장 글 · 민원 · 공공 데이터로 문제가 진짜인지 먼저 잼<br>살피는 가정했던 '구매 타이밍' 대신 '원가 계산'으로 주제를 바꿨음</p></div>
       </article>
       <article class="role-card sl">
-        <div class="sl-visual sl-charmap">
-          <svg class="cm-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 52 L22 30 M50 52 L27 72 M50 52 L71 26 M50 52 L87 52 M50 52 L71 76"/></svg>
-          <img class="cm-char cm-me" src="public/strength/me-apple.png" alt="나 캐릭터">
-          <img class="cm-char cm-bunmin" data-src-from="#project-bunmin .cover-character img" alt="번역의 민족 캐릭터">
-          <img class="cm-char cm-salpi" src="public/strength/salpi-pointer.png" alt="살피 캐릭터">
-          <img class="cm-char cm-ora" data-src-from="#project-oracaree .cover-character img" alt="오라카이 캐릭터">
-          <img class="cm-char cm-gold" data-src-from="#project-goldfish .cover-character img" alt="황금어장 캐릭터">
-          <img class="cm-char cm-ssa" data-src-from="#project-ssabree .cover-character img" alt="싸브리타임 캐릭터">
+        <div class="sl-visual sl-rt">
+          <div class="rt-screen rt-bad">
+            <div class="rt-top"><b>BEFORE</b><span>JPEG 반복 전송</span></div>
+            <div class="rt-view"><div class="rt-slide"><i></i><i></i><i></i></div><div class="rt-pen"></div><span class="rt-freeze">Freeze</span></div>
+            <div class="rt-foot">지연 300~500ms</div>
+          </div>
+          <div class="rt-arrow" aria-hidden="true">→</div>
+          <div class="rt-screen rt-good">
+            <div class="rt-top"><b>AFTER</b><span>WebRTC · Canvas 3-Layer</span></div>
+            <div class="rt-view"><div class="rt-slide"><i></i><i></i><i></i></div><div class="rt-pen"></div></div>
+            <div class="rt-foot">지연 50ms 이하</div>
+          </div>
         </div>
-        <div class="sl-text"><h3><span class="sl-no">02</span>UI·UX 및 캐릭터 디자인을 직접 함</h3><p>프로젝트마다 컨셉 · 캐릭터를 직접 만들고 Figma로 화면을 설계함<br>위 캐릭터는 모두 AI를 프롬프팅해 뽑고 가공했음</p></div>
+        <div class="sl-text"><h3><span class="sl-no">02</span>실시간 기능에 강함</h3><p>WebRTC · WebSocket으로 지연을 줄이고 끊김 없는 화면을 만듦<br>강의 화면 공유 지연을 300~500ms에서 50ms 이하로 줄이고, 지도의 차량 마커 튐을 없앴음</p></div>
       </article>
       <article class="role-card sl">
         <div class="sl-visual sl-chart">
@@ -1737,20 +1737,14 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
         <div class="sl-text"><h3><span class="sl-no">03</span>수정 전 먼저 검증함</h3><p>살피의 시세 예측이 맞는지 5년치 과거 자료로 먼저 채점했음<br>그 결과로 공식을 고쳐 정반대 예측을 41.5%에서 26.2%로 줄였고, 효과가 없는 요인은 넣지 않고 뺐음</p></div>
       </article>
       <article class="role-card sl">
-        <div class="sl-visual sl-rt">
-          <div class="rt-screen rt-bad">
-            <div class="rt-top"><b>BEFORE</b><span>JPEG 반복 전송</span></div>
-            <div class="rt-view"><div class="rt-slide"><i></i><i></i><i></i></div><div class="rt-pen"></div><span class="rt-freeze">Freeze</span></div>
-            <div class="rt-foot">지연 300~500ms</div>
+        <div class="sl-visual sl-devices" aria-hidden="true">
+          <div class="dv-laptop">
+            <div class="dv-lid"><div class="dv-screen"><img src="public/demo/salpi/assets/home.jpg" alt=""></div></div>
+            <div class="dv-base"></div>
           </div>
-          <div class="rt-arrow" aria-hidden="true">→</div>
-          <div class="rt-screen rt-good">
-            <div class="rt-top"><b>AFTER</b><span>WebRTC · Canvas 3-Layer</span></div>
-            <div class="rt-view"><div class="rt-slide"><i></i><i></i><i></i></div><div class="rt-pen"></div></div>
-            <div class="rt-foot">지연 50ms 이하</div>
-          </div>
+          <div class="dv-phone"><div class="dv-pscreen"><img src="public/strength/oracaree-phone.jpg" alt=""></div></div>
         </div>
-        <div class="sl-text"><h3><span class="sl-no">04</span>실시간 기능에 강함</h3><p>WebRTC · WebSocket으로 지연을 줄이고 끊김 없는 화면을 만듦<br>강의 화면 공유 지연을 300~500ms에서 50ms 이하로 줄이고, 지도의 차량 마커 튐을 없앴음</p></div>
+        <div class="sl-text"><h3><span class="sl-no">04</span>웹앱 경험</h3><p>웹: React · TypeScript 강의 번역, Vue.js · Django 영화 추천, JavaScript · FastAPI 원가 계산 · 시세 예측<br>앱: Kotlin · Jetpack Compose 안드로이드 앱 2개 (택시 호출 앱은 단독 개발)</p></div>
       </article>
     </div>
   </div>
@@ -1875,16 +1869,10 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 
     <h3 class="sub-h">활용 모델 <small>어떤 모델에 어떤 일을 맡겼는지</small></h3>
     <div class="model-list">
-      <div class="mrow mhead"><span></span><span>모델</span><span>프로젝트</span><span>맡긴 일</span></div>
-      <div class="mrow"><i class="mi mi-llm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M12 7.8l.9 1.8 1.8.9-1.8.9-.9 1.8-.9-1.8-1.8-.9 1.8-.9z"/></svg></i><div class="mname"><b>Gemini 3.8 Flash · 3.5 Flash-Lite</b><small>LLM · 비전</small></div><span class="ai-proj-tag">살피</span><p>영수증 사진 → 품목 · 수량 · 금액 읽기<br>재학습 실험 2개 고르기 · 챗봇 예비</p></div>
-      <div class="mrow"><i class="mi mi-agent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="18" r="2.2"/><path d="M12 7.2v4M12 11.2l-5.4 5M12 11.2l5.4 5"/></svg></i><div class="mname"><b>Groq gpt-oss-120b · qwen3.8-27b</b><small>LLM · 에이전트</small></div><span class="ai-proj-tag">살피</span><p>챗봇 안내 + 시세 · 원가 · 구매 담당 3개<br>도구 5~9개를 골라 호출, 막힌 모델은 건너뜀</p></div>
-      <div class="mrow"><i class="mi mi-agent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="18" r="2.2"/><path d="M12 7.2v4M12 11.2l-5.4 5M12 11.2l5.4 5"/></svg></i><div class="mname"><b>Groq gpt-oss-120b → qwen3.8-27b → gpt-oss-20b</b><small>LLM · 에이전트 5개</small></div><span class="ai-proj-tag">숨길</span><p>예보 이유 · 생활 코치 · 주간 리포트 · 제보 확인 · 검증 평가 글<br>모두 막히면 정해진 문장</p></div>
-      <div class="mrow"><i class="mi mi-train"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11M10 20V5M16 20v-6M2 20h20"/><path d="M4 9l6-4 6 7 5-5"/></svg></i><div class="mname"><b>그래디언트 부스팅 (numpy 직접 구현)</b><small>직접 학습</small></div><span class="ai-proj-tag">살피</span><p>야채 · 과일 7일 시세 예측<br>5년 자료 약 4만 줄, 매일 06:00 재학습</p></div>
-      <div class="mrow"><i class="mi mi-train"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11M10 20V5M16 20v-6M2 20h20"/><path d="M4 9l6-4 6 7 5-5"/></svg></i><div class="mname"><b>LightGBM (나무 200개) + 입자 확산 계산</b><small>직접 학습</small></div><span class="ai-proj-tag">숨길</span><p>동 49곳 × 20시간 악취 1~5단계 예측<br>변수 15개, 매일 06:30 재학습</p></div>
-      <div class="mrow"><i class="mi mi-cluster"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="8" r="2"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="16" r="2"/><circle cx="17" cy="16" r="2"/><circle cx="12" cy="11.5" r="1.5"/></svg></i><div class="mname"><b>k-means 군집</b><small>실험</small></div><span class="ai-proj-tag">살피</span><p>사장님 세그먼트 실험<br>실루엣 계수로 군집 수 결정</p></div>
-      <div class="mrow"><i class="mi mi-device"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="10" rx="1.5"/><path d="M2 19h20M9 9.5v1M12 8v4M15 9v2"/></svg></i><div class="mname"><b>Whisper (int8) · NLLB-200 · Piper TTS</b><small>온디바이스</small></div><span class="ai-proj-tag">번역의 민족</span><p>강의 음성 인식 → 번역 → 음성 합성<br>GPU · 서버 없이</p></div>
-      <div class="mrow"><i class="mi mi-vision"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5h3M20 8V5h-3M4 16v3h3M20 16v3h-3"/><circle cx="12" cy="12" r="3"/></svg></i><div class="mname"><b>Qwen3-VL · Surya OCR</b><small>온디바이스 · 비전</small></div><span class="ai-proj-tag">번역의 민족</span><p>강의 자료 화면의 글자 · 도표 인식</p></div>
-      <div class="mrow"><i class="mi mi-tune"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4v16M12 4v16M19 4v16"/><circle cx="5" cy="9" r="2"/><circle cx="12" cy="15" r="2"/><circle cx="19" cy="8" r="2"/></svg></i><div class="mname"><b>이미지 분류 모델 파인 튜닝</b><small>직접 학습 · PEFT · 양자화</small></div><span class="ai-proj-tag">Kaggle</span><p>Colab GPU에서 학습<br>정확도 60 → 83점</p></div>
+      <div class="mgroup"><h4 class="mproj">살피</h4><div class="mrows"><div class="mrow"><i class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-2.4-1.6L13.2 21 12 20.2 10.8 21l-2.4-1.6L6 21z"/><path d="M9 8h6M9 11.5h6M9 15h3.5"/></svg></i><div class="mname"><b>Gemini 3.8 Flash · 3.5 Flash-Lite</b><small>LLM · 비전</small></div><p>영수증 사진 → 품목 · 수량 · 금액 읽기<br>재학습 실험 2개 고르기 · 챗봇 예비</p></div><div class="mrow"><i class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 12h10M7 12c5 0 5-7 10-7M7 12c5 0 5 7 10 7"/></svg></i><div class="mname"><b>Groq gpt-oss-120b · qwen3.8-27b</b><small>LLM · 에이전트</small></div><p>챗봇 안내 + 시세 · 원가 · 구매 담당 3개<br>도구 5~9개를 골라 호출, 막힌 모델은 건너뜀</p></div><div class="mrow"><i class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M3 16l4-5 4 3 4-6"/><path d="M15 8l6-3" stroke-dasharray="2 2.6"/></svg></i><div class="mname"><b>그래디언트 부스팅 (numpy 직접 구현)</b><small>직접 학습</small></div><p>야채 · 과일 7일 시세 예측<br>5년 자료 약 4만 줄, 매일 06:00 재학습</p></div><div class="mrow"><i class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="7" r="1.6"/><circle cx="9.5" cy="9.5" r="1.6"/><circle cx="16.5" cy="6" r="1.6"/><circle cx="18" cy="10" r="1.6"/><circle cx="9" cy="17" r="1.6"/><circle cx="13" cy="18.5" r="1.6"/></svg></i><div class="mname"><b>k-means 군집</b><small>실험</small></div><p>사장님 세그먼트 실험<br>실루엣 계수로 군집 수 결정</p></div></div></div>
+      <div class="mgroup"><h4 class="mproj">숨길</h4><div class="mrows"><div class="mrow"><i class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 12h10M7 12c5 0 5-7 10-7M7 12c5 0 5 7 10 7"/></svg></i><div class="mname"><b>Groq gpt-oss-120b → qwen3.8-27b → gpt-oss-20b</b><small>LLM · 에이전트 5개</small></div><p>예보 이유 · 생활 코치 · 주간 리포트 · 제보 확인 · 검증 평가 글<br>모두 막히면 정해진 문장</p></div><div class="mrow"><i class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h11a3 3 0 1 0-3-3"/><path d="M3 13h15a3 3 0 1 1-3 3"/><path d="M3 17h6"/></svg></i><div class="mname"><b>LightGBM (나무 200개) + 입자 확산 계산</b><small>직접 학습</small></div><p>동 49곳 × 20시간 악취 1~5단계 예측<br>변수 15개, 매일 06:30 재학습</p></div></div></div>
+      <div class="mgroup"><h4 class="mproj">번역의 민족</h4><div class="mrows"><div class="mrow"><i class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4M8 6.5v11M12 3.5v17M16 7.5v9M20 10.5v3"/></svg></i><div class="mname"><b>Whisper (int8) · NLLB-200 · Piper TTS</b><small>온디바이스</small></div><p>강의 음성 인식 → 번역 → 음성 합성<br>GPU · 서버 없이</p></div><div class="mrow"><i class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/><path d="M8 10h8M8 14h5"/></svg></i><div class="mname"><b>Qwen3-VL · Surya OCR</b><small>온디바이스 · 비전</small></div><p>강의 자료 화면의 글자 · 도표 인식</p></div></div></div>
+      <div class="mgroup"><h4 class="mproj">Kaggle</h4><div class="mrows"><div class="mrow"><i class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></i><div class="mname"><b>이미지 분류 모델 파인 튜닝</b><small>직접 학습 · PEFT · 양자화</small></div><p>Colab GPU에서 학습<br>정확도 60 → 83점</p></div></div></div>
     </div>
   </div>
 </section>
