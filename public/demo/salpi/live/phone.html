@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>살피 — 앱 데모</title>
+<style>
+/* 폰 데모 규격 (player.html #…/app 과 같음): 페이지 440 x 880, 폰 380 x 800 (좌 30 · 상 40), 화면 360 x 780, 바탕 투명.
+   안드로이드 앱은 같은 웹사이트를 웹뷰로 띄우므로, 안쪽은 실제 웹 화면(index.html)을 폰 폭으로 연 것. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 440px; height: 880px; overflow: hidden; background: transparent; }
+.phone { position: absolute; left: 30px; top: 40px; width: 380px; height: 800px; border: 10px solid #16161a; border-radius: 34px; overflow: hidden; background: #fbfbfb; }
+.phone iframe { display: block; width: 360px; height: 780px; border: 0; border-radius: 24px; background: #fff; }
+</style>
+</head>
+<body>
+<div class="phone"><iframe id="screen" title="살피 앱 화면"></iframe></div>
+<script>
+  // 바깥 해시(#app+autoplay+kiosk+sync)를 안쪽에 #appin+… 으로 넘김. 부모가 보내는 demo-start 는 안쪽으로 전달
+  var t = location.hash.slice(1).split("+").filter(function (x) { return x && x !== "app"; });
+  var f = document.getElementById("screen");
+  f.src = "index.html#" + ["appin"].concat(t).join("+");
+  addEventListener("message", function (e) { if (e.source !== f.contentWindow && f.contentWindow) f.contentWindow.postMessage(e.data, "*"); });
+</script>
+</body>
+</html>

@@ -1631,6 +1631,14 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 .cover-head__text .cover-solve { display:none; }
 .closing-h { margin:6px 0 0; font-size:28px; font-weight:950; letter-spacing:-.04em; color:#fff; }
 #role-fit .closing { margin-top:28px; }
+.board-embed { position:relative; height:460px; border-radius:14px; overflow:hidden; border:1px solid #e4eaf6; background:#f3f4f8; }
+.board-embed iframe { width:100%; height:100%; border:0; pointer-events:none; }
+.board-open { position:absolute; inset:0; border:0; background:transparent; cursor:zoom-in; }
+.board-open span { position:absolute; right:12px; bottom:12px; padding:7px 13px; border-radius:999px; background:rgba(16,21,34,.72); color:#fff; font:800 12.5px/1 inherit; font-family:inherit; }
+.board-open:hover span { background:rgba(16,21,34,.92); }
+.lb-board { width:96vw; height:calc(94vh - 88px); border-radius:14px; background:#f3f4f8; }
+.lb-board iframe { width:100%; height:100%; border:0; }
+@media (max-width:560px) { .board-embed { height:360px; } }
 </style>
 </head>
 <body>
@@ -1882,17 +1890,17 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
             <div class="laptop-frame">
               <div class="laptop-bar duo-bar"><b>살피 웹</b><span>시세 예측 · 나의 가게 · 영수증 · 챗봇</span></div>
               <div class="laptop-screen">
-                <div class="demo-embed" data-demo data-src="public/demo/salpi/index.html" data-w="1120" data-h="700">
+                <div class="demo-embed" data-demo data-src="public/demo/salpi/live/index.html#autoplay+kiosk" data-w="1120" data-h="700">
                   <div class="demo-embed__scaler"></div>
                   <div class="demo-embed__shield" aria-hidden="true"></div>
-                  <button class="demo-expand" type="button" data-expand-src="public/demo/salpi/index.html" data-expand-w="1120" data-expand-h="700" data-expand-title="살피 데모"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>전체보기</button>
+                  <button class="demo-expand" type="button" data-expand-src="public/demo/salpi/live/index.html#autoplay+kiosk" data-expand-w="1120" data-expand-h="700" data-expand-title="살피 데모"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>전체보기</button>
                 </div>
               </div>
             </div>
             <div class="cover-sub">살피 모바일 · 안드로이드 앱</div>
             <div class="phone-wrap phone-wrap--bare">
               <div class="phone-shell" aria-hidden="true"></div>
-              <div class="demo-embed demo-embed--bare" data-demo data-src="public/demo/player.html#salpi/app" data-w="440" data-h="880" data-fit="contain">
+              <div class="demo-embed demo-embed--bare" data-demo data-src="public/demo/salpi/live/index.html#app+autoplay+kiosk" data-w="440" data-h="880" data-fit="contain">
                 <div class="demo-embed__scaler"></div>
                 <div class="demo-embed__shield" aria-hidden="true"></div>
               </div>
@@ -1907,8 +1915,8 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
               <li>챗봇 "내일 김치찌개 얼마나 팔릴까?"<span>판매 기록으로 예측 · 모자란 재료 주문량</span></li>
               <li>챗봇 "비빔밥 5,000원에 팔면 남아?"<span>원가율 · 남는 돈 · 도매 시세와 비교</span></li>
             </ol>
-            <div class="cover-sub">사용자 흐름 보드 <small>누르면 크게</small></div>
-            <button type="button" class="shot board-tall cover-board" data-shot="public/demo/salpi/board/flow.jpg" data-title="살피 · 사용자 흐름 보드" data-tall><img src="public/demo/salpi/board/flow.jpg" alt="살피 사용자 흐름 보드" loading="lazy"></button>
+            <div class="cover-sub">사용자 흐름 보드 <small>누르면 크게 · 끌어서 이동</small></div>
+            <div class="board-embed cover-board" data-board="salpi" data-title="살피 · 사용자 흐름 보드"><iframe src="public/demo/board.html#salpi" title="살피 · 사용자 흐름 보드" loading="lazy" tabindex="-1"></iframe><button type="button" class="board-open" aria-label="살피 · 사용자 흐름 보드 크게 보기"><span>누르면 크게 · 끌어서 이동</span></button></div>
           </div>
         </div>
         <div class="project-info">
@@ -2052,7 +2060,7 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
             <div class="laptop-frame">
               <div class="laptop-bar duo-bar"><b>주민 웹</b><span>악취 예보 · 냄새 흐름 재생 · 제보 · 동네별 비교 · 지난 예보</span></div>
               <div class="laptop-screen">
-                <div class="demo-embed" data-demo data-src="public/demo/player.html#soomgil/web" data-w="1280" data-h="800">
+                <div class="demo-embed" data-demo data-unload data-src="public/demo/soomgil/live/demo.html#web+autoplay+kiosk" data-w="1280" data-h="800">
                   <div class="demo-embed__scaler"></div>
                   <div class="demo-embed__shield" aria-hidden="true"></div>
                 </div>
@@ -2063,7 +2071,7 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
             <div class="laptop-frame">
               <div class="laptop-bar duo-bar"><b>숨길 관리자 화면</b><span>AI가 판단하지 못한 제보 · 이용 현황 · 서비스 상태</span></div>
               <div class="laptop-screen">
-                <div class="demo-embed" data-demo data-src="public/demo/player.html#soomgil/admin" data-w="1280" data-h="800">
+                <div class="demo-embed" data-demo data-unload data-src="public/demo/soomgil/live/demo.html#admin+autoplay+kiosk" data-w="1280" data-h="800">
                   <div class="demo-embed__scaler"></div>
                   <div class="demo-embed__shield" aria-hidden="true"></div>
                 </div>
@@ -2074,18 +2082,18 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
             <div class="laptop-frame">
               <div class="laptop-bar duo-bar"><b>구청 담당자 화면</b><span>실시간 악취 현황 · 배출 변경 시뮬레이션 · 리포트</span></div>
               <div class="laptop-screen">
-                <div class="demo-embed" data-demo data-src="public/demo/player.html#soomgil/officer" data-w="1280" data-h="800">
+                <div class="demo-embed" data-demo data-unload data-src="public/demo/soomgil/live/demo.html#officer+autoplay+kiosk" data-w="1280" data-h="800">
                   <div class="demo-embed__scaler"></div>
                   <div class="demo-embed__shield" aria-hidden="true"></div>
                 </div>
               </div>
             </div>
           </div>
-          <div class="soomgil-multi"><button type="button" class="duo-expand" data-dual-expand data-w="1280" data-h="800" data-dual-frames='[["public/demo/player.html#soomgil/web","주민 웹"],["public/demo/player.html#soomgil/admin","숨길 관리자 화면"],["public/demo/player.html#soomgil/officer","구청 담당자 화면"]]' data-expand-title="숨길 · 주민 / 관리자 / 구청 화면 동시 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>세 화면 동시에 전체보기</button></div>
+          <div class="soomgil-multi"><button type="button" class="duo-expand" data-dual-expand data-w="1280" data-h="800" data-dual-frames='[["public/demo/soomgil/live/demo.html#web+autoplay+kiosk","주민 웹"],["public/demo/soomgil/live/demo.html#admin+autoplay+kiosk","숨길 관리자 화면"],["public/demo/soomgil/live/demo.html#officer+autoplay+kiosk","구청 담당자 화면"]]' data-expand-title="숨길 · 주민 / 관리자 / 구청 화면 동시 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>세 화면 동시에 전체보기</button></div>
           <div class="cover-sub">주민 앱 · 안드로이드</div>
           <div class="phone-wrap phone-wrap--bare">
             <div class="phone-shell" aria-hidden="true"></div>
-            <div class="demo-embed demo-embed--bare" data-demo data-src="public/demo/player.html#soomgil/app" data-w="440" data-h="880" data-fit="contain">
+            <div class="demo-embed demo-embed--bare" data-demo data-unload data-src="public/demo/soomgil/live/demo.html#app+autoplay+kiosk" data-w="440" data-h="880" data-fit="contain">
               <div class="demo-embed__scaler"></div>
               <div class="demo-embed__shield" aria-hidden="true"></div>
             </div>
@@ -2208,13 +2216,8 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
       </div>
       <div class="board-card">
         <h3>사용자 흐름 보드</h3>
-        <p style="margin:4px 0 14px">역할마다 시작 → 판단 → 코드 처리 · AI 판단 → 끝을 한 장에<br>누르면 크게 봄</p>
-        <div class="board-shots">
-          <figure><button type="button" class="shot" data-shot="public/demo/soomgil/board/flow-1.jpg" data-title="숨길 · 주민 웹 흐름"><img src="public/demo/soomgil/board/flow-1.jpg" alt="숨길 주민 웹 사용자 흐름" loading="lazy"></button><figcaption>주민 — 웹</figcaption></figure>
-          <figure><button type="button" class="shot" data-shot="public/demo/soomgil/board/flow-3.jpg" data-title="숨길 · 주민 앱 흐름"><img src="public/demo/soomgil/board/flow-3.jpg" alt="숨길 주민 앱 사용자 흐름" loading="lazy"></button><figcaption>주민 — 앱</figcaption></figure>
-          <figure><button type="button" class="shot" data-shot="public/demo/soomgil/board/flow-7.jpg" data-title="숨길 · 관리자 웹 흐름"><img src="public/demo/soomgil/board/flow-7.jpg" alt="숨길 관리자 웹 사용자 흐름" loading="lazy"></button><figcaption>숨길 관리자 — 웹</figcaption></figure>
-          <figure><button type="button" class="shot" data-shot="public/demo/soomgil/board/flow-5.jpg" data-title="숨길 · 구청 담당자 웹 흐름"><img src="public/demo/soomgil/board/flow-5.jpg" alt="숨길 구청 담당자 웹 사용자 흐름" loading="lazy"></button><figcaption>구청 담당자 — 웹</figcaption></figure>
-        </div>
+        <p style="margin:4px 0 14px">주민 웹 · 주민 앱 · 구청 · 관리자 화면이 이어지는 흐름을 한 장에<br>누르면 크게 · 끌어서 이동</p>
+        <div class="board-embed" data-board="soomgil" data-title="숨길 · 사용자 흐름 보드"><iframe src="public/demo/board.html#soomgil" title="숨길 · 사용자 흐름 보드" loading="lazy" tabindex="-1"></iframe><button type="button" class="board-open" aria-label="숨길 · 사용자 흐름 보드 크게 보기"><span>누르면 크게 · 끌어서 이동</span></button></div>
       </div></div></div>
       </details>
     </div>
@@ -3020,6 +3023,16 @@ function openDualDemo(btn) {
   showStage(wrap, btn.dataset.expandTitle || '화면 동시 보기', 'is-dual');
 }
 
+/* 사용자 흐름 보드: 누르면 크게 열어 휠 · 버튼으로 확대하고 끌어서 이동 */
+document.querySelectorAll('.board-embed').forEach((box) => box.querySelector('.board-open').addEventListener('click', () => {
+  const holder = document.createElement('div');
+  holder.className = 'lb-frame lb-board';
+  const f = document.createElement('iframe');
+  f.src = `public/demo/board.html#${box.dataset.board}+zoom`;
+  f.title = box.dataset.title;
+  holder.appendChild(f);
+  showStage(holder, box.dataset.title);
+}));
 document.querySelectorAll('[data-dual-expand]').forEach((btn) => btn.addEventListener('click', () => openDualDemo(btn)));
 
 
@@ -3122,7 +3135,10 @@ document.querySelectorAll('[data-demo]').forEach((host) => {
 
   new ResizeObserver(fit).observe(host);
   new IntersectionObserver((entries) => {
-    entries.forEach((entry) => { if (entry.isIntersecting) mount(); });
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) mount();
+      else if (mounted && host.hasAttribute('data-unload')) { scaler.innerHTML = ''; scaler.classList.remove('is-ready'); mounted = false; }  // 무거운 데모(숨길 3D 지도)는 화면 밖이면 내림
+    });
   }, { threshold: 0.2 }).observe(host);
 });
 
