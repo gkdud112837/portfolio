@@ -1577,12 +1577,13 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 
 /* ===== 프로젝트 경험: 책상 위 물건을 눌러 분야 선택 ===== */
 .exp-hub { margin-top:22px; }
-.desk { position:relative; max-width:1000px; margin:0 auto; border-radius:28px; overflow:hidden; background:#bdcefa; box-shadow:0 18px 44px rgba(60,80,160,.18); }
+.desk { position:relative; max-width:900px; margin:0 auto; }
 .desk img { display:block; width:100%; height:auto; }
 .desk-hot { position:absolute; padding:0; border:0; border-radius:22px; background:transparent; cursor:pointer; transition:background .2s ease, box-shadow .2s ease; }
-.desk-hot:hover, .desk-hot:focus-visible { background:rgba(255,255,255,.16); box-shadow:0 0 0 3px rgba(255,255,255,.85); outline:none; }
-.desk-hot.is-on { box-shadow:0 0 0 3px var(--violet); }
-.desk-hot span { position:absolute; left:50%; top:-6px; transform:translate(-50%,-100%); padding:5px 12px; border-radius:999px; background:#fff; color:#101522; font-size:14px; font-weight:900; white-space:nowrap; box-shadow:0 6px 16px rgba(40,50,110,.18); }
+.desk-hot:hover, .desk-hot:focus-visible { background:radial-gradient(closest-side, rgba(255,255,255,.45), rgba(255,255,255,0)); outline:none; }
+.desk-hot:hover span, .desk-hot:focus-visible span { transform:translate(-50%,-100%) scale(1.08); }
+.desk-hot[data-track="pm"]:hover span, .desk-hot[data-track="pm"]:focus-visible span { transform:translate(-50%,100%) scale(1.08); }
+.desk-hot span { position:absolute; left:50%; top:-6px; transform:translate(-50%,-100%); padding:5px 12px; border-radius:999px; background:#fff; color:#101522; font-size:14px; font-weight:900; white-space:nowrap; box-shadow:0 6px 16px rgba(40,50,110,.18); transition:transform .2s ease, background .2s ease; }
 .desk-hot.is-on span { background:var(--violet); color:#fff; }
 .desk-hot[data-track="pm"] span { top:auto; bottom:-6px; transform:translate(-50%,100%); }
 .track-tabs { display:flex; justify-content:center; gap:8px; margin:20px auto 0; flex-wrap:wrap; }
@@ -1604,7 +1605,6 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 .tk-go { margin-top:auto; padding-top:10px; font-style:normal; font-size:13.5px; font-weight:900; color:var(--violet); }
 .all-proj { margin-top:64px; }
 @media (max-width:720px) {
-  .desk { border-radius:18px; }
   .desk-hot span { font-size:11px; padding:3px 8px; }
   .track-tabs button { padding:8px 14px; font-size:14px; }
   .tk-grid { grid-template-columns:1fr; }
@@ -1800,11 +1800,11 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
     <p class="proj-hint">책상 위 물건을 누르면 분야별 경험이 열림</p>
     <div class="exp-hub" id="expHub">
       <div class="desk">
-        <img src="public/exp/desk.webp" alt="기획 자료 · 컴퓨터 · 휴대폰 · 미어캣 인형이 놓인 책상" width="1536" height="1024">
-        <button type="button" class="desk-hot" data-track="pm" style="left:12%;top:45%;width:24%;height:27%" aria-label="기획 자료: PM/PO 경험 보기"><span>PM/PO</span></button>
-        <button type="button" class="desk-hot" data-track="web" style="left:31%;top:11%;width:30%;height:36%" aria-label="컴퓨터: 웹 경험 보기"><span>웹</span></button>
-        <button type="button" class="desk-hot" data-track="mobile" style="left:60%;top:25%;width:10%;height:29%" aria-label="휴대폰: 모바일 경험 보기"><span>모바일</span></button>
-        <button type="button" class="desk-hot" data-track="ai" style="left:70.5%;top:17%;width:19%;height:41%" aria-label="미어캣: AI 경험 보기"><span>AI</span></button>
+        <img src="public/exp/desk.webp" alt="기획 자료 · 컴퓨터 · 휴대폰 · 미어캣 인형이 놓인 책상" width="1348" height="868">
+        <button type="button" class="desk-hot" data-track="pm" style="left:8.6%;top:40.4%;width:27.3%;height:31.9%" aria-label="기획 자료: PM/PO 경험 보기"><span>PM/PO</span></button>
+        <button type="button" class="desk-hot" data-track="web" style="left:30.3%;top:0.3%;width:34.2%;height:42.5%" aria-label="컴퓨터: 웹 경험 보기"><span>웹</span></button>
+        <button type="button" class="desk-hot" data-track="mobile" style="left:63.3%;top:16.8%;width:11.4%;height:34.2%" aria-label="휴대폰: 모바일 경험 보기"><span>모바일</span></button>
+        <button type="button" class="desk-hot" data-track="ai" style="left:75.3%;top:7.4%;width:21.6%;height:48.4%" aria-label="미어캣: AI 경험 보기"><span>AI</span></button>
       </div>
       <div class="track-tabs" role="tablist"><button type="button" role="tab" data-track="pm"><i>01</i>PM/PO</button><button type="button" role="tab" data-track="ai"><i>02</i>AI</button><button type="button" role="tab" data-track="web"><i>03</i>웹</button><button type="button" role="tab" data-track="mobile"><i>04</i>모바일</button></div>
     </div>
