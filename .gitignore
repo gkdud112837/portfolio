@@ -11,6 +11,7 @@
 !/public/cert/
 !/public/strength/
 !/public/exp/
+!/public/pm/
 /ssafy_s/
 # 경력 위키는 로컬 전용 (GitHub · 배포 제외)
 /wiki/
