@@ -228,9 +228,10 @@
     { n: 1, t: "실시간 악취 현황 · 동별 단계", run: async () => {
       await go("public.html");
       await waitFor(".kpi"); await sleep(1500);
-      await point(".kpi[data-k='2']"); await sleep(1600);
+      await point(() => [...D().querySelectorAll(".kpi[data-k]")].pop()); await sleep(1600);  // 지금 있는 가장 높은 단계 칸
       await click("[data-gu='서구']"); await sleep(1400);
-      await point("tr .rowbtn"); await sleep(1400);
+      if (!$("tr .rowbtn") && $("#more")) { await click("#more"); await sleep(1400); }  // 바람이 잔잔해 주의할 동이 없으면 전체 동을 펼쳐서
+      await opt(point("tr .rowbtn")); await sleep(1400);
       await click("[data-acc='1']"); await sleep(1600);
       await click("[data-acc='0']"); await sleep(1600);
     } },
@@ -248,8 +249,8 @@
       await click('.tabnav a[aria-label="리포트"]'); await sleep(700);
       await clickNav('#rsubnav a[href*="rsub=make"]');
       await waitFor("[data-act='make']");
-      await click("[data-day='2026-12-11']"); await sleep(600);
-      await click("[data-day='2026-12-17']"); await sleep(1000);
+      await click("[data-day='2026-12-18']"); await sleep(600);
+      await click("[data-day='2026-12-24']"); await sleep(1000);
       await click("[data-rgu='서구']"); await sleep(1200);
       await type("#rTitle", "서구 주간 악취 현황"); await sleep(800);
       await click("[data-act='make']");

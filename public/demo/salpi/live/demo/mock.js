@@ -1,6 +1,6 @@
 /* ============================================================
    살피 데모 — 가짜 서버 (실제 프런트엔드 app.js 를 그대로 돌리고 /api/* 만 여기서 답한다)
-   - 시세 · 예측 · 참가격(공개 자료): fixtures/*.json (12/23 로컬 캐시로 실제 서버 코드가 계산한 값)
+   - 시세 · 예측 · 예측률 · 참가격(공개 자료): fixtures/*.json (12/24 로컬에서 실제 서버를 켜고 받은 응답 그대로)
    - 가게 자료(메뉴 · 판매 · 영수증 · 재고 · 원가율): 데모용으로 만든 값 (아래 DEMO). 실제 사장님 자료 아님
    - 영수증 읽기(AI) · 챗봇: 미리 만든 답을 잠깐 기다린 뒤 돌려줌 (외부 요청 없음)
    - 주소 해시: #autoplay · #kiosk · #app(폰) · #sync(부모가 demo-start 를 보낼 때 시작). '+' 로 묶음
@@ -252,32 +252,8 @@
       items: p.lines.map(function (l) { var it = item(l[1]); return { raw_name: l[0], item_id: l[1], item: it && it.name, unit: it && it.base_unit, qty_base: l[2], amount: l[3], unit_price: l[2] ? Math.round(l[3] / l[2]) : null }; }) });
   }
 
-  // 예측률: 큰 숫자(최근 1년 80.7% · 67.9%)와 묶음 개수(20 · 14 · 8개)는 실제 화면 캡처와 같게, 품목별 값은 데모용
-  function forecastScore() {
-    return Promise.all([fixture("overview"), fixture("meat-seafood")]).then(function (a) {
-      var names = a[0].items.filter(function (r) { return (r.history || []).length; }).map(function (r) { return [r.item, r.kind]; })
-        .concat(a[1].items.map(function (r) { return [r.item, r.group]; }));
-      var items = {}, kinds = {};
-      names.forEach(function (n, i) {
-        var tier = i % 21 < 10 ? 0 : i % 21 < 17 ? 1 : 2;   // 42개 → 20 · 14 · 8
-        var rp = [74 + (i * 7) % 20, 55 + (i * 5) % 14, 36 + (i * 3) % 13][tier];
-        var ud = Math.max(40, Math.min(85, rp - 8 + (i * 11) % 12)), n2 = 12 + (i * 5) % 9;
-        items[n[0]] = { kind: n[1], in_range_pct: rp, range_n: n2, up_down_hit_pct: ud, up_down_n: n2 };
-        var k = kinds[n[1]] = kinds[n[1]] || { n: 0, range_n: 0, up_down_n: 0, r: 0, u: 0 };
-        k.n += n2; k.range_n += n2; k.up_down_n += n2; k.r += rp * n2; k.u += ud * n2;
-      });
-      var all = { n: 0, range_n: 0, up_down_n: 0, r: 0, u: 0 };
-      Object.keys(kinds).forEach(function (kk) {
-        var k = kinds[kk]; all.n += k.n; all.range_n += k.n; all.up_down_n += k.n; all.r += k.r; all.u += k.u;
-        Object.assign(k, { in_range_pct: r1(k.r / k.n), up_down_hit_pct: r1(k.u / k.n), range_guess_pct: 52.3, up_down_guess_pct: 55.1 });
-      });
-      Object.assign(all, { in_range_pct: r1(all.r / all.n), up_down_hit_pct: r1(all.u / all.n), range_guess_pct: 52.3, up_down_guess_pct: 55.1 });
-      return { all: all, kinds: kinds, items: items, since: shift(TODAY, -28), until: shift(TODAY, -7),
-        test: { "야채": { n: 3000, range_hit_pct: 82.1, range_guess_pct: 61.4, range_half_pct: 9.8, up_down_hit_pct: 69.0, up_down_guess_pct: 54.2 },
-                "과일": { n: 2000, range_hit_pct: 78.6, range_guess_pct: 59.0, range_half_pct: 10.4, up_down_hit_pct: 66.3, up_down_guess_pct: 53.1 } },
-        test_period: { from: shift(TODAY, -372), to: shift(TODAY, -7) } };
-    });
-  }
+  // 예측률: 로컬 서버가 실제 채점 기록으로 계산한 값 (fixtures/forecast-score)
+  function forecastScore() { return fixture("forecast-score"); }
 
   // 전통시장 최저가: 상인이 올린 값과 참가격 최저가(fixtures/mart) 비교. 점포 · 값은 데모용 (실제 상인 아님)
   var DEALS = [

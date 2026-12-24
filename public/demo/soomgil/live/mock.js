@@ -1,5 +1,5 @@
 // 숨길 시연용 가짜 서버. 진짜 화면 코드(이 폴더의 *.html, *.js)를 그대로 돌리고 /api/* 와 wind.json 만 여기서 답한다.
-// - 시계를 2026-12-17 16:05(한국 시간)에 맞춘다: 예보·바람 자료(fixtures/)가 그때 낸 것이다.
+// - 시계를 2026-12-24 15:16(한국 시간)에 맞춘다: 예보·바람·검증·지난 기록(fixtures/)은 그때 로컬에서 실제 서버를 켜고 받은 응답 그대로다.
 // - 로그인은 가짜(데모 주민 · 데모 담당자 · 데모 관리자, demo@example.com). 진짜 서버·Supabase·기상청에는 아무것도 보내지 않는다.
 // - 이 파일은 모든 화면의 <head> 맨 앞에서 불린다.
 (() => {
@@ -11,7 +11,7 @@
   const BASE = new URL(".", document.currentScript.src).href;
 
   // ── 시계 ──
-  const RealDate = Date, T0 = RealDate.UTC(2026, 11, 17, 7, 5);  // 16:05 KST
+  const RealDate = Date, T0 = RealDate.UTC(2026, 11, 24, 6, 16);  // 15:16 KST
   let start = +sessionStorage.getItem("sg-demo-clock");
   if (!start) { start = RealDate.now(); sessionStorage.setItem("sg-demo-clock", start); }
   const now = () => T0 + (RealDate.now() - start);

@@ -4,7 +4,7 @@
  "nodes": [
   {
    "id": "home",
-   "img": "../assets/home.jpg",
+   "img": "shots/home.jpg",
    "x": 60,
    "y": 130,
    "w": 480,
@@ -14,7 +14,7 @@
   },
   {
    "id": "dash",
-   "img": "../assets/dash.jpg",
+   "img": "shots/dash.jpg",
    "x": 650,
    "y": 130,
    "w": 480,
@@ -24,7 +24,7 @@
   },
   {
    "id": "item",
-   "img": "../assets/item-full.jpg",
+   "img": "shots/item-full.jpg",
    "x": 1240,
    "y": 130,
    "w": 480,
@@ -34,17 +34,17 @@
   },
   {
    "id": "store",
-   "img": "../assets/store-full.jpg",
+   "img": "shots/store-full.jpg",
    "x": 60,
    "y": 1254,
    "w": 480,
-   "h": 1043,
+   "h": 1246,
    "label": "나의 가게 · 내일 준비 · 원가율",
    "group": "웹 · 나의 가게 · 영수증 분석 · 원가율"
   },
   {
    "id": "costb",
-   "img": "../assets/cost-before.jpg",
+   "img": "shots/cost-before.jpg",
    "x": 650,
    "y": 1254,
    "w": 480,
@@ -54,7 +54,7 @@
   },
   {
    "id": "rstart",
-   "img": "../assets/r-start.jpg",
+   "img": "shots/r-start.jpg",
    "x": 1240,
    "y": 1254,
    "w": 480,
@@ -64,7 +64,7 @@
   },
   {
    "id": "rread",
-   "img": "../assets/r-reading.jpg",
+   "img": "shots/r-reading.jpg",
    "x": 1830,
    "y": 1254,
    "w": 480,
@@ -74,7 +74,7 @@
   },
   {
    "id": "rtop",
-   "img": "../assets/r-result-top.jpg",
+   "img": "shots/r-result-top.jpg",
    "x": 2420,
    "y": 1254,
    "w": 480,
@@ -84,7 +84,7 @@
   },
   {
    "id": "redit",
-   "img": "../assets/r-edited.jpg",
+   "img": "shots/r-edited.jpg",
    "x": 650,
    "y": 1714,
    "w": 480,
@@ -94,7 +94,7 @@
   },
   {
    "id": "rbot",
-   "img": "../assets/r-result-bottom.jpg",
+   "img": "shots/r-result-bottom.jpg",
    "x": 1240,
    "y": 1714,
    "w": 480,
@@ -104,7 +104,7 @@
   },
   {
    "id": "rsaved",
-   "img": "../assets/r-saved.jpg",
+   "img": "shots/r-saved.jpg",
    "x": 1830,
    "y": 1714,
    "w": 480,
@@ -114,7 +114,7 @@
   },
   {
    "id": "costa",
-   "img": "../assets/cost-after.jpg",
+   "img": "shots/cost-after.jpg",
    "x": 2420,
    "y": 1714,
    "w": 480,
@@ -124,7 +124,7 @@
   },
   {
    "id": "rmodal",
-   "img": "../assets/r-modal.jpg",
+   "img": "shots/r-modal.jpg",
    "x": 1830,
    "y": 2174,
    "w": 480,
@@ -134,7 +134,7 @@
   },
   {
    "id": "c0t",
-   "img": "../assets/c0-typed.jpg",
+   "img": "shots/c0-typed.jpg",
    "x": 60,
    "y": 2724,
    "w": 480,
@@ -144,7 +144,7 @@
   },
   {
    "id": "c0w",
-   "img": "../assets/c0-wait.jpg",
+   "img": "shots/c0-wait.jpg",
    "x": 650,
    "y": 2724,
    "w": 480,
@@ -154,7 +154,7 @@
   },
   {
    "id": "c0a",
-   "img": "../assets/c0-answer.jpg",
+   "img": "shots/c0-answer.jpg",
    "x": 1240,
    "y": 2724,
    "w": 480,
@@ -164,7 +164,7 @@
   },
   {
    "id": "c1t",
-   "img": "../assets/c1-typed.jpg",
+   "img": "shots/c1-typed.jpg",
    "x": 1830,
    "y": 2724,
    "w": 480,
@@ -174,7 +174,7 @@
   },
   {
    "id": "c1w",
-   "img": "../assets/c1-wait.jpg",
+   "img": "shots/c1-wait.jpg",
    "x": 2420,
    "y": 2724,
    "w": 480,
@@ -184,7 +184,7 @@
   },
   {
    "id": "c1a",
-   "img": "../assets/c1-answer.jpg",
+   "img": "shots/c1-answer.jpg",
    "x": 3010,
    "y": 2724,
    "w": 480,
@@ -194,7 +194,7 @@
   },
   {
    "id": "a01",
-   "img": "../flows/salpi-01.jpg",
+   "img": "shots/a01.jpg",
    "x": 60,
    "y": 3274,
    "w": 195,
@@ -204,7 +204,7 @@
   },
   {
    "id": "a03",
-   "img": "../flows/salpi-03.jpg",
+   "img": "shots/a03.jpg",
    "x": 375,
    "y": 3274,
    "w": 195,
@@ -214,7 +214,7 @@
   },
   {
    "id": "a05",
-   "img": "../flows/salpi-05.jpg",
+   "img": "shots/a05.jpg",
    "x": 690,
    "y": 3274,
    "w": 195,
@@ -224,7 +224,7 @@
   },
   {
    "id": "a08",
-   "img": "../flows/salpi-08.jpg",
+   "img": "shots/a08.jpg",
    "x": 1005,
    "y": 3274,
    "w": 195,
@@ -234,7 +234,7 @@
   },
   {
    "id": "a09",
-   "img": "../flows/salpi-09.jpg",
+   "img": "shots/a09.jpg",
    "x": 1320,
    "y": 3274,
    "w": 195,
@@ -244,7 +244,7 @@
   },
   {
    "id": "a11",
-   "img": "../flows/salpi-11.jpg",
+   "img": "shots/a11.jpg",
    "x": 1635,
    "y": 3274,
    "w": 195,
@@ -254,7 +254,7 @@
   },
   {
    "id": "a13",
-   "img": "../flows/salpi-13.jpg",
+   "img": "shots/a13.jpg",
    "x": 1950,
    "y": 3274,
    "w": 195,
