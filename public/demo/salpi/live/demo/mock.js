@@ -87,7 +87,7 @@
   var nextPct = {};
   var fx = {};
   var fixture = function (name) {
-    if (!fx[name]) fx[name] = fetch("fixtures/" + name + ".json").then(function (r) { return r.json(); });
+    if (!fx[name]) fx[name] = window.SALPI_FX && window.SALPI_FX[name] ? Promise.resolve(window.SALPI_FX[name]) : fetch("fixtures/" + name + ".json").then(function (r) { return r.json(); });
     return fx[name];
   };
   var outlookReady = fixture("overview").then(function (o) {
@@ -362,6 +362,7 @@
   var realFetch = window.fetch.bind(window);
   window.fetch = function (input, init) {
     var url = new URL(typeof input === "string" ? input : input.url, location.href);
+    if (/\/receipts_demo\//.test(url.pathname)) return realFetch(input, init).catch(function () { return new Response(new Blob([""], { type: "image/png" })); });   // 파일로 열면 사진 읽기가 막힘: 읽기 답은 어차피 가짜
     if (url.pathname.indexOf("/api/") < 0) return realFetch(input, init);
     var method = ((init && init.method) || "GET").toUpperCase(), body = null;
     try { body = init && init.body ? JSON.parse(init.body) : null; } catch (e) {}

@@ -145,7 +145,7 @@
   // 장면
   // ---------------------------------------------------------------
   var WEB = [
-    { url: "./", run: async function () {
+    { url: "index.html", run: async function () {
       caption(1, "시세 대시보드 · 다음 주 오를 재료부터");
       await find("#slider .slide:not(.loading-card)");
       await sleep(2200);
@@ -158,7 +158,7 @@
       st.step = 1; demo.save();
       await click(function () { return hit; });
     } },
-    { url: "./?item=%EB%B0%B0%EC%B6%94", run: async function () {
+    { url: "index.html?item=%EB%B0%B0%EC%B6%94", run: async function () {
       caption(2, "재료 상세 · 다음 주 예측과 그렇게 본 이유");
       await find("#itemDash canvas");
       await sleep(2600);
@@ -170,7 +170,7 @@
       st.step = 2; demo.save();
       await click("#storeBtn");
     } },
-    { url: "./?page=store", run: async function () {
+    { url: "index.html?page=store", run: async function () {
       caption(3, "나의 가게 · 내일 판매 예상");
       await find("#menuForecast .dm-card");
       await sleep(1200);
@@ -219,12 +219,12 @@
       $("#chatForm").requestSubmit();
       await waitText("#chatBody", /고정비는 빼고/, 20000);
       await sleep(6500);
-      go("./", 0);
+      go("index.html", 0);
     } },
   ];
   // 폰(앱) — flows/app.js 의 단계 이름 그대로. 홈 · 예측률 · 가격 비교 · 챗봇은 한 페이지 안의 화면 전환
   var APPS = [
-    { url: "./", run: async function () {
+    { url: "index.html", run: async function () {
       caption(1, "시세 대시보드 · 다음 주 예측");
       await find("#appNav");
       await find("#slider .slide:not(.loading-card)");
@@ -250,7 +250,7 @@
       await waitText("#chatBody", /그릇\(/, 20000);
       await sleep(6000);
       await click('#appNav button[data-tab="home"]'); await sleep(600);
-      go("./", 0);
+      go("index.html", 0);
     } },
   ];
   var SCENES = APP ? APPS : WEB;
@@ -264,7 +264,7 @@
     catch (e) {
       if (e === Stop) return;
       console.warn(e); (window.__demoErrors || []).push(String(e && e.message || e));   // 화면이 예상과 다르면 처음부터 다시
-      setTimeout(function () { if (live) go("./", 0); }, 1500);
+      setTimeout(function () { if (live) go("index.html", 0); }, 1500);
     }
   }
   function start() {

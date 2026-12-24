@@ -170,7 +170,7 @@ function logout() {
   // 가게 비용(임대료, 인건비 등)이 로그아웃 뒤에도 이 기기에 남지 않게. 서버에 못 올린 값이 있을 때만 남겨 둠 (다음 로그인 때 올림)
   try { if (!load(COST_DIRTY_KEY(), false)) localStorage.removeItem(COST_KEY()); } catch (e) {}
   clearLogin();
-  location.replace("./");
+  location.replace("index.html");
 }
 // 탈퇴 뒤 첫 화면에서 한 번만 인사
 const BYE_KEY = "salpi_bye";
@@ -203,7 +203,7 @@ const PAGE = new URLSearchParams(location.search).get("page");
 // 로그인 뒤 돌아갈 곳: 우리 사이트 안 주소(/ 로 시작)만 받음
 const safeNext = (u) => (u && u.startsWith("/") && !u.startsWith("//") ? u : "/");
 const LOGIN_NEXT = safeNext(new URLSearchParams(location.search).get("next"));
-const LOGIN_URL = `./?page=login&next=${encodeURIComponent(location.pathname + location.search + location.hash)}`;   // 로그인 뒤 지금 페이지로 돌아옴
+const LOGIN_URL = `index.html?page=login&next=${encodeURIComponent(location.pathname + location.search + location.hash)}`;   // 로그인 뒤 지금 페이지로 돌아옴
 const goLogin = () => location.assign(LOGIN_URL);
 // 로그인 안 하고 나의 가게로 바로 들어오면 로그인 페이지로, 이미 로그인했는데 로그인 · 회원가입 페이지면 원래 가려던 곳으로
 const AUTH_PAGE = !ITEM && (PAGE === "login" || PAGE === "signup");
@@ -257,12 +257,12 @@ window.salpiKakaoDone = async (idToken, accessToken, err) => {
     // 서버 답에 사장님 · 가게 정보(user)까지 들어 있어 내 정보를 한 번 더 묻지 않음 → 중간 화면 없이 바로 메인으로
     const r = await authCall("/api/auth/kakao/native", { body: { id_token: idToken, access_token: accessToken } });
     kakaoSignedIn({ ...r, expires_at: Number(r.expires_at) || Math.floor(Date.now() / 1000) + 3600 });
-  } catch (e) { location.replace(`./?page=login&next=${next}&err=${encodeURIComponent(e.message)}`); }
+  } catch (e) { location.replace(`index.html?page=login&next=${next}&err=${encodeURIComponent(e.message)}`); }
 };
 // 이미 로그인한 사장님이 마이페이지 '카카오로 연결'(카카오톡 메시지 동의)로 돌아올 때도 여기를 지나야 카카오 표가 저장됨 (11/18 고침)
 if (!ITEM && PAGE === "oauth") (async () => {
   const h = new URLSearchParams(location.hash.slice(1));
-  const fail = (m) => location.replace(`./?page=login&next=${encodeURIComponent(LOGIN_NEXT)}&err=${encodeURIComponent(m)}`);
+  const fail = (m) => location.replace(`index.html?page=login&next=${encodeURIComponent(LOGIN_NEXT)}&err=${encodeURIComponent(m)}`);
   if (!h.get("access_token")) return fail(h.get("error_description") || "카카오 로그인을 하지 못했어요. 다시 해 주세요.");
   const s = { access_token: h.get("access_token"), refresh_token: h.get("refresh_token"),
     expires_at: Number(h.get("expires_at")) || Math.floor(Date.now() / 1000) + Number(h.get("expires_in") || 3600) };
@@ -280,7 +280,7 @@ if (!ITEM && PAGE === "oauth") (async () => {
 function kakaoSignedIn(s) {
   if (s.user.store_id) { saveLogin(sessionToLogin(s), true); return location.replace(LOGIN_NEXT); }
   try { sessionStorage.setItem(OAUTH_KEY, JSON.stringify(s)); } catch (e) {}
-  location.replace(`./?page=signup&kakao=1&next=${encodeURIComponent(LOGIN_NEXT)}`);
+  location.replace(`index.html?page=signup&kakao=1&next=${encodeURIComponent(LOGIN_NEXT)}`);
 }
 
 // 로그인 · 회원가입 카드에서 같이 쓰는 것: 안내 한 줄, 비밀번호 보기 눈 버튼, 아직 연결 전인 버튼(data-soon)
@@ -304,7 +304,7 @@ function soonButtons(form, msg) {
   });
 }
 // 로그인 ↔ 회원가입을 오가도 원래 가려던 곳(next)은 그대로
-const authLink = (page) => `./?page=${page}&next=${encodeURIComponent(LOGIN_NEXT)}`;
+const authLink = (page) => `index.html?page=${page}&next=${encodeURIComponent(LOGIN_NEXT)}`;
 
 // 로그인 페이지
 if (LOGIN_VIEW) {
@@ -3318,7 +3318,7 @@ function payShow(html) { $("#payBody").innerHTML = html; $("#payModal").hidden =
 function payClose() {
   $("#payModal").hidden = true;   // 새로고침은 새 페이지가 뜰 때까지 몇 초 걸려서, 창부터 바로 닫음
   if (!payPaid) return;
-  window.history.replaceState(null, "", `./?page=store${PAY_GO[payFrom()]?.[1] || ""}`);
+  window.history.replaceState(null, "", `index.html?page=store${PAY_GO[payFrom()]?.[1] || ""}`);
   location.reload();
 }
 
@@ -3493,7 +3493,7 @@ async function loadDeals() {
     if (deals.length) return drawDeals();
     box.innerHTML = `<div class="deals-empty"><b>아직 홍보 중인 시장 점포가 없어요</b>
            <span>참가격 최저가보다 싸게 파는 전통시장 상인이라면, 살피 첫 화면에 홍보해 보세요.</span>
-           <a class="order-all" href="${MARKET_ACC ? "./?page=store" : SIGNED_IN ? "./?page=store" : "./?page=signup&kind=market"}">${MARKET_ACC ? "나의 점포에서 홍보하기" : "상인으로 가입하고 홍보하기"}</a></div>`;
+           <a class="order-all" href="${MARKET_ACC ? "index.html?page=store" : SIGNED_IN ? "index.html?page=store" : "index.html?page=signup&kind=market"}">${MARKET_ACC ? "나의 점포에서 홍보하기" : "상인으로 가입하고 홍보하기"}</a></div>`;
   } catch (e) { box.innerHTML = `<p class="muted">전통시장 최저가를 불러오지 못했어요</p>`; }
 }
 if (!ITEM && !PAGE) loadDeals();
@@ -3963,7 +3963,7 @@ function kcaStats(list) {
   return { level, wins: Object.entries(wins).sort((a, b) => b[1] - a[1]) };
 }
 // 판매처 상세 주소: 가격 비교에서 고른 종류(채소 등)를 같이 넘겨 상세에서도 그 종류로 열림 (12/3)
-const chainHref = (c) => `./?chain=${encodeURIComponent(c)}${kcaCat === "전체" ? "" : `&cat=${encodeURIComponent(kcaCat)}`}`;
+const chainHref = (c) => `index.html?chain=${encodeURIComponent(c)}${kcaCat === "전체" ? "" : `&cat=${encodeURIComponent(kcaCat)}`}`;
 function martDash(list) {
   const { wins } = kcaStats(list), maxW = Math.max(1, ...wins.map((r) => r[1]));
   // 2주 전 대비(change_pct)는 화면에 안 보임 — 시세 예측과 맞는지 따로 확인하는 자료로만 (12/2)
@@ -4126,7 +4126,7 @@ async function goMartItem(name) {
   if (!x) return;
   if (!CHAIN || x.low_chain !== CHAIN || x.chains.length < 2) {   // 한 곳만 조사된 재료는 그 판매처 페이지에 없음 → 창으로
     if (x.chains.length < 2) { openMartPopup(x); return; }
-    location.assign(`./?chain=${encodeURIComponent(x.low_chain)}&mi=${encodeURIComponent(name)}`);
+    location.assign(`index.html?chain=${encodeURIComponent(x.low_chain)}&mi=${encodeURIComponent(name)}`);
     return;
   }
   martCat = "전체"; martDaegu = false;
@@ -4189,7 +4189,7 @@ function scoreDetail(basis) {
         <b>${name}</b><span class="score-count">${g.length}개</span><small>${sub}</small>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
       ${open ? `<div class="score-names" id="scoreNames-${tier}">${g.map(([item, v]) =>
-        `<a href="./?item=${encodeURIComponent(item)}" title="${word} ${v[P]}% (${v[N]}번 중 ${Math.round((v[N] * v[P]) / 100)}번 맞혔어요)"><span>${esc(item)}</span></a>`).join("")}</div>` : ""}
+        `<a href="index.html?item=${encodeURIComponent(item)}" title="${word} ${v[P]}% (${v[N]}번 중 ${Math.round((v[N] * v[P]) / 100)}번 맞혔어요)"><span>${esc(item)}</span></a>`).join("")}</div>` : ""}
     </div>`;
   }).join("");
   // 위 고른 숫자 칸과 붙는 판 (첫 칸을 고르면 왼쪽 위 모서리를 각지게)
@@ -4689,7 +4689,7 @@ function setupSearch(searchInput, searchList, idp) {
     searchHits = [...items, ...martShown, ...goods];
     searchActive = -1;
     searchInput.removeAttribute("aria-activedescendant");
-    const hit = (h, i) => `<a class="search-hit" id="${idp}${i}" role="option" aria-selected="false" href="${h.url ? esc(h.url) : `./?item=${encodeURIComponent(h.name)}`}"
+    const hit = (h, i) => `<a class="search-hit" id="${idp}${i}" role="option" aria-selected="false" href="${h.url ? esc(h.url) : `index.html?item=${encodeURIComponent(h.name)}`}"
       ${h.url ? 'target="_blank" rel="noopener"' : ""}><span>${markHit(h.name, word)}</span><small>${esc(h.note)}</small></a>`;
     // 대형마트 줄: 이름 + 규격(작게), 오른쪽에 최저가 · 최저 판매처. 누르면 대형마트 판매가 칸의 그 카드로 이동
     const martHit = (x, i) => {
@@ -4799,7 +4799,7 @@ function renderTalk() {
       <img src="./img/salpi_face.png" alt="">
       <div>
         <p class="talk-from">살피</p>
-        <div class="talk-card"><h3>${esc(m.title)}</h3><p>${esc(m.body)}</p><a href="./#dashboard" id="talkLink">시세 보러 가기</a></div>
+        <div class="talk-card"><h3>${esc(m.title)}</h3><p>${esc(m.body)}</p><a href="index.html#dashboard" id="talkLink">시세 보러 가기</a></div>
       </div>
     </div>
     <p class="talk-basis">${esc(m.basis)}</p>`;
@@ -5653,7 +5653,7 @@ if (NATIVE_APP) {
     if (value && old && value !== old && t) authCall("/api/push/fcm/subscribe", { token: t, body: { token: value } }).then(() => localStorage.setItem(FCM_KEY, value)).catch(() => {});
   });
   P.addListener("registrationError", (e) => { fcmWait?.rej(new Error(`휴대폰이 알림 표를 주지 않았어요 (${e?.error || "알 수 없음"})`)); fcmWait = null; });
-  P.addListener("pushNotificationActionPerformed", ({ notification }) => location.assign(/store/.test(notification?.data?.url || "") ? "./?page=store" : "/"));
+  P.addListener("pushNotificationActionPerformed", ({ notification }) => location.assign(/store/.test(notification?.data?.url || "") ? "index.html?page=store" : "/"));
   if (localStorage.getItem(FCM_KEY)) P.checkPermissions().then((r) => r.receive === "granted" && P.register()).catch(() => {});
 }
 
@@ -5948,7 +5948,7 @@ $("#leaveOk").onclick = async () => {
   } catch (err) {}
   btn.textContent = label;
   clearLogin();
-  location.replace("./");
+  location.replace("index.html");
 };
 
 // ---------------------------------------------------------------
@@ -5984,7 +5984,7 @@ async function loadCostAlerts() {
     const r = await getJSON("/api/cost-alerts", { auth: true });
     // day = 한국 날짜 (06:00 알림은 UTC로 전날)
     costAlerts = r.alerts.map((a) => ({ id: `cost|${a.id}`, kind: "원가율", text: `사장님, ${a.message}`,
-      title: a.message.split(". ")[0], item: null, day: new Date(Date.parse(a.sent_at) + 9 * 36e5).toISOString().slice(0, 10), href: "./?page=store#costs" }));
+      title: a.message.split(". ")[0], item: null, day: new Date(Date.parse(a.sent_at) + 9 * 36e5).toISOString().slice(0, 10), href: "index.html?page=store#costs" }));
   } catch (e) { costAlerts = []; }
   deliverAlerts();
 }
@@ -6131,10 +6131,10 @@ function goToAlert(id) {
   if (!a) return;
   markAlertsRead([id]);
   if (a.href) { location.href = a.href; return; }
-  if (a.item) { location.href = `./?item=${encodeURIComponent(a.item)}`; return; }
+  if (a.item) { location.href = `index.html?item=${encodeURIComponent(a.item)}`; return; }
   closeChat();
   // 시세보드가 없는 화면(재료 · 판매처 상세 · 나의 가게 · 로그인)에서는 첫 화면으로 (12/3: 판매처 상세에서 눌러도 안 움직였음)
-  if (ITEM || CHAIN || document.body.classList.contains("store-view") || AUTH_VIEW) { location.href = "./#dashboard"; return; }
+  if (ITEM || CHAIN || document.body.classList.contains("store-view") || AUTH_VIEW) { location.href = "index.html#dashboard"; return; }
   document.querySelector('#appNav button[data-tab="home"]')?.click();   // 앱 · 폰: 가격 비교 · 예측률 탭이면 홈 탭으로 바꾼 뒤
   goSlide(0, "auto");
   setPaused(true);   // 보는 동안 다른 야채로 넘어가지 않게 (일시정지 버튼으로 다시 자동)
@@ -6194,7 +6194,7 @@ $("#eventCard").onclick = (e) => {
 {
   const q = new URLSearchParams(location.search), back = q.get("pay");
   if (back && SIGNED_IN) {
-    window.history.replaceState(null, "", "./?page=store");
+    window.history.replaceState(null, "", "index.html?page=store");
     if (back === "success") payConfirm({ payment_key: q.get("paymentKey"), order_id: q.get("orderId"), amount: +q.get("amount") });
     else payFail(q.get("message"));
   }

@@ -196,10 +196,10 @@
   };
   // 홈이 아닌 화면(나의 가게 등)에서 누르면 첫 화면으로 갔다가(아래 시작 부분) 그 화면으로
   const act = {
-    home: () => (home() ? screen("home") : location.assign("./")),
-    buy: () => (home() ? screen("buy") : location.assign("./#mart")),
-    score: () => (home() ? screen("score") : location.assign("./#score")),
-    chat: () => (home() ? screen("chat") : location.assign("./#chat")),
+    home: () => (home() ? screen("home") : location.assign("index.html")),
+    buy: () => (home() ? screen("buy") : location.assign("index.html#mart")),
+    score: () => (home() ? screen("score") : location.assign("index.html#score")),
+    chat: () => (home() ? screen("chat") : location.assign("index.html#chat")),
   };
   nav.addEventListener("click", (e) => {
     const b = e.target.closest("button[data-tab]");
