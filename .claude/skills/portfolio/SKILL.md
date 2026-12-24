@@ -32,7 +32,8 @@ description: 이하영 커리어 위키(wiki/)를 원본으로 포트폴리오(h
 - 웹 데모는 `laptop-frame` 안 `data-demo data-src=... data-w data-h`, 폰 데모는 `phone-wrap--bare` + `phone-shell` + `demo-embed--bare`(440 × 880). 전체보기 버튼은 JS가 자동으로 붙인다.
 - 순서: 주 사용자 웹 → 관리자 화면 → 담당자 화면 → 모바일 앱.
 - 첫 화면(`#intro`)의 4단계(문제 찾기 · AI로 풀기 · 검증하기 · 끝까지 운영)는 `wiki/profile.md` 표가 근거다. 항목마다 `<a class="work-link" href="#project-<id>">`로 프로젝트에 연결한다.
-- 섹션 순서: 자기소개 → 강점 → `#ai` AI 경험(모델 · 작업 카드 / AI 학습 / AI 활용) → `#projects` → `#troubles` → 기술 스택 → 팀업 후기. FAB 메뉴도 같은 순서.
+- 섹션 순서: 인트로(말풍선 4개) → 자기소개 → 강점 → `#projects` → `#troubles` → 기술 스택 → 팀업 후기.
+- `#projects` 맨 위는 책상 이미지(`public/exp/desk.webp`): 기획 자료 = PM/PO, 컴퓨터 = 웹, 휴대폰 = 모바일, 미어캣 = AI. 누르면(또는 아래 탭) `.xp-track` 하나만 보임. AI 경험(활용 / 학습 / 활용 모델)은 `#ai` 트랙 안에 있고, FAB의 AI 경험 링크가 그 탭을 엶. PM/PO · 웹 · 모바일 트랙은 `.tk-card`(프로젝트로 가는 링크) 목록. 그 아래 "전체 프로젝트"로 기존 카드 목록.
 - 백엔드 · 프론트 · 기획은 따로 섹션을 만들지 않고 **프로젝트 article 안**에 넣는다. 순서: `.project-hero` → `.proj-plan` → `.proj-arch` → `.trouble-card`.
   - 표지 `.project-index` 끝에 `<span class="cover-scope">기획 · 풀스택</span>` 처럼 맡은 범위(기획 / 풀스택 / 백엔드 / 프론트).
   - `.proj-plan`(기획 · PM, 기획한 프로젝트만): "내가 던진 질문과 결정" Q1~Q4(질문 → 근거 숫자 → 결정), 자료 조사 · 데이터 수집, 시장 분석(TAM · SAM · SOM 원), 전망 · 다음 단계. 근거는 최종발표 · 질의응답 자료, 없으면 비워 두고 사용자에게 묻는다.
