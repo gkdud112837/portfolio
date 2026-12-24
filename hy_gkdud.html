@@ -357,15 +357,17 @@ h2 { margin:0; font-size:clamp(30px,3.5vw,46px); line-height:1.15; letter-spacin
 .dv-phone { position:absolute; right:10%; top:58px; width:23%; padding:6px; border-radius:22px; background:linear-gradient(160deg,#4a4f66,#20243a); box-shadow:inset 0 2px 0 rgba(255,255,255,.2), 0 22px 30px rgba(76,60,170,.3); transform:rotate(6deg); }
 .dv-pscreen { aspect-ratio:9/19.5; border-radius:16px; overflow:hidden; background:#fff; }
 
-/* 01 문제 찾기 — 주제를 정한 숫자 두 개 */
-.sl-find { display:grid; align-content:center; gap:22px; padding:24px 28px; background:#fbfaff; }
-.fd-row { display:grid; grid-template-columns:auto 1fr; column-gap:16px; align-items:center; }
-.fd-k { grid-column:1 / -1; font-size:12.5px; font-weight:900; color:#667085; margin-bottom:2px; }
-.fd-big { font-size:40px; font-weight:900; letter-spacing:-.04em; color:var(--violet); line-height:1; font-variant-numeric:tabular-nums; }
-.fd-row p { margin:0; font-size:13.5px; line-height:1.5; color:#344054; word-break:keep-all; }
-.fd-bar { grid-column:1 / -1; display:grid; gap:3px; margin-top:10px; }
-.fd-bar i { display:block; height:8px; border-radius:0 4px 4px 0; background:var(--violet); min-width:3px; }
-.fd-bar i.old { background:#8b93a5; }
+/* 01 문제 찾기 — 막대마다 이름 · 값을 붙여 무엇을 재는지 바로 보이게 */
+.sl-find { display:grid; align-content:center; gap:16px; padding:20px 22px; background:#fbfaff; }
+.fd-t { margin:0 0 6px; font-size:12.5px; font-weight:800; color:#475467; word-break:keep-all; }
+.fd-t b { margin-right:6px; color:var(--violet); font-weight:900; }
+.fd-r { display:grid; grid-template-columns:62px 1fr auto; align-items:center; gap:8px; margin-top:4px; }
+.fd-r span { font-size:12px; font-weight:800; color:#101522; }
+.fd-r i { display:block; height:10px; border-radius:0 4px 4px 0; background:#eceaf7; overflow:hidden; }
+.fd-r s { display:block; height:100%; min-width:3px; background:var(--violet); text-decoration:none; }
+.fd-r em { font-style:normal; font-size:12px; font-weight:900; color:#101522; font-variant-numeric:tabular-nums; }
+.fd-r.dim s { background:#8b93a5; }
+.fd-r.dim em { color:#667085; }
 
 /* 03 그래프 — 수정 전(회색)은 기준선, 수정 후(보라)가 주인공. 값은 막대 끝에 직접 표기 */
 .sl-chart { padding:22px 26px 16px; background:#fbfaff; display:flex; flex-direction:column; }
@@ -1606,6 +1608,23 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
   .xs-flow { grid-template-columns:1fr; }
   .xs-case { padding:20px; }
 }
+
+/* ===== 강점: 2×2 그대로, 그림 낮게 · 설명은 핵심 두 줄로 줄여 한 화면에 4개 ===== */
+.role-fit { gap:14px; }
+.role-fit .sl-visual { height:188px; }
+.role-fit .sl-text { padding:16px 24px 20px; }
+.role-fit .sl-text h3 { font-size:20px; margin-bottom:4px; }
+.role-fit .sl-no { font-size:13px; margin-right:8px; }
+.role-fit .sl-text p { font-size:15.5px; line-height:1.6; }
+.role-fit .sl-find { gap:14px; padding:16px 26px; }
+.role-fit .rt-view { height:88px; }
+.role-fit .sl-chart { padding:14px 22px 10px; }
+.role-fit .ch-rows { margin-top:8px; gap:8px; }
+.role-fit .ch-bar { height:12px; }
+.role-fit .ch-note { display:none; }
+.role-fit .dv-laptop { top:22px; width:56%; left:12%; }
+.role-fit .dv-phone { top:36px; width:18%; right:14%; }
+@media (max-width:720px) { .role-fit .sl-visual { height:220px; } }
 </style>
 </head>
 <body>
@@ -1738,12 +1757,14 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
     <div class="role-fit">
       <article class="role-card sl">
         <div class="sl-visual sl-find">
-          <div class="fd-row"><span class="fd-k">살피</span><b class="fd-big">52%</b><p>자영업자 카페 글 497장을 직접 분류<br>1위 고민은 '원가 계산'</p>
-            <div class="fd-bar"><i style="width:52%"></i></div></div>
-          <div class="fd-row"><span class="fd-k">숨길</span><b class="fd-big">77배</b><p>서구 악취 민원 2022년 173건<br>→ 2023년 13,451건</p>
-            <div class="fd-bar two"><i class="old" style="width:1.3%"></i><i style="width:100%"></i></div></div>
+          <div class="fd-blk"><p class="fd-t"><b>살피</b> 자영업자 카페 글 497장, 가장 많은 고민</p>
+            <div class="fd-r"><span>원가 계산</span><i><s style="width:52%"></s></i><em>52%</em></div>
+            <div class="fd-r dim"><span>재료값 상승</span><i><s style="width:48%"></s></i><em>48%</em></div></div>
+          <div class="fd-blk"><p class="fd-t"><b>숨길</b> 대구 서구 악취 민원, 1년 새 77배</p>
+            <div class="fd-r dim"><span>2022년</span><i><s style="width:1.3%"></s></i><em>173건</em></div>
+            <div class="fd-r"><span>2023년</span><i><s style="width:100%"></s></i><em>13,451건</em></div></div>
         </div>
-        <div class="sl-text"><h3><span class="sl-no">01</span>문제 찾기</h3><p>만들기 전에 현장 글 · 민원 · 공공 데이터로 문제가 진짜인지 먼저 잼<br>살피는 가정했던 '구매 타이밍' 대신 '원가 계산'으로 주제를 바꿨음</p></div>
+        <div class="sl-text"><h3><span class="sl-no">01</span>문제 찾기</h3><p>만들기 전에 현장 데이터로<br>문제가 진짜인지 먼저 잼</p></div>
       </article>
       <article class="role-card sl">
         <div class="sl-visual sl-rt">
@@ -1759,7 +1780,7 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
             <div class="rt-foot">지연 50ms 이하</div>
           </div>
         </div>
-        <div class="sl-text"><h3><span class="sl-no">02</span>실시간 기능에 강함</h3><p>WebRTC · WebSocket으로 지연을 줄이고 끊김 없는 화면을 만듦<br>강의 화면 공유 지연을 300~500ms에서 50ms 이하로 줄이고, 지도의 차량 마커 튐을 없앴음</p></div>
+        <div class="sl-text"><h3><span class="sl-no">02</span>실시간 기능에 강함</h3><p>화면 공유 지연 300~500ms → 50ms 이하<br>지도 차량 마커 튐 해결</p></div>
       </article>
       <article class="role-card sl">
         <div class="sl-visual sl-chart">
@@ -1774,7 +1795,7 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
           </div>
           <p class="ch-note">야채 15개 · 2025.01~2026.11(계수를 고를 때 안 쓴 기간) · 4,107건</p>
         </div>
-        <div class="sl-text"><h3><span class="sl-no">03</span>수정 전 먼저 검증함</h3><p>살피의 시세 예측이 맞는지 5년치 과거 자료로 먼저 채점했음<br>그 결과로 공식을 고쳐 정반대 예측을 41.5%에서 26.2%로 줄였고, 효과가 없는 요인은 넣지 않고 뺐음</p></div>
+        <div class="sl-text"><h3><span class="sl-no">03</span>수정 전 먼저 검증함</h3><p>5년치 과거 자료로 먼저 채점<br>정반대 예측 41.5% → 26.2%</p></div>
       </article>
       <article class="role-card sl">
         <div class="sl-visual sl-devices" aria-hidden="true">
@@ -1784,7 +1805,7 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
           </div>
           <div class="dv-phone"><div class="dv-pscreen"><img src="public/strength/oracaree-phone.jpg" alt=""></div></div>
         </div>
-        <div class="sl-text"><h3><span class="sl-no">04</span>웹앱 경험</h3><p>웹: React · TypeScript 강의 번역, Vue.js · Django 영화 추천, JavaScript · FastAPI 원가 계산 · 시세 예측<br>앱: Kotlin · Jetpack Compose 안드로이드 앱 2개 (택시 호출 앱은 단독 개발)</p></div>
+        <div class="sl-text"><h3><span class="sl-no">04</span>웹앱 경험</h3><p>웹 React · Vue · FastAPI<br>앱 Kotlin · Compose · React Native</p></div>
       </article>
     </div>
   </div>
