@@ -853,17 +853,17 @@ footer { padding:34px 0 60px; text-align:center; color:var(--muted); font-size:1
 
 .profile-info-item {
   display: grid;
-  grid-template-columns: 86px 1fr;
+  grid-template-columns: 100px 1fr;
   gap: 14px;
   align-items: start;
   color: rgba(255,255,255,.88);
-  font-size: 15px;
+  font-size: 17px;
   line-height: 1.6;
 }
 
 .profile-info-item b {
-  color: rgba(255,255,255,.58);
-  font-size: 13px;
+  color: rgba(255,255,255,.62);
+  font-size: 15px;
   letter-spacing: .02em;
 }
 
@@ -916,7 +916,7 @@ footer { padding:34px 0 60px; text-align:center; color:var(--muted); font-size:1
   }
 
   .profile-info-item {
-    grid-template-columns: 74px 1fr;
+    grid-template-columns: 84px 1fr;
   }
 }
 
@@ -1071,14 +1071,14 @@ footer { padding:34px 0 60px; text-align:center; color:var(--muted); font-size:1
 .rn-no { font-style:normal; margin-right:8px; font-size:13px; font-weight:950; letter-spacing:.12em; color:var(--violet); }
 .role-node b { margin-bottom:8px; }
 .rn-claim { margin:0 0 11px; font-size:13px; line-height:1.6; color:#43506d; word-break:keep-all; }
-.intro-wrap { grid-template-rows:auto repeat(5, 1fr); row-gap:12px; }
-.intro-media { grid-row:2 / span 5; }
+.intro-wrap { grid-template-rows:auto 1fr 1fr; row-gap:24px; }
+.intro-media { grid-row:2 / span 2; }
 .role-node[data-pos$="l"] { grid-column:1; justify-self:end; }
 .role-node[data-pos$="r"] { grid-column:3; justify-self:start; }
-.role-node[data-pos="1l"] { grid-row:2 / span 2; animation-delay:.35s; }
-.role-node[data-pos="2r"] { grid-row:3 / span 2; animation-delay:.6s; }
-.role-node[data-pos="3l"] { grid-row:4 / span 2; animation-delay:.85s; }
-.role-node[data-pos="4r"] { grid-row:5 / span 2; animation-delay:1.1s; }
+.role-node[data-pos="1l"] { grid-row:2; animation-delay:.35s; }
+.role-node[data-pos="2r"] { grid-row:2; animation-delay:.6s; }
+.role-node[data-pos="3l"] { grid-row:3; animation-delay:.85s; }
+.role-node[data-pos="4r"] { grid-row:3; animation-delay:1.1s; }
 .role-node[data-pos] { width:min(440px, 100%); padding:20px 24px; }
 .role-node b { font-size:20px; margin-bottom:8px; }
 .rn-no { font-size:15px; }
@@ -1384,7 +1384,7 @@ details.more > summary em { font-style:normal; font-size:13.5px; font-weight:700
 
 .profile-info-item .tr-gap { display:block; height:10px; }
 /* 특허 항목 보조 설명 */
-.profile-info-item .sub { display:block; font-style:normal; margin:1px 0 6px; font-size:12.5px; color:rgba(255,255,255,.62); font-weight:700; }
+.profile-info-item .sub { display:block; font-style:normal; margin:1px 0 6px; font-size:14.5px; color:rgba(255,255,255,.62); font-weight:700; }
 
 /* 기술 스택 카드 4개 → 2 x 2 */
 #skills .board { grid-template-columns:repeat(2,1fr); }
@@ -1586,28 +1586,19 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 .desk-hot span { position:absolute; left:50%; top:-6px; transform:translate(-50%,-100%); padding:5px 12px; border-radius:999px; background:#fff; color:#101522; font-size:14px; font-weight:900; white-space:nowrap; box-shadow:0 6px 16px rgba(40,50,110,.18); transition:transform .2s ease, background .2s ease; }
 .desk-hot.is-on span { background:var(--violet); color:#fff; }
 .desk-hot[data-track="pm"] span { top:auto; bottom:-6px; transform:translate(-50%,100%); }
-.track-tabs { display:flex; justify-content:center; gap:8px; margin:20px auto 0; flex-wrap:wrap; }
-.track-tabs button { display:inline-flex; align-items:center; gap:8px; padding:10px 20px; border:1px solid #dfe5f3; border-radius:999px; background:rgba(255,255,255,.8); color:#344054; font:inherit; font-size:16px; font-weight:900; cursor:pointer; }
-.track-tabs button i { font-style:normal; font-size:12.5px; color:var(--violet); letter-spacing:.08em; }
-.track-tabs button.is-on { background:#101522; border-color:#101522; color:#fff; }
-.track-tabs button.is-on i { color:#b9adff; }
-.xp-track { margin-top:26px; scroll-margin-top:86px; }
+.xp-track { margin-top:30px; scroll-margin-top:86px; }
 .xp-track > .sec-lead { margin:0 auto 18px; text-align:center; }
 .tk-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(340px, 1fr)); gap:14px; }
-.tk-card { display:flex; gap:16px; padding:20px; border-radius:20px; background:rgba(255,255,255,.88); border:1px solid #e4eaf6; color:inherit; text-decoration:none; transition:transform .2s ease, box-shadow .2s ease; }
+.tk-card { display:flex; align-items:center; gap:16px; padding:16px 20px; border-radius:20px; background:rgba(255,255,255,.88); border:1px solid #e4eaf6; color:inherit; text-decoration:none; transition:transform .2s ease, box-shadow .2s ease; }
 .tk-card:hover, .tk-card:focus-visible { transform:translateY(-3px); box-shadow:0 14px 30px rgba(40,50,110,.14); outline:none; }
-.tk-char { flex:none; width:64px; height:64px; object-fit:contain; }
-.tk-body { min-width:0; display:flex; flex-direction:column; }
-.tk-top b { display:block; font-size:19px; letter-spacing:-.03em; color:#101522; }
-.tk-top span { font-size:13.5px; font-weight:800; color:var(--violet); }
-.tk-body ul { margin:10px 0 0; padding-left:18px; display:grid; gap:5px; }
-.tk-body li { font-size:15px; line-height:1.6; color:#344054; word-break:keep-all; }
-.tk-go { margin-top:auto; padding-top:10px; font-style:normal; font-size:13.5px; font-weight:900; color:var(--violet); }
+.tk-char { flex:none; width:60px; height:60px; object-fit:contain; }
+.tk-body { min-width:0; }
+.tk-body b { display:block; font-size:19px; letter-spacing:-.03em; color:#101522; }
+.tk-body p { margin:3px 0 0; font-size:15px; line-height:1.5; color:#475467; word-break:keep-all; }
 .all-proj { margin-top:64px; }
 @media (max-width:720px) {
   .desk-hot span { font-size:11px; padding:3px 8px; }
-  .track-tabs button { padding:8px 14px; font-size:14px; }
-  .tk-grid { grid-template-columns:1fr; }
+    .tk-grid { grid-template-columns:1fr; }
 }
 </style>
 </head>
@@ -1806,18 +1797,17 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
         <button type="button" class="desk-hot" data-track="mobile" style="left:63.3%;top:16.8%;width:11.4%;height:34.2%" aria-label="휴대폰: 모바일 경험 보기"><span>모바일</span></button>
         <button type="button" class="desk-hot" data-track="ai" style="left:75.3%;top:7.4%;width:21.6%;height:48.4%" aria-label="미어캣: AI 경험 보기"><span>AI</span></button>
       </div>
-      <div class="track-tabs" role="tablist"><button type="button" role="tab" data-track="pm"><i>01</i>PM/PO</button><button type="button" role="tab" data-track="ai"><i>02</i>AI</button><button type="button" role="tab" data-track="web"><i>03</i>웹</button><button type="button" role="tab" data-track="mobile"><i>04</i>모바일</button></div>
     </div>
-    <div class="xp-track" data-track="pm" id="exp-pm" role="tabpanel" hidden>
+    <div class="xp-track" data-track="pm" id="exp-pm" hidden>
       <p class="sec-lead">주제를 직접 정하고, 데이터로 문제를 확인한 뒤 고객 · 범위 · 수익 모델까지 정함</p>
       <div class="tk-grid">
-        <a class="tk-card" href="#project-salpi"><img class="tk-char" data-src-from="#project-salpi .cover-character img" alt=""><div class="tk-body"><div class="tk-top"><b>살피</b><span>주제 기획 · 팀장</span></div><ul><li>대구 음식점 약 3만 곳을 k-평균으로 묶어 첫 고객을 '독립 한식'(45%)으로 좁힘</li><li>카페 글 497장 분류 → 중심을 '언제 사는지'에서 '얼마 남는지(원가율)'로 옮김</li><li>경쟁 도구 10개 × 기능 12개 비교, 두 번째 고객을 더해 LTV ÷ CAC 1.04 → 2.1배</li></ul><em class="tk-go">프로젝트 보기 →</em></div></a>
-        <a class="tk-card" href="#project-soomgil"><img class="tk-char" data-src-from="#project-soomgil .cover-character img" alt=""><div class="tk-body"><div class="tk-top"><b>숨길</b><span>주제 기획 · 팀장</span></div><ul><li>악취 설문 1위(39.8%) 대구 서구 → 서구 주민 · 서구청 두 고객으로 정함</li><li>주민 102명 설문: 신고를 그만둔 이유 1위 "달라지는 게 없어서"(54.5%) → 문제는 '포기'</li><li>구청 시스템과 대체가 아닌 연계: 순찰이 없는 주 79시간을 예측으로 채움</li></ul><em class="tk-go">프로젝트 보기 →</em></div></a>
-        <a class="tk-card" href="#project-oracaree"><img class="tk-char" data-src-from="#project-oracaree .cover-character img" alt=""><div class="tk-body"><div class="tk-top"><b>오라카이</b><span>기획</span></div><ul><li>호출 → 운행 → 도착 → 결제 → 이용내역 흐름 기획</li></ul><em class="tk-go">프로젝트 보기 →</em></div></a>
-        <a class="tk-card" href="#project-goldfish"><img class="tk-char" data-src-from="#project-goldfish .cover-character img" alt=""><div class="tk-body"><div class="tk-top"><b>황금어장</b><span>기획 · 진행 중</span></div><ul><li>낚시 기록 · 포인트 지도 · 물고기 도감 컨셉</li><li>브랜딩(로고 · 스플래시) 직접 제작</li></ul><em class="tk-go">프로젝트 보기 →</em></div></a>
+        <a class="tk-card" href="#project-salpi"><img class="tk-char" data-src-from="#project-salpi .cover-character img" alt=""><div class="tk-body"><b>살피</b><p>원가 · 마진 계산, 시세 예측 AI 에이전트 웹</p></div></a>
+        <a class="tk-card" href="#project-soomgil"><img class="tk-char" data-src-from="#project-soomgil .cover-character img" alt=""><div class="tk-body"><b>숨길</b><p>대구 서구 악취 예측 AI 에이전트 웹 · 앱</p></div></a>
+        <a class="tk-card" href="#project-oracaree"><img class="tk-char" data-src-from="#project-oracaree .cover-character img" alt=""><div class="tk-body"><b>오라카이</b><p>자율주행 시뮬레이션 택시 호출 앱</p></div></a>
+        <a class="tk-card" href="#project-goldfish"><img class="tk-char" data-src-from="#project-goldfish .cover-character img" alt=""><div class="tk-body"><b>황금어장</b><p>낚시 기록 · 포인트 지도 · 물고기 도감 앱</p></div></a>
       </div>
     </div>
-    <div class="xp-track" data-track="ai" id="ai" role="tabpanel" hidden>
+    <div class="xp-track" data-track="ai" id="ai" hidden>
     <p class="sec-lead">AI는 <b>읽고 · 판단하고 · 말하는 일</b>에, 숫자는 <b>직접 학습시킨 모델과 계산 코드</b>에 맡겼음<br>어떤 모델에 어떤 일을 맡겼는지, 모델을 어떻게 학습 · 검증했는지 정리했음</p>
 
     <h3 class="sub-h">AI 활용 <small>업무를 AI 에이전트 · 자동화로 바꾼 경험</small></h3>
@@ -1939,26 +1929,26 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
       <div class="mgroup"><h4 class="mproj">Kaggle</h4><div class="mrows"><div class="mrow"><i class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></i><div class="mname"><b>이미지 분류 모델 파인 튜닝</b><small>직접 학습 · PEFT · 양자화</small></div><p>Colab GPU에서 학습<br>정확도 60 → 83점</p></div></div></div>
     </div>
     </div>
-    <div class="xp-track" data-track="web" id="exp-web" role="tabpanel" hidden>
+    <div class="xp-track" data-track="web" id="exp-web" hidden>
       <p class="sec-lead">서버 · DB부터 실시간 화면까지, 웹은 풀스택 · 백엔드 · 프론트를 모두 맡아 봤음</p>
       <div class="tk-grid">
-        <a class="tk-card" href="#project-salpi"><img class="tk-char" data-src-from="#project-salpi .cover-character img" alt=""><div class="tk-body"><div class="tk-top"><b>살피</b><span>풀스택 · JavaScript · FastAPI · Supabase</span></div><ul><li>Supabase 표 설계, 원가율 · 3가지 제안, 카카오 로그인</li><li>구독 · 토스페이먼츠 테스트 결제</li><li>평일 dev → main 자동 배포</li></ul><em class="tk-go">프로젝트 보기 →</em></div></a>
-        <a class="tk-card" href="#project-soomgil"><img class="tk-char" data-src-from="#project-soomgil .cover-character img" alt=""><div class="tk-body"><div class="tk-top"><b>숨길</b><span>백엔드 · FastAPI · Supabase</span></div><ul><li>회원 · 제보 · 알림 · 포인트 · 구청 계정 API</li><li>주민 · 관리자 · 구청 화면이 쓰는 서버</li></ul><em class="tk-go">프로젝트 보기 →</em></div></a>
-        <a class="tk-card" href="#project-bunmin"><img class="tk-char" data-src-from="#project-bunmin .cover-character img" alt=""><div class="tk-body"><div class="tk-top"><b>번역의 민족</b><span>프론트 · React · TypeScript</span></div><ul><li>JPEG 반복 전송 → WebRTC 전환, 화면 공유 지연 300~500ms → 50ms 이하</li><li>실시간 자막 · Canvas 필기 동기화</li></ul><em class="tk-go">프로젝트 보기 →</em></div></a>
+        <a class="tk-card" href="#project-salpi"><img class="tk-char" data-src-from="#project-salpi .cover-character img" alt=""><div class="tk-body"><b>살피</b><p>원가 · 마진 계산, 시세 예측 AI 에이전트 웹</p></div></a>
+        <a class="tk-card" href="#project-soomgil"><img class="tk-char" data-src-from="#project-soomgil .cover-character img" alt=""><div class="tk-body"><b>숨길</b><p>대구 서구 악취 예측 AI 에이전트 웹 · 앱</p></div></a>
+        <a class="tk-card" href="#project-bunmin"><img class="tk-char" data-src-from="#project-bunmin .cover-character img" alt=""><div class="tk-body"><b>번역의 민족</b><p>AI 기반 실시간 강의 번역 플랫폼</p></div></a>
       </div>
     </div>
-    <div class="xp-track" data-track="mobile" id="exp-mobile" role="tabpanel" hidden>
+    <div class="xp-track" data-track="mobile" id="exp-mobile" hidden>
       <p class="sec-lead">Kotlin · Jetpack Compose와 React Native로 앱을 만들고, 웹 서비스는 안드로이드 앱으로도 배포함</p>
       <div class="tk-grid">
-        <a class="tk-card" href="#project-oracaree"><img class="tk-char" data-src-from="#project-oracaree .cover-character img" alt=""><div class="tk-body"><div class="tk-top"><b>오라카이</b><span>Kotlin · Android</span></div><ul><li>실시간 택시 위치 · 경로 표시, STOMP WebSocket → StateFlow</li><li>좌표 보정 + 보간으로 차량 마커 튐 해결</li></ul><em class="tk-go">프로젝트 보기 →</em></div></a>
-        <a class="tk-card" href="#project-ssabree"><img class="tk-char" data-src-from="#project-ssabree .cover-character img" alt=""><div class="tk-body"><div class="tk-top"><b>싸브리타임</b><span>Kotlin · Jetpack Compose</span></div><ul><li>홈 · 그룹 · 게시글 · 마이페이지 화면</li><li>라우트 중복으로 생긴 화면 전환 예외 해결</li></ul><em class="tk-go">프로젝트 보기 →</em></div></a>
-        <a class="tk-card" href="#project-goldfish"><img class="tk-char" data-src-from="#project-goldfish .cover-character img" alt=""><div class="tk-body"><div class="tk-top"><b>황금어장</b><span>React Native · Expo · 진행 중</span></div><ul><li>소셜 로그인 · 물고기 도감 리스트 · 상세</li></ul><em class="tk-go">프로젝트 보기 →</em></div></a>
-        <a class="tk-card" href="#project-salpi"><img class="tk-char" data-src-from="#project-salpi .cover-character img" alt=""><div class="tk-body"><div class="tk-top"><b>살피</b><span>안드로이드 앱 · Capacitor</span></div><ul><li>앱 알림(FCM) · 카카오톡 아침 시세 알림</li></ul><em class="tk-go">프로젝트 보기 →</em></div></a>
-        <a class="tk-card" href="#project-soomgil"><img class="tk-char" data-src-from="#project-soomgil .cover-character img" alt=""><div class="tk-body"><div class="tk-top"><b>숨길</b><span>안드로이드 앱</span></div><ul><li>주민용 앱 · 앱 알림</li></ul><em class="tk-go">프로젝트 보기 →</em></div></a>
+        <a class="tk-card" href="#project-oracaree"><img class="tk-char" data-src-from="#project-oracaree .cover-character img" alt=""><div class="tk-body"><b>오라카이</b><p>자율주행 시뮬레이션 택시 호출 앱</p></div></a>
+        <a class="tk-card" href="#project-ssabree"><img class="tk-char" data-src-from="#project-ssabree .cover-character img" alt=""><div class="tk-body"><b>싸브리타임</b><p>SSAFY 교육생 종합 커뮤니티 앱</p></div></a>
+        <a class="tk-card" href="#project-goldfish"><img class="tk-char" data-src-from="#project-goldfish .cover-character img" alt=""><div class="tk-body"><b>황금어장</b><p>낚시 기록 · 포인트 지도 · 물고기 도감 앱</p></div></a>
+        <a class="tk-card" href="#project-salpi"><img class="tk-char" data-src-from="#project-salpi .cover-character img" alt=""><div class="tk-body"><b>살피</b><p>원가 · 마진 계산, 시세 예측 AI 에이전트 웹</p></div></a>
+        <a class="tk-card" href="#project-soomgil"><img class="tk-char" data-src-from="#project-soomgil .cover-character img" alt=""><div class="tk-body"><b>숨길</b><p>대구 서구 악취 예측 AI 에이전트 웹 · 앱</p></div></a>
       </div>
     </div>
     <h3 class="sub-h all-proj">전체 프로젝트</h3>
-    <p class="proj-hint">카드를 누르면 데모 · 역할 · 트러블 슈팅이 펼쳐짐</p>
+    <p class="proj-hint">카드를 누르면 프로젝트 정보 · 데모 · 역할 · 트러블 슈팅이 펼쳐짐</p>
 
     <article class="project salpi" id="project-salpi">
       <div class="project-hero">
@@ -3443,9 +3433,9 @@ window.addEventListener('message', (e) => {
     ctrls.forEach((c) => {
       const on = c.dataset.track === k;
       c.classList.toggle('is-on', on);
-      if (c.getAttribute('role') === 'tab') c.setAttribute('aria-selected', String(on));
+      c.setAttribute('aria-pressed', String(on));
     });
-    if (scroll) hub.querySelector('.track-tabs').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (scroll) tracks.find((t) => !t.hidden).scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   ctrls.forEach((c) => c.addEventListener('click', () => pick(c.dataset.track, c.classList.contains('desk-hot'))));
   document.querySelectorAll('a[href="#ai"]').forEach((a) => a.addEventListener('click', () => pick('ai', false)));
