@@ -1772,6 +1772,11 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 }
 .role-fit .sl-visual{height:236px}
 @media (max-width:720px){.role-fit .sl-visual{height:260px}}
+/* 해결 한 줄: 커버 위 다른 칩(자세히 보기 · 맡은 범위)과 같은 유리 칩으로 */
+.pb-point{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.45);color:inherit;font-weight:700;box-shadow:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.pb-point::before{background:rgba(255,255,255,.28);color:inherit;font-weight:800}
+.oracaree .pb-point{background:rgba(255,255,255,.55);border-color:rgba(21,34,42,.18)}
+.oracaree .pb-point::before{background:rgba(21,34,42,.1)}
 .sl-src { display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:18px; align-content:center; }
 .sl-src div { background:#fff; border-radius:14px; padding:12px 14px; box-shadow:0 4px 14px rgba(16,21,34,.06); }
 .sl-src b { display:block; font-size:22px; font-weight:950; color:var(--violet); letter-spacing:-.03em; }
