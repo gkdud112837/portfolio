@@ -1769,7 +1769,7 @@ a.role-node { display:block; text-decoration:none; }
 .pb-r span { font-size:11.5px; font-weight:700; color:#344054; text-align:right; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .pb-r.is-top span { color:#B9471B; font-weight:900; }
 .pb-r i { position:relative; display:flex; align-items:center; height:16px; }
-.pb-r s { display:block; height:100%; width:calc(var(--v) / 59 * 82%); min-width:4px; border-radius:0 4px 4px 0; background:#B9471B; opacity:.55; text-decoration:none; }
+.pb-r s { display:block; height:100%; width:calc(var(--v) / 52 * 72%); min-width:4px; border-radius:0 4px 4px 0; background:#B9471B; opacity:.55; text-decoration:none; }
 .pb-r.is-top s { opacity:1; }
 .pb-r em { margin-left:6px; font-style:normal; font-size:11px; font-weight:900; color:#344054; font-variant-numeric:tabular-nums; }
 .pp { flex:1; display:flex; align-items:center; gap:14px; }
@@ -1783,33 +1783,38 @@ a.role-node { display:block; text-decoration:none; }
 .pp-lg i { flex:none; width:10px; height:10px; border-radius:3px; background:#93A8BF; }
 .pp-lg li:nth-child(1) i { background:#C40000; } .pp-lg li:nth-child(2) i { background:#5E7691; }
 /* 핵심 역량 01 · 03 그래프: 영역을 꽉 채우게 키움 */
-.role-fit .sl-visual.sl-find2 { padding:18px 22px; gap:0 22px; }
-@media (min-width:721px) { .role-fit .role-card .sl-visual { height:300px; } .role-fit .sl-visual.sl-find2 { grid-template-columns:1fr 1.1fr; } }
-.role-fit .pf-t { margin-bottom:10px; font-size:14.5px; }
-.role-fit .pb { gap:9px; }
+.role-fit .sl-visual.sl-find2 { padding:14px 20px 12px; gap:0 20px; }
+@media (min-width:721px) { .role-fit .role-card .sl-visual { height:260px; } .role-fit .sl-visual.sl-find2 { grid-template-columns:1fr 1.1fr; } }
+.role-fit .pf-t { margin-bottom:8px; font-size:17px; white-space:nowrap; }
+.role-fit .pf-n { margin:6px 0 0; font-size:12px; color:#98a2b3; text-align:right; }
+.role-fit .pb { gap:8px; }
 .role-fit .pb-r { gap:10px; }
-.role-fit .pb-r span { font-size:13px; }
-.role-fit .pb-r i { height:20px; }
-.role-fit .pb-r em { margin-left:7px; font-size:13.5px; }
-.role-fit .pp { gap:12px; }
-.role-fit .pp-pie { width:124px; height:124px; }
-.role-fit .pp-pie b { font-size:17px; }
-.role-fit .pp-lg { gap:10px; }
-.role-fit .pp-lg li { grid-template-columns:11px minmax(0,1fr) auto; gap:6px; font-size:13px; }
-.role-fit .pp-lg li.is-top, .role-fit .pp-lg li.is-top b { font-size:13.5px; }
-.role-fit .pp-lg li b { font-size:13px; }
-.role-fit .pp-lg i { width:11px; height:11px; }
-.role-fit .sl-chart { padding:20px 26px 16px; }
-.role-fit .ch-head b { font-size:17px; }
-.role-fit .ch-legend { font-size:14px; gap:8px; }
-.role-fit .ch-legend i { width:12px; height:12px; }
-.role-fit .ch-rows { margin-top:12px; gap:22px; }
-.role-fit .ch-row { grid-template-columns:120px 1fr; gap:14px; }
-.role-fit .ch-k { font-size:16px; }
-.role-fit .ch-k em { font-size:12.5px; }
+.role-fit .pb-r span { font-size:17px; }
+.role-fit .pb-r i { height:26px; }
+.role-fit .pb-r em { margin-left:8px; font-size:16.5px; }
+.role-fit .pp { gap:10px; flex-direction:column; align-items:center; justify-content:center; }
+.role-fit .pp-lg { width:100%; }
+.role-fit .pb-r { grid-template-columns:max-content 1fr; }
+.role-fit .pb-r span { text-align:right; overflow:visible; }
+.role-fit .pp-pie { width:96px; height:96px; }
+.role-fit .pp-pie b { font-size:15px; left:50%; }
+.role-fit .pp-lg { gap:5px; }
+.role-fit .pp-lg li { grid-template-columns:13px minmax(0,1fr) auto; gap:8px; font-size:17px; }
+.role-fit .pp-lg li.is-top, .role-fit .pp-lg li.is-top b { font-size:18px; }
+.role-fit .pp-lg li b { font-size:17px; }
+.role-fit .pp-lg i { width:13px; height:13px; }
+.role-fit .sl-chart { padding:14px 24px 12px; }
+.role-fit .ch-head b { font-size:21px; }
+.role-fit .ch-legend { font-size:18px; gap:8px; }
+.role-fit .ch-legend i { width:14px; height:14px; }
+.role-fit .ch-rows { margin-top:10px; gap:18px; }
+.role-fit .ch-row { grid-template-columns:max-content 1fr; gap:16px; }
+.role-fit .ch-k { text-align:right; }
+.role-fit .ch-k { font-size:20px; }
+.role-fit .ch-k em { font-size:16.5px; }
 .role-fit .ch-bars { gap:5px; }
-.role-fit .ch-bar { height:22px; }
-.role-fit .ch-bar b { font-size:15px; }
+.role-fit .ch-bar { height:34px; width:calc(var(--v) / 45 * 80%); border-radius:0 6px 6px 0; }
+.role-fit .ch-bar b { font-size:18px; }
 @media (max-width:720px) {
   .role-fit .sl-visual.sl-find2 { height:auto; grid-template-columns:1fr; gap:18px; padding:16px 18px; }
 }
