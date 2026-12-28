@@ -1049,9 +1049,8 @@ footer { padding:34px 0 60px; text-align:center; color:var(--muted); font-size:1
 .ts-compare-note { margin:8px 2px 0; font-size:12.5px; color:#667085; }
 
 /* 배운 점 · 남은 한계 */
-.ts-lesson { display:block; margin-top:26px; padding:16px 20px; border-left:4px solid var(--violet); border-radius:0 12px 12px 0; background:rgba(107,92,255,.08); color:#344054; }
-.ts-lesson b { display:block; margin:0 0 10px; font-size:21px; font-weight:900; letter-spacing:-.04em; color:#101522; }
-.ts-lesson p { margin:0; font-size:14.5px; line-height:1.7; color:#344054; word-break:keep-all; }
+.ts-lesson { display:block; padding:16px 20px; border-radius:16px; background:#fff; border:1px solid #e9edf5; color:#475467; }
+.ts-lesson p { margin:0; font-size:14.5px; line-height:1.65; color:#475467; letter-spacing:.01em; word-break:keep-all; }
 .ts-lesson p + p { margin-top:6px; }
 
 
@@ -1764,7 +1763,7 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 .tf--result .ts-metric b { font-size:24px; font-weight:900; letter-spacing:-.02em; color:var(--violet); line-height:1.3; }
 .tf--result .ts-metric { background:rgba(107,92,255,.05) !important; border-color:#ece9ff !important; box-shadow:none; }
 /* 제목이 900 굵기 + 좁은 자간이라 글자가 붙어 보였음 → 자간 0, 굵기 800 */
-.trouble-card .ts-title, .tf b, .pp-think b, .ts-lesson b { letter-spacing:0; font-weight:800; }
+.trouble-card .ts-title, .tf b, .pp-think b { letter-spacing:0; font-weight:800; }
 .tf .tf-k > span { letter-spacing:.01em; }
 .tf p, .pp-think p, .ts-problem-desc { letter-spacing:.01em; }
 @media (max-width:720px) {
@@ -2229,7 +2228,8 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
         <li class="tf tf--pick"><span class="tf-k"><span>결정</span></span><div><b>WebRTC 트랙 + Canvas 3개 레이어</b><p>영상 · 번역 · 필기를 레이어로 나눠, 영상 프레임이 바뀌어도 번역과 필기는 다시 그리지 않게 했음</p></div></li>
         <li class="tf tf--result"><span class="tf-k"><span>결과</span></span><div><div class="ts-metrics"><div class="ts-metric"><b>82%</b><span>화면 공유 지연 감소</span></div><div class="ts-metric"><b>300~500 → 50ms 이하</b><span>화면 공유 지연</span></div><div class="ts-metric"><b>0</b><span>화면 멈춤(Freeze)</span></div></div></div></li>
       </ol>
-      <div class="ts-lesson"><b>배운 점</b><div><p>값(품질 · 간격)을 조정하기 전에, 보내는 방식 자체가 맞는지부터 의심해야 한다는 걸 배웠음</p></div></div>
+      <div class="ts-section-label" style="margin-top:30px">배운 점</div>
+      <div class="ts-lesson"><div><p>값(품질 · 간격)을 조정하기 전에, 보내는 방식 자체가 맞는지부터 의심해야 한다는 걸 배웠음</p></div></div>
     </div>
             <div class="proj-section proj-figs">
               <div class="proj-label">AI 처리 흐름</div>
@@ -2297,7 +2297,8 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
         <li class="tf tf--cmp"><span class="tf-k"><span>어디서 고칠까</span></span><div><b>보정을 ROS에서 할지, 앱에서 할지</b><div class="ts-compare"><table><thead><tr><th>위치</th><th>장점</th><th>한계</th></tr></thead><tbody><tr><td>ROS 시뮬레이터</td><td>원본 좌표에서 바로 보정</td><td>신호 인식 · 흔들림 없는 주행 등 이미 맡은 일이 많아 부담이 커짐</td></tr><tr class="is-pick"><td>앱</td><td>지도에 그리는 곳에서 결과를 바로 확인하며 고칠 수 있음</td><td>받은 좌표를 그리기 전에 한 단계를 더 거침</td></tr></tbody></table></div></div></li>
         <li class="tf tf--pick"><span class="tf-k"><span>결정</span></span><div><b>좌표계 보정 + 애니메이션 보간</b><p>받은 좌표 사이를 이어 그려 마커가 순간 이동하지 않게 하고, StateFlow로 마커와 경로선을 함께 갱신해 지나간 경로선이 남지 않게 했음</p></div></li>
       </ol>
-      <div class="ts-lesson"><b>배운 점</b><div><p>첫 번째 원인을 고친 뒤에도 증상이 남으면, 고친 걸 믿지 말고 로그부터 다시 봐야 한다는 걸 배웠음</p></div></div>
+      <div class="ts-section-label" style="margin-top:30px">배운 점</div>
+      <div class="ts-lesson"><div><p>첫 번째 원인을 고친 뒤에도 증상이 남으면, 고친 걸 믿지 말고 로그부터 다시 봐야 한다는 걸 배웠음</p></div></div>
     </div>
             <div class="proj-section proj-figs">
               <div class="proj-label">서비스 구조</div>
@@ -2412,7 +2413,8 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
         <li class="tf tf--next"><span class="tf-k"><span>다음 시도</span></span><div><b>채택 기준을 먼저 정하고 부스팅과 비교 → 적용</b><p>"정반대와 평균 오차가 둘 다 지금보다 낮을 것"을 미리 정한 뒤 비교했음<br>PC 보안 정책이 LightGBM을 막아 numpy로 히스토그램 부스팅을 직접 구현했고, 매일 새벽 다시 학습해 기준을 넘을 때만 모델을 바꾸도록 GitHub Actions에 올렸음<br>오답률(정반대)은 고정 공식 37.6%에서 17.2%로 내려갔음</p></div></li>
         <li class="tf tf--result"><span class="tf-k"><span>결과</span></span><div><div class="ts-metrics"><div class="ts-metric"><b>41.5 → 26.2%</b><span>정반대 예측</span></div><div class="ts-metric"><b>35.5 → 45.4%</b><span>방향 적중</span></div><div class="ts-metric"><b>19.6%p</b><span>평균 오차 · 처음으로 '그대로'(20.4%p)보다 작아짐</span></div></div></div></li>
       </ol>
-      <div class="ts-lesson"><b>남은 한계</b><div><p>약하게 말한 예측(±2~6%)의 약 40%가 정반대였음<br>이 구간을 "비슷할 거예요"로 바꾸면 정반대는 9.9%까지 내려가지만, 그건 말을 아낀 것이지 예측이 나아진 게 아니라고 판단했음</p><p>그래서 다음 단계는 기준을 바꾸는 대신, 산지 날씨 · 전국 반입량처럼 대구 밖 자료를 넣는 것임</p></div></div>
+      <div class="ts-section-label" style="margin-top:30px">남은 한계</div>
+      <div class="ts-lesson"><div><p>약하게 말한 예측(±2~6%)의 약 40%가 정반대였음<br>이 구간을 "비슷할 거예요"로 바꾸면 정반대는 9.9%까지 내려가지만, 그건 말을 아낀 것이지 예측이 나아진 게 아니라고 판단했음</p><p>그래서 다음 단계는 기준을 바꾸는 대신, 산지 날씨 · 전국 반입량처럼 대구 밖 자료를 넣는 것임</p></div></div>
     </div>
             <div class="proj-section proj-figs">
               <div class="proj-label">사용자 흐름 보드</div>
@@ -2576,7 +2578,8 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
         <li class="tf tf--cmp"><span class="tf-k"><span>함께 고친 것</span></span><div><b>예보가 14~15시간에서 끊기던 문제</b><p>Supabase 조회가 기본 1,000줄에서 잘려 20시간 예보 · 채점이 중간에 끊겼음<br>끝까지 나눠 받게 고치고, 매시 검증을 pg_cron으로 옮겼음</p></div></li>
         <li class="tf tf--result"><span class="tf-k"><span>결과</span></span><div><div class="ts-metrics"><div class="ts-metric"><b>85.7%</b><span>1시간 뒤 냄새 적중 (지금 값 유지 83.9%)</span></div><div class="ts-metric"><b>70.5%</b><span>3시간 뒤 (유지 67.3%)</span></div><div class="ts-metric"><b>58.9%</b><span>6시간 뒤 (유지 53.7%)</span></div></div></div></li>
       </ol>
-      <div class="ts-lesson"><b>남은 한계</b><div><p>정답은 서구청 악취 센서의 간이 측정값이라 참고용이고, 시험에는 예보 바람이 아닌 실측 바람을 썼음<br>학습에 쓰지 않은 마지막 2달로 시험했고, 센서가 없는 동은 정답이 없어 확산 계산 추정으로만 보여 줌</p></div></div>
+      <div class="ts-section-label" style="margin-top:30px">남은 한계</div>
+      <div class="ts-lesson"><div><p>정답은 서구청 악취 센서의 간이 측정값이라 참고용이고, 시험에는 예보 바람이 아닌 실측 바람을 썼음<br>학습에 쓰지 않은 마지막 2달로 시험했고, 센서가 없는 동은 정답이 없어 확산 계산 추정으로만 보여 줌</p></div></div>
     </div>    
     <div class="proj-more">
       <details class="more"><summary><span>기획 자세히</span><em>자료 조사 · 데이터 수집 · 시장 분석 · 전망</em></summary>
@@ -2685,7 +2688,8 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
         <li class="tf tf--cmp"><span class="tf-k"><span>대안 비교</span></span><div><b>이름 변경 vs 기능별 분리</b><div class="ts-compare"><table><thead><tr><th>방식</th><th>장점</th><th>한계</th></tr></thead><tbody><tr><td>라우트 이름 변경</td><td>수정 범위가 작고 바로 해결</td><td>한 파일을 여럿이 고치는 구조가 남아 다시 생길 수 있음</td></tr><tr class="is-pick"><td>기능별 NavGraph 분리</td><td>담당 기능별로 파일이 나뉘어 충돌 · 중복이 구조적으로 줄어듦</td><td>화면 사이 이동 경로를 다시 정리해야 함</td></tr></tbody></table></div></div></li>
         <li class="tf tf--pick"><span class="tf-k"><span>결정</span></span><div><b>기능별 NavGraph로 분리</b><p>각자 자기 기능의 그래프만 고치고, 그래프마다 고유한 라우트 키를 쓰도록 나눴음</p></div></li>
       </ol>
-      <div class="ts-lesson"><b>배운 점</b><div><p>버그를 고치는 것과, 같은 버그가 다시 생기지 않게 구조를 바꾸는 것은 다른 일이라는 걸 배웠음</p></div></div>
+      <div class="ts-section-label" style="margin-top:30px">배운 점</div>
+      <div class="ts-lesson"><div><p>버그를 고치는 것과, 같은 버그가 다시 생기지 않게 구조를 바꾸는 것은 다른 일이라는 걸 배웠음</p></div></div>
     </div>
             <div class="proj-section proj-figs">
               <div class="proj-label">화면 구성</div>
