@@ -1709,6 +1709,19 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 #strength .pi-cell:nth-child(-n+2){border-bottom:1px solid #e4e7ec}
 #strength .pi-cell:nth-child(n+3){padding-top:28px}
 @media (max-width:1100px){#strength .pi-quad{grid-template-columns:1fr}#strength .pi-cell{padding:22px 0;border-right:0!important}#strength .pi-cell:nth-child(-n+3){border-bottom:1px solid #e4e7ec}}
+/* 프로필 4분할 목록: 반투명 카드 · 보통 굵기 · 동그라미 · 이름 - 날짜 */
+#strength .profile{background:rgba(255,255,255,.62);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border-color:rgba(255,255,255,.7)}
+#strength .profile-info-item span,#strength .profile-info-item a,#strength .profile-info-item .cert-link{font-weight:500}
+#strength .pi-ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:17px;line-height:1.55}
+#strength .pi-ul li{position:relative;padding-left:16px}
+#strength .pi-ul li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:#6b5cff}
+#strength .pi-ul .nm{color:#101522;font-weight:600}#strength .pi-ul .nm .cert-link{font-weight:600}
+#strength .pi-ul .nm b{font-weight:800;color:#101522;font-size:inherit;letter-spacing:0;text-transform:none}
+#strength .pi-ul .dt{color:#7a8194;font-weight:500;white-space:nowrap}#strength .pi-ul .dt-sub{white-space:normal}
+#strength .pi-ul .dt-sub{display:block;font-size:14.5px}
+#strength .pi-proj{font-size:15.5px;gap:6px}
+#strength .pi-awards{font-size:15px}
+@media (min-width:1200px){#strength .pi-awards .nm{white-space:nowrap}}
 #strength .skills{margin-top:44px}
 #strength .skills-h{margin:0 0 6px;font-size:26px;color:#101522}
 #strength .skills-rule{margin:0 0 18px;font-size:15px;color:#475467}
@@ -1810,18 +1823,18 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 
         <div class="profile-info-list pi-quad">
           <div class="pi-cell">
-          <div class="profile-info-item"><b>학력</b><span>2019.03 ~ 2023.08<br>금오공과대학교 신소재공학부 졸업</span></div>
+          <div class="profile-info-item"><b>학력</b><ul class="pi-ul"><li><span class="nm">금오공과대학교 신소재공학부 졸업</span> <span class="dt">- 2019.03 ~ 2023.08</span></li></ul></div>
           </div>
           <div class="pi-cell">
-          <div class="profile-info-item"><b>교육 경험</b><span>2025.07 ~ 2026.06 (1년)<br><button type="button" class="cert-link" data-cert="cert">삼성청년 SW·AI 아카데미, SSAFY 14기 · 수료</button><i class="tr-gap"></i>2026.10 ~ 2027.01 (3개월)<br>CJ 올리브네트웍스 AX 부트캠프 LLM 아카데미 1기 · 진행 중</span></div>
+          <div class="profile-info-item"><b>교육 경험</b><ul class="pi-ul"><li><span class="nm"><button type="button" class="cert-link" data-cert="cert">삼성청년 SW·AI 아카데미, SSAFY 14기 · 수료</button></span> <span class="dt">- 2025.07 ~ 2026.06 (1년)</span></li><li><span class="nm">CJ 올리브네트웍스 AX 부트캠프 LLM 아카데미 1기 · 진행 중</span> <span class="dt">- 2026.10 ~ 2027.01 (3개월)</span></li></ul></div>
           </div>
           <div class="pi-cell">
-          <div class="profile-info-item"><b>프로젝트</b><span class="pi-proj"><i class="tr-proj"><b>번역의 민족</b> (8주) 웹 프론트 · 디자인</i><i class="tr-proj"><b>오라카이</b> (7주) 안드로이드 앱 단독 · 디자인</i><i class="tr-proj"><b>살피</b> (5주) 팀장 · 기획 · 풀스택 · AI</i><i class="tr-proj"><b>숨길</b> (2주) 팀장 · 기획 · 풀스택 · AI</i><i class="tr-proj"><b>싸브리타임</b> (6주) 안드로이드 앱 프론트 · 디자인</i><i class="tr-proj"><b>황금어장</b> (진행 중) 기획 · 앱 프론트 · 디자인</i></span></div>
-          <div class="profile-info-item"><b>수상</b><span><button type="button" class="cert-link" data-cert="award1">&#x1F947; SSAFY 자율 프로젝트 우수상 · 구미 지역 11개 팀 중 1위</button><br><button type="button" class="cert-link" data-cert="award3">&#x1F949; SSAFY 프로젝트 전시 발표회 전시부문 · 전국 117개 팀 중 3위</button><br><button type="button" class="cert-link" data-cert="patent1">&#x1F3C5; 제7기 IP Meister Program 우수상</button></span></div>
+          <div class="profile-info-item"><b>프로젝트</b><ul class="pi-ul pi-proj"><li><span class="nm"><b>번역의 민족</b> 웹 프론트 · 디자인</span> <span class="dt">- 8주</span></li><li><span class="nm"><b>오라카이</b> 안드로이드 앱 단독 · 디자인</span> <span class="dt">- 7주</span></li><li><span class="nm"><b>살피</b> 팀장 · 기획 · 풀스택 · AI</span> <span class="dt">- 5주</span></li><li><span class="nm"><b>숨길</b> 팀장 · 기획 · 풀스택 · AI</span> <span class="dt">- 2주</span></li><li><span class="nm"><b>싸브리타임</b> 안드로이드 앱 프론트 · 디자인</span> <span class="dt">- 6주</span></li><li><span class="nm"><b>황금어장</b> 기획 · 앱 프론트 · 디자인</span> <span class="dt">- 진행 중</span></li></ul></div>
+          <div class="profile-info-item"><b>수상</b><ul class="pi-ul pi-awards"><li><span class="nm"><button type="button" class="cert-link" data-cert="award1">SSAFY 자율 프로젝트 우수상 · 구미 지역 11개 팀 중 1위</button></span></li><li><span class="nm"><button type="button" class="cert-link" data-cert="award3">SSAFY 프로젝트 전시 발표회 전시부문 · 전국 117개 팀 중 3위</button></span></li><li><span class="nm"><button type="button" class="cert-link" data-cert="patent1">제7기 IP Meister Program 우수상</button></span></li></ul></div>
           </div>
           <div class="pi-cell">
-          <div class="profile-info-item"><b>경력 및 자격증</b><span>2026.09<br>정보처리기사 필기 합격</span></div>
-          <div class="profile-info-item"><b>특허</b><span><button type="button" class="cert-link" data-cert="patent1">특허 제10-1986269호 스탠드-업 보행 보조기</button><em class="sub">2017.12 출원 · 2019.05 등록 · 고등학교 재학 중</em><button type="button" class="cert-link" data-cert="patent2">특허 제10-1834501호 손수레</button><em class="sub">2016.12 출원 · 2018.02 등록 · 고등학교 재학 중</em></span></div>
+          <div class="profile-info-item"><b>경력 및 자격증</b><ul class="pi-ul"><li><span class="nm">정보처리기사 필기 합격</span> <span class="dt">- 2026.09</span></li></ul></div>
+          <div class="profile-info-item"><b>특허</b><ul class="pi-ul"><li><span class="nm"><button type="button" class="cert-link" data-cert="patent1">특허 제10-1986269호 스탠드-업 보행 보조기</button></span><span class="dt dt-sub">2017.12 출원 · 2019.05 등록 · 고등학교 재학 중</span></li><li><span class="nm"><button type="button" class="cert-link" data-cert="patent2">특허 제10-1834501호 손수레</button></span><span class="dt dt-sub">2016.12 출원 · 2018.02 등록 · 고등학교 재학 중</span></li></ul></div>
           </div>
         </div>
       </div>
