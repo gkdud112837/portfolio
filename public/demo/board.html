@@ -7,7 +7,7 @@
 <style>
 /* ============================================================
    피그마처럼 화면을 화살표로 이은 사용자 흐름 보드. 주소: board.html#<프로젝트>[+zoom]
-   - 데이터: <프로젝트>/board/board.json = { w, h, nodes:[{id,img,x,y,w,h,label,group}], edges:[{from,to,label}], groups:[{name,x,y,w,h}] }
+   - 데이터: <프로젝트>/board/board.js = window.BOARD = { w, h, nodes:[{id,img,x,y,w,h,label,group}], edges:[{from,to,label}], groups:[{name,x,y,w,h}] }
    - 기본: 보드 전체를 화면에 맞춰 한눈에 (포트폴리오 안에 끼워 넣는 용)
    - +zoom: 휠 · 버튼으로 확대, 마우스(손가락)로 끌어서 이동, 두 번 누르면 그 자리 확대
    ============================================================ */
@@ -128,11 +128,15 @@ svg.edges .tag text { font-size: 15px; font-weight: 800; fill: #4b3fd6; }
     let hid = false; function hide() { if (!hid) { hid = true; document.getElementById('hint').style.opacity = 0; } }
   }
 
-  fetch(`${proj}/board/board.json`).then((r) => r.json()).then((d) => {
-    B = d; draw(); fit();
+  // fetch 대신 <script>로 읽음: 포트폴리오를 파일(file://)로 열어도 보이게
+  const sc = document.createElement('script'); sc.src = /^[a-z]+$/.test(proj) ? `${proj}/board/board.js` : 'about:blank';  // 주소창 값으로 남의 스크립트를 못 불러오게
+  sc.onload = () => {
+    B = window.BOARD; draw(); fit();
     addEventListener('resize', fit);
     if (zoomMode) bind();
-  }).catch(() => { el('div', 'err', document.body).textContent = '보드를 불러오지 못했음'; });
+  };
+  sc.onerror = () => { el('div', 'err', document.body).textContent = '보드를 불러오지 못했음'; };
+  document.head.appendChild(sc);
 })();
 </script>
 </body>

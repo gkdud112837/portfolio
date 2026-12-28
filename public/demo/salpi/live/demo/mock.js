@@ -36,6 +36,29 @@
   if (st.flags.kiosk) D.classList.add("demo-kiosk");
   if (st.flags.appin) D.classList.add("demo-app");
 
+  // 포트폴리오 안에 끼워 넣었을 때: 데모 속 scrollIntoView · focus 가 바깥 페이지까지 끌고 가지 않게, 이 문서 안에서만 스크롤
+  if (window.parent !== window) {
+    var scrollBox = function (el) {
+      for (var p = el.parentElement; p && p !== document.body && p !== D; p = p.parentElement) {
+        var o = getComputedStyle(p).overflowY;
+        if ((o === "auto" || o === "scroll") && p.scrollHeight > p.clientHeight) return p;
+      }
+      return document.scrollingElement || D;
+    };
+    Element.prototype.scrollIntoView = function (opt) {
+      var block = opt === false ? "end" : (opt && opt.block) || "start";
+      var box = scrollBox(this), r = this.getBoundingClientRect();
+      var isDoc = box === document.scrollingElement || box === D;
+      var top = isDoc ? 0 : box.getBoundingClientRect().top, h = isDoc ? innerHeight : box.clientHeight;
+      var y = r.top - top;
+      var dy = block === "center" ? y - (h - r.height) / 2 : block === "end" ? y + r.height - h
+        : block === "nearest" ? (y < 0 ? y : y + r.height > h ? y + r.height - h : 0) : y;
+      if (dy) (isDoc ? window : box).scrollBy({ top: dy, behavior: (opt && opt.behavior) || "auto" });
+    };
+    var focus0 = HTMLElement.prototype.focus;
+    HTMLElement.prototype.focus = function (o) { focus0.call(this, Object.assign({}, o, { preventScroll: true })); };
+  }
+
   // 데모 로그인 (가짜 사장님 · 가짜 가게). 만료가 먼 표라 새로 받기(/api/auth/refresh)를 부르지 않음
   var PROFILE = { id: "demo-user", name: "데모 사장님", store_name: "살피 시연 한식당", store_id: "demo-store", provider: "local",
     login_id: "demo", email: "demo@example.com", kind: "restaurant", phone: null, costs: {} };

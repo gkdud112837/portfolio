@@ -23,7 +23,7 @@ description: 이하영 커리어 위키(wiki/)를 원본으로 포트폴리오(h
 `sed -E 's/base64,[A-Za-z0-9+\/=]{100,}/base64,…/g' hy_gkdud.html > "$TEMP/p.html"` 후 `grep -n`.
 
 - 프로젝트 하나 = `<article class="project <id>" id="project-<id>">`. 기존 article(살피 · 숨길)을 복사해 구조를 그대로 쓴다:
-  `.project-cover`(색 · 제목 · 캐릭터 · 데모) / `.project-info`(제목 · proj-lead · proj-metrics · 프로젝트 정보 · 역할 · 팀) / `.trouble-card`.
+  `.project-cover`(색 · 제목 · 캐릭터 · 데모) / `.project-info`(제목 · proj-metrics · 프로젝트 개요 · 역할 — 기여도 % 는 `.contrib`로 강조, 팀 표 · 설명 목록 없음) / `.trouble-card` / 그림(흐름 보드 · 서비스 구조 · 화면 구성 · AI 처리 흐름)은 `.proj-figs`로 트러블 슈팅 바로 아래(닫힌 카드에선 숨김).
 - 카드 배너 · 펼치기는 JS가 `.project-cover`에서 자동으로 만든다. 따로 만들지 않는다.
 - **데모는 모두 왼쪽(`.project-cover`)에만** 둔다. 오른쪽(`.project-info`)에는 화면 캡처를 다시 넣지 않는다.
 - 사진을 나열하지 않는다. 실제 서비스를 조작한 단계별 캡처 + 누른 자리 + 단계 자막으로 자동 재생하는 데모로 만든다.
