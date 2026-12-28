@@ -1748,6 +1748,33 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 /* 역량 카드 윗부분 배경 통일 (03 배포 카드와 같게) */
 .role-fit .sl-visual{background:radial-gradient(120% 90% at 30% 20%,rgba(255,255,255,.7) 0%,rgba(236,232,255,.45) 55%,rgba(210,204,255,.4) 100%)!important;border-bottom:0}
 .role-fit .rt-arrow{color:#6b5cff}
+/* 01 문제부터 확인: 발표 자료 그래프 두 개를 좌우 반반 (살피 막대 · 숨길 원그래프) */
+.role-fit .sl-find2 { display:grid; grid-template-columns:1fr 1fr; gap:0 22px; align-content:stretch; padding:16px 22px; }
+.pf { min-width:0; display:flex; flex-direction:column; }
+.pf-t { margin:0 0 10px; font-size:12px; font-weight:800; color:#475467; letter-spacing:.01em; word-break:keep-all; }
+.pf-t b { margin-right:6px; font-weight:900; }
+.pf-salpi .pf-t b { color:#B9471B; } .pf-soom .pf-t b { color:#C40000; }
+.pb { display:grid; gap:6px; flex:1; align-content:center; }
+.pb-r { display:grid; grid-template-columns:minmax(0,1.15fr) 1fr; align-items:center; gap:8px; }
+.pb-r span { font-size:11.5px; font-weight:700; color:#344054; text-align:right; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.pb-r.is-top span { color:#B9471B; font-weight:900; }
+.pb-r i { position:relative; display:flex; align-items:center; height:16px; }
+.pb-r s { display:block; height:100%; width:calc(var(--v) / 59 * 82%); min-width:4px; border-radius:0 4px 4px 0; background:#B9471B; opacity:.55; text-decoration:none; }
+.pb-r.is-top s { opacity:1; }
+.pb-r em { margin-left:6px; font-style:normal; font-size:11px; font-weight:900; color:#344054; font-variant-numeric:tabular-nums; }
+.pp { flex:1; display:flex; align-items:center; gap:14px; }
+.pp-pie { flex:none; position:relative; width:108px; height:108px; border-radius:50%; background:conic-gradient(#C40000 0 54.5%, #5E7691 0 81.8%, #93A8BF 0 100%); display:grid; place-items:center; }
+.pp-pie b { position:absolute; left:52%; top:50%; color:#fff; font-size:15px; font-weight:900; }
+.pp-lg { list-style:none; margin:0; padding:0; display:grid; gap:7px; min-width:0; }
+.pp-lg li { display:grid; grid-template-columns:10px minmax(0,1fr) auto; align-items:center; gap:6px; font-size:11.5px; font-weight:700; color:#475467; word-break:keep-all; line-height:1.35; }
+.pp-lg li.is-top { color:#101522; font-weight:900; font-size:12.5px; }
+.pp-lg li b { font-size:11.5px; font-weight:900; color:#344054; font-variant-numeric:tabular-nums; }
+.pp-lg li.is-top b { color:#C40000; font-size:12.5px; }
+.pp-lg i { flex:none; width:10px; height:10px; border-radius:3px; background:#93A8BF; }
+.pp-lg li:nth-child(1) i { background:#C40000; } .pp-lg li:nth-child(2) i { background:#5E7691; }
+@media (max-width:720px) {
+  .role-fit .sl-visual.sl-find2 { height:auto; grid-template-columns:1fr; gap:18px; padding:16px 18px; }
+}
 /* 트러블 슈팅 단계 = '문제를 찾은 과정'(Q1~Q4) 카드와 같은 모양: 왼쪽 네모 번호, 단계 이름은 제목 위 작은 글씨 */
 .ts-flow { counter-reset:tf; }
 .tf { grid-template-columns:44px 1fr; gap:2px 14px; padding:16px 18px; border-radius:16px; background:#fff; border:1px solid #e9edf5; counter-increment:tf; }
@@ -1937,15 +1964,14 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 <!--@pm:cards-->
     <div class="role-fit">
       <article class="role-card sl">
-        <div class="sl-visual sl-find">
-          <div class="fd-blk"><p class="fd-t"><b>살피</b> 자영업자 카페 글 497장, 가장 많은 고민</p>
-            <div class="fd-r"><span>원가 계산</span><i><s style="width:52%"></s></i><em>52%</em></div>
-            <div class="fd-r dim"><span>재료값 상승</span><i><s style="width:48%"></s></i><em>48%</em></div></div>
-          <div class="fd-blk"><p class="fd-t"><b>숨길</b> 대구 서구 악취 민원, 1년 새 77배</p>
-            <div class="fd-r dim"><span>2022년</span><i><s style="width:1.3%"></s></i><em>173건</em></div>
-            <div class="fd-r"><span>2023년</span><i><s style="width:100%"></s></i><em>13,451건</em></div></div>
+        <div class="sl-visual sl-find sl-find2">
+          <div class="pf pf-salpi"><p class="pf-t"><b>살피</b>자영업자 카페 글 497장 · 고민 분류</p>
+            <div class="pb"><div class="pb-r is-top"><span>원가 계산이 어렵다</span><i><s style="--v:59"></s><em>59</em></i></div><div class="pb-r"><span>재료값이 계속 오른다</span><i><s style="--v:54"></s><em>54</em></i></div><div class="pb-r"><span>마진 남는 게 없음</span><i><s style="--v:40"></s><em>40</em></i></div><div class="pb-r"><span>메뉴 가격 올리기</span><i><s style="--v:19"></s><em>19</em></i></div><div class="pb-r"><span>언제 · 얼마나 사야 할지</span><i><s style="--v:7"></s><em>7</em></i></div></div></div>
+          <div class="pf pf-soom"><p class="pf-t"><b>숨길</b>대구 주민 102명 · 신고를 그만둔 이유</p>
+            <div class="pp"><div class="pp-pie" role="img" aria-label="신고해도 달라지는 게 없어서 54.5%, 신고하는 방법이 번거로워서 27.3%, 즉각 조치가 불가능할 것 같아서 18.2%"><b>54.5%</b></div>
+              <ul class="pp-lg"><li class="is-top"><i></i><span>신고해도 달라지는 게 없어서</span><b>54.5%</b></li><li><i></i><span>신고 방법이 번거로워서</span><b>27.3%</b></li><li><i></i><span>즉각 조치가 안 될 것 같아서</span><b>18.2%</b></li></ul></div></div>
         </div>
-        <div class="sl-text"><h3><span class="sl-no">01</span>만들기 전에 문제부터 확인</h3><p>현장 데이터로<br>문제가 진짜인지 먼저 확인함</p></div>
+        <div class="sl-text"><h3><span class="sl-no">01</span>만들기 전에 문제부터 확인</h3><p>살피: 자영업자 글 497장을 분류해 1위 고민이 '원가 계산'임을 확인<br>숨길: 민원은 9,876 → 580건으로 줄었지만, 주민 54.5%가 '달라지는 게 없어' 신고를 그만둠</p></div>
       </article>
       <article class="role-card sl">
         <div class="sl-visual sl-rt">
