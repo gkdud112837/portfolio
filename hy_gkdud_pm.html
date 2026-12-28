@@ -1569,6 +1569,7 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 .xs-stat b { display:block; font-size:26px; font-weight:900; letter-spacing:-.04em; color:var(--violet); line-height:1.2; }
 .xs-stat span { display:block; margin-top:6px; font-size:14.5px; line-height:1.5; color:#475467; word-break:keep-all; }
 .xs-steps { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5,1fr); gap:10px; counter-reset:xs; }
+.xs-steps--3 { grid-template-columns:repeat(3,1fr); }
 .xs-steps li { position:relative; padding:18px; border-radius:18px; background:#fff; border:1px solid #e4eaf6; counter-increment:xs; }
 .xs-steps li::before { content:counter(xs, decimal-leading-zero); display:block; font-size:13px; font-weight:900; letter-spacing:.1em; color:var(--violet); }
 .xs-steps b { display:block; margin-top:6px; font-size:18px; letter-spacing:-.03em; color:#101522; }
@@ -1644,13 +1645,10 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 .desk-hot.is-on span{background:#101522;color:#fff}
 .desk-panel{margin:18px 0 8px;padding:8px clamp(20px,3vw,40px) 4px;border-radius:28px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.8);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);animation:deskIn .35s ease}
 .desk-panel[hidden]{display:none}
-.desk-panel{padding-top:44px}
+.desk-panel{padding-top:44px;padding-bottom:36px}
 .desk-panel > .kicker{font-size:19px;margin-bottom:12px}
 .desk-panel .xp-inner{padding:30px 0 34px}
 @keyframes deskIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
-.desk-links{display:flex;flex-wrap:wrap;gap:10px}
-.desk-links a{padding:9px 16px;border-radius:999px;background:#fff;border:1px solid #e4eaf6;color:#101522;font-weight:900;font-size:15px;text-decoration:none}
-.desk-links a:hover,.desk-links a:focus-visible{background:#101522;color:#fff;outline:none}
 @media (max-width:720px){#strength .profile-card{padding-bottom:140px}}
 /* 프로필 정보: 왼쪽 Contact · Stack · Education, 오른쪽 Training · Awards · Patents */
 #strength .profile-info-list{grid-template-columns:max-content 1fr;gap:0 36px;align-items:start}
