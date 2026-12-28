@@ -60,6 +60,7 @@
   S.setPhase = function (text) {
     $('demo-phase').textContent = text;
     if (window.__kiosk && window.parent !== window) window.parent.postMessage({ type: 'demo-phase', text: text }, '*');
+    if (window.__kiosk && window.demoStep) demoStep.phase(text);
   };
   S.onScenarioState = function (playing) {
     var btn = $('demo-play');

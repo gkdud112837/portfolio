@@ -193,6 +193,7 @@ body:not(.kiosk) { background: #f3efe4; }
   <div class="tap" id="tap"></div>
 </div>
 
+<script src="../step.js" data-host="#phone"></script>
 <script>
 (function () {
   'use strict';
@@ -210,6 +211,8 @@ body:not(.kiosk) { background: #f3efe4; }
     tabbar.hidden = !own; sysnav.hidden = !own;
     tabbar.style.zIndex = sysnav.style.zIndex = 5;
     tabbar.querySelectorAll('.tab').forEach(function (t) { t.classList.toggle('on', t.dataset.t === name); });
+    var st = { login: [1, '시작 · 로그인'], home: [2, '홈 · 나의 최대어'], board: [3, '게시판'], dex: [4, '도감'], detail: [5, '도감 상세'] }[name];
+    if (window.demoStep) { if (st) demoStep.show(st[0], st[1]); else demoStep.hide(); }
     if (name === 'detail') { rail.style.transition = 'none'; rail.style.transform = 'translateY(0)'; void rail.offsetWidth; rail.style.transition = ''; }
   }
   function tap(x, y) {

@@ -76,6 +76,10 @@ def convert_html(h):
             m = re.match(r"<\s*(/?)\s*(script|style|title)\b", tok, re.I)
             if m:
                 skip = None if m.group(1) else m.group(2).lower()
+            elif "data-raw" in tok:  # 사용자가 문장 그대로 쓰라고 한 글 (자식 태그 없는 요소에만)
+                skip = "raw"
+            elif skip == "raw" and tok.startswith("</"):
+                skip = None
             out.append(tok)
         elif skip:
             out.append(tok)
@@ -88,6 +92,7 @@ def convert_html(h):
 assert convert_text("줄였습니다. 바꿉니다. 검증합니다") == "줄였음<br>바꿈<br>검증함", convert_text("줄였습니다. 바꿉니다. 검증합니다")
 assert convert_text('"내려갈 거예요" 라고 말했습니다.') == '"내려갈 거예요" 라고 말했음'
 assert convert_text("서비스입니다. 문제를 풉니다. 화면을 만듭니다. 쟀다") == "서비스임<br>문제를 풂<br>화면을 만듦<br>쟀음"
+assert convert_html('<p data-raw>볼 수 있습니다.</p><p>합니다.</p>') == '<p data-raw>볼 수 있습니다.</p><p>함</p>'
 assert convert_text("41.5%에서 26.2%로") == "41.5%에서 26.2%로"
 assert convert_text('"오를 가능성". 계수는 감이었습니다.') == '"오를 가능성"<br>계수는 감이었음'
 

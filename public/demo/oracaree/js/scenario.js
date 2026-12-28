@@ -22,7 +22,10 @@
     var at = function (t, fn) { s.push({ t: t, fn: fn }); };
 
     /* 홈 — 지금 호출하기 */
+    var step = function (t, n, txt) { at(t, function () { if (window.demoStep) demoStep.show(n, txt); }); };
     at(0, function () { app.go('home'); });
+    step(0, 1, '홈 · 택시 호출');
+    step(1900, 2, '탑승 위치 검색');
     at(1300, function () { app.flash('[data-k="call"]'); });
 
     /* 탑승 위치 — 현재 위치(구미)가 먼저 잡힌다 */
@@ -47,6 +50,7 @@
     /* 도착지 — 목적지(서부운전면허시험장) 바로 표시 (화면 끊김 제거) */
     var tD = tP + 1800;
     at(tD, function () { app.go('dest'); });
+    step(tD, 3, '도착지 · 경로 · 요금 확인');
     var tDe = tD + 1300;
     at(tDe, function () { app.flash('[data-k="dest"]'); });
 
@@ -58,6 +62,7 @@
 
     /* 호출 → 근처 택시 탐색 */
     var tS = tR + 3300;
+    step(tS, 4, '호출 · 택시 배차');
     at(tS, function () { app.go('searching'); app.toast('수달 택시를 호출합니다.', 2000); });
 
     /* 배차 — 미디어재단 TBS 앞에 있던 택시가 탑승지(DMC홍보관)로 온다 */
@@ -69,6 +74,7 @@
     /* 운행 — 탑승지에서 목적지까지, 녹화 속 카메라 이동을 그대로 재생 */
     var tM = tC + 7500;
     var RIDE = 17000;
+    step(tM, 5, '운행 · 결제 안내 푸시');
     at(tM, function () { app.go('riding'); app.playTrack(RIDE); });
 
     /* 목적지 근처 — 결제 안내 푸시가 오고 지도가 확대된다 */
@@ -79,6 +85,7 @@
 
     /* 도착 · 자동 결제 */
     var tE = tZ + 3900;
+    step(tE, 6, '도착 · 자동 결제');
     at(tE, function () { app.go('done', { paid: false }); });
     at(tE + 1500, function () { app.go('done', { paid: true }); });
 
