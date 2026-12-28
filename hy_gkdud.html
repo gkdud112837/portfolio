@@ -1748,6 +1748,8 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 /* 역량 카드 윗부분 배경 통일 (03 배포 카드와 같게) */
 .role-fit .sl-visual{background:radial-gradient(120% 90% at 30% 20%,rgba(255,255,255,.7) 0%,rgba(236,232,255,.45) 55%,rgba(210,204,255,.4) 100%)!important;border-bottom:0}
 .role-fit .rt-arrow{color:#6b5cff}
+.role-node b:last-child { margin-bottom:0; }
+@media (max-width:720px) { .role-node b { font-size:20px; word-break:keep-all; } }
 /* 카드 번호 = 제목과 같은 크기 */
 .sl-no, .role-fit .sl-no, .as-no, .rn-no { font-size:1em; vertical-align:baseline; }
 .review-no { width:40px; height:40px; border-radius:12px; font-size:19px; }
@@ -1886,12 +1888,10 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
     </div>
     <div class="role-node" data-pos="1l">
       <b><i class="rn-no">01</i>만들기 전에 문제부터 확인</b>
-      <p class="rn-claim">현장 글 · 민원 · 정보공개 청구로<br>문제가 진짜인지 먼저 확인함</p>
     </div>
 
     <div class="role-node" data-pos="2r">
       <b><i class="rn-no">02</i>원인을 찾을 때까지 파고듦</b>
-      <p class="rn-claim">첫 해결이 안 통하면 원인부터 다시 봄<br>화면 공유 지연 300~500ms → 50ms</p>
     </div>
 
     <div class="intro-media">
@@ -1900,12 +1900,10 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 
     <div class="role-node" data-pos="3l">
       <b><i class="rn-no">03</i>예측 모델 고치기 전 측정</b>
-      <p class="rn-claim">채점 도구부터 만들고 기준을 넘을 때만 바꿈<br>정반대 예측 41.5% → 26.2%</p>
     </div>
 
     <div class="role-node" data-pos="4r">
       <b><i class="rn-no">04</i>배포 후 운영 경험</b>
-      <p class="rn-claim">웹 · 안드로이드 앱 직접 배포<br>매일 재학습 · 자동 채점 · 알림까지 운영</p>
     </div>
 
 <!--/@pm:intro-->
