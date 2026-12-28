@@ -1759,6 +1759,13 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 /* 역량 카드 윗부분 배경 통일 (03 배포 카드와 같게) */
 .role-fit .sl-visual{background:radial-gradient(120% 90% at 30% 20%,rgba(255,255,255,.7) 0%,rgba(236,232,255,.45) 55%,rgba(210,204,255,.4) 100%)!important;border-bottom:0}
 .role-fit .rt-arrow{color:#6b5cff}
+/* 학력 · 교육 경험은 가로 전체, 교육 과정 두 개는 나란히 */
+@media (min-width:1101px){
+#strength .pi-quad .pi-cell:nth-child(1){grid-column:1/-1;border-right:0;padding-bottom:22px}
+#strength .pi-quad .pi-cell:nth-child(2){grid-column:1/-1;padding:24px 0 28px}
+#strength .pi-quad .pi-cell:nth-child(2) .pi-ul{grid-template-columns:1fr 1fr;gap:0 40px}
+#strength .pi-quad .pi-cell:nth-child(1) .pi-ul li{display:block}
+}
 .role-fit .sl-visual{height:236px}
 @media (max-width:720px){.role-fit .sl-visual{height:260px}}
 </style>
