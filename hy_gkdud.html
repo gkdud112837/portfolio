@@ -217,9 +217,9 @@ h2 { margin:0; font-size:clamp(30px,3.5vw,46px); line-height:1.15; letter-spacin
 .ssabree .cover-character { width:185px; height:243px; }
 
 .phone-wrap { position:absolute; left:40px; bottom:42px; z-index:2; }
-.oracaree .project-cover { min-height:980px; }
+.oracaree .project-cover { min-height:1210px; }  /* 폰(위 299 + 높이 858) + 아래 여백. 오른쪽 칸이 짧아져도 폰이 잘리지 않게 */
 /* 싸브리타임은 제목이 3줄이라 폰을 더 내리고, 그만큼 커버도 높인다 */
-.ssabree .project-cover { min-height:1045px; }
+.ssabree .project-cover { min-height:1295px; }  /* 폰(위 383 + 높이 858) + 아래 여백 */
 .ssabree .phone-wrap, .oracaree .phone-wrap, .goldfish .phone-wrap { left:50%; transform:translateX(-50%); bottom:auto; }
 .oracaree .phone-wrap, .goldfish .phone-wrap { top:299px; }
 .ssabree .phone-wrap { top:383px; }
@@ -3135,7 +3135,10 @@ function demoFrame(src) {
   if (!sg) { const f = document.createElement('iframe'); f.src = src; return f; }
   const v = document.createElement('video');
   Object.assign(v, { src: `public/demo/soomgil/video/${sg[1]}.webm`, autoplay: true, muted: true, loop: true, playsInline: true });
-  v.style.display = 'block'; v.style.background = '#fff';
+  v.style.display = 'block';
+  // 앱 영상(440x880)은 폰 둘레 흰 바탕까지 찍혀 있어 폰 모양(좌 30 · 위 40 · 380x800 · 모서리 34)만 남긴다
+  if (sg[1] === 'app') v.style.clipPath = 'inset(40px 30px 40px 30px round 34px)';
+  else v.style.background = '#fff';
   return v;
 }
 function scaledFrame(src, title, w, h, k) {
