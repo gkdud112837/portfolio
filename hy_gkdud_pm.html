@@ -1529,7 +1529,7 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 .oracaree .proj-banner { color:#15222a; }
 .oracaree .pb-toggle { background:rgba(255,255,255,.55); border-color:rgba(21,34,42,.18); }
 /* 접힌 상태에서는 본문을 숨긴다 */
-.project:not(.is-open) > .project-hero, .project:not(.is-open) > .trouble-card, .project:not(.is-open) > .proj-plan, .project:not(.is-open) > .proj-more { display:none; }
+.project:not(.is-open) > .project-hero, .project:not(.is-open) > .trouble-card, .project:not(.is-open) > .proj-plan, .project:not(.is-open) > .proj-more, .project:not(.is-open) > .proj-figs { display:none; }
 /* 전환 중 색 영역(겉판)은 내용 뒤에 깔리고, 커버 자체 배경은 잠시 비운다 */
 .proj-morph { position:absolute; z-index:-1; pointer-events:none; background-size:cover; }
 .project-cover.is-morphing { background:transparent !important; overflow:visible; }
@@ -1787,6 +1787,8 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 .impl-list b{font-weight:800;color:#101522;margin-right:4px}
 .tag-ic{display:inline-flex;align-items:center;gap:7px}
 .tag-ic svg{width:18px;height:18px;flex:none}
+.project > .proj-figs{margin:0 40px 18px}
+@media (max-width:720px){.project > .proj-figs{margin:0 14px 14px}}
 .sl-src { display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:18px; align-content:center; }
 .sl-src div { background:#fff; border-radius:14px; padding:12px 14px; box-shadow:0 4px 14px rgba(16,21,34,.06); }
 .sl-src b { display:block; font-size:22px; font-weight:950; color:var(--violet); letter-spacing:-.03em; }
