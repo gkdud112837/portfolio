@@ -248,9 +248,12 @@
       if (!$("#rsubnav")) await go("public-sim.html");
       await click('.tabnav a[aria-label="리포트"]'); await sleep(700);
       await clickNav('#rsubnav a[href*="rsub=make"]');
-      await waitFor("[data-act='make']");
-      await click("[data-day='2026-12-18']"); await sleep(600);
-      await click("[data-day='2026-12-24']"); await sleep(1000);
+      await waitFor("[data-act='make']"); await sleep(1200);  // 달력이 다 그려지기 전에 누르면 시작일이 빠짐
+      for (let i = 0; i < 2; i++) {  // 달력은 누를 때마다 시작일 · 종료일을 번갈아 받음: 12/14 ~ 12/17이 안 잡혔으면 한 번 더
+        await click("[data-day='2026-12-14']"); await sleep(600);
+        await click("[data-day='2026-12-17']"); await sleep(1000);
+        if ($("[data-day='2026-12-15']")?.getAttribute("aria-pressed") === "true") break;
+      }
       await click("[data-rgu='서구']"); await sleep(1200);
       await type("#rTitle", "서구 주간 악취 현황"); await sleep(800);
       await click("[data-act='make']");

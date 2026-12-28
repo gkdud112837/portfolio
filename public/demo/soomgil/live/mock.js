@@ -81,6 +81,39 @@
     return { report: r, zone_id: zid, people, need: 3, status: r.status, reflected: people >= 3, before: 2, after: people >= 3 ? Math.max(3, body.strength) : 2 };
   }
 
+  // 현황 리포트(backend/report.py make_report · scope_of · period_stats 를 옮김). 제보 집계와 AI 글은 지난 기록에 없어 넣지 않는다
+  const GU_NAME = { 서구: "서구", 북구: "북구 하단" }, HIGH = 4;
+  async function officerReport(b) {
+    const rows = (await fixture("zones.json")).filter(z => z.service);
+    let scope = null;
+    if (b.gu) scope = { gu: b.gu, zones: rows.filter(r => r.gu === b.gu).map(r => r.id), label: GU_NAME[b.gu] };
+    else if (b.zones && b.zones.length && b.zones.length < rows.length) {
+      const picked = rows.filter(r => b.zones.includes(r.id)), nm = picked.map(r => r.name);
+      scope = { zones: picked.map(r => r.id), label: nm.length <= 3 ? nm.join(" · ") : `${nm[0]} 외 ${nm.length - 1}곳` };
+    }
+    const zs = scope ? rows.filter(r => scope.zones.includes(r.id)) : rows;
+    const days = {};
+    for (let t = Date.parse(b.start + "T00:00:00Z"); t <= Date.parse(b.end + "T00:00:00Z"); t += 864e5) {
+      const d = new Date(t).toISOString().slice(0, 10); days[d] = { date: d, max_risk: null, high_hours: 0 };
+    }
+    const per = {}, clock = Array(24).fill(0);
+    for (const z of zs) {
+      let h; try { h = await fixture("history/" + z.id + ".json"); } catch { continue; }
+      for (const day of h.days || []) {
+        const d = days[day.date]; if (!d) continue;
+        (day.hours || []).forEach((risk, hr) => {
+          if (risk == null) return;
+          const p = per[z.name] ||= { high_hours: 0, max_risk: 0 };
+          p.max_risk = Math.max(p.max_risk, risk); d.max_risk = Math.max(d.max_risk || 0, risk);
+          if (risk >= HIGH) { p.high_hours++; clock[hr]++; d.high_hours++; }
+        });
+      }
+    }
+    const at = new Date(now()).toISOString();
+    const stats = { range: { start: b.start, end: b.end }, period: { zones: per, days: Object.values(days), clock }, ...(scope ? { scope } : {}), ...(b.title ? { title: b.title } : {}) };
+    return { id: "demo-rep-" + Date.now(), kind: "current", mine: true, created_at: at, period_start: b.start + "T00:00:00+09:00", period_end: b.end + "T23:59:59+09:00", stats, content: null, has_virtual: false };
+  }
+
   const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { "Content-Type": "application/json" } });
   const body = init => { try { return init && init.body ? JSON.parse(init.body) : {}; } catch { return {}; } };
 
@@ -111,8 +144,8 @@
     if (k === "GET /api/officer/sims") return json({ runs: [] });
     if (path.startsWith("/api/officer/sims")) return json({ ok: true, id: "demo-sim" });
     if (k === "GET /api/officer/reports") return json([]);
-    // 리포트 발행: 서버 글쓰기(LLM) 대신 화면이 가진 자료로 만드는 화면 자체의 대체 경로(public.html makeReport)를 쓴다
-    if (k === "POST /api/officer/reports") { await wait(2500); return json({ detail: "demo" }, 503); }
+    // 리포트 발행: 글쓰기(LLM)는 빼고, 집계는 backend/report.py period_stats 와 같은 셈을 지난 기록(fixtures/history)으로 한다
+    if (k === "POST /api/officer/reports") { await wait(2500); return json(await officerReport(body(init))); }
     if (path.startsWith("/api/officer/reports/")) return json({ ok: true });
     if (path === "/api/admin/me") return json({ ok: true });
     if (k === "GET /api/admin/reports") return json(await fixture("admin_reports.json"));

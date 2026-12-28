@@ -3129,9 +3129,17 @@ document.querySelectorAll('[data-demo]').forEach((host) => {
    - 폰 데모: 폰 목업 없이 앱 화면만 잘라서 창 높이를 꽉 채운다
    - 번역의 민족: 강의자 · 수강자 화면을 한 번에 띄우고 같은 순간에 출발시킨다 */
 let lightboxCleanup = null;
+/* 숨길 데모는 서버(http)에서만 돎: 파일(file://)로 열었으면 녹화 영상으로 대신 보여 줌. 카드 · 전체보기 모두 이걸로 만든다 */
+function demoFrame(src) {
+  const sg = location.protocol === 'file:' && src.match(/soomgil\/live\/demo\.html#(\w+)/);
+  if (!sg) { const f = document.createElement('iframe'); f.src = src; return f; }
+  const v = document.createElement('video');
+  Object.assign(v, { src: `public/demo/soomgil/video/${sg[1]}.webm`, autoplay: true, muted: true, loop: true, playsInline: true });
+  v.style.display = 'block'; v.style.background = '#fff';
+  return v;
+}
 function scaledFrame(src, title, w, h, k) {
-  const iframe = document.createElement('iframe');
-  iframe.src = src;
+  const iframe = demoFrame(src);
   iframe.title = title;
   iframe.allow = 'autoplay';
   iframe.style.width = w + 'px';
@@ -3165,8 +3173,7 @@ function openPhoneDemo(btn, title) {
   const W = parseFloat(btn.dataset.expandW), H = parseFloat(btn.dataset.expandH);
   /* 데모(440 x 880) 안의 폰은 380 x 800, 테두리 10px → 화면은 (40, 50)에서 360 x 780. 로드 후 실측으로 다시 맞춘다 */
   let box = { x: 40, y: 50, w: 360, h: 780 };
-  const iframe = document.createElement('iframe');
-  iframe.src = btn.dataset.expandSrc;
+  const iframe = demoFrame(btn.dataset.expandSrc);
   iframe.title = title;
   iframe.allow = 'autoplay';
   iframe.style.width = W + 'px';
@@ -3341,25 +3348,13 @@ document.querySelectorAll('[data-demo]').forEach((host) => {
   function mount() {
     if (mounted) return;
     mounted = true;
-    // 숨길 데모는 서버(http)에서만 돎: 파일로 열었으면 녹화 영상으로 대신 보여 줌
-    const sg = location.protocol === 'file:' && src.match(/soomgil\/live\/demo\.html#(\w+)/);
-    if (sg) {
-      const v = document.createElement('video');
-      Object.assign(v, { src: `public/demo/soomgil/video/${sg[1]}.webm`, autoplay: true, muted: true, loop: true, playsInline: true });
-      v.style.cssText = `display:block;width:${w}px;height:${h}px;background:#fff`;
-      v.addEventListener('loadeddata', () => scaler.classList.add('is-ready'));
-      scaler.appendChild(v);
-      fit();
-      return;
-    }
-    const iframe = document.createElement('iframe');
-    iframe.src = src;
+    const iframe = demoFrame(src);
     iframe.title = host.closest('.project')?.querySelector('.project-cover h3')?.textContent || 'live demo';
     iframe.style.width = w + 'px';
     iframe.style.height = h + 'px';
     iframe.allow = 'autoplay';
     iframe.loading = 'lazy';
-    iframe.addEventListener('load', () => {
+    iframe.addEventListener(iframe.tagName === 'VIDEO' ? 'loadeddata' : 'load', () => {
       window.setTimeout(() => scaler.classList.add('is-ready'), 450);
     });
     scaler.appendChild(iframe);
