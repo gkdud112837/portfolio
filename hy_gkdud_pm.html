@@ -1803,6 +1803,20 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 .tag-ic svg{width:18px;height:18px;flex:none}
 .project > .proj-figs{margin:0 40px 18px}
 @media (max-width:720px){.project > .proj-figs{margin:0 14px 14px}}
+/* 넓은 화면: 브라우저 배율 100%에서 80%일 때 크기로 보이게 */
+@media (min-width:1200px) {
+  html { zoom:.8; }
+  /* zoom 안에서 vw · vh는 화면의 80%만 덮으므로 1.25배로 되돌림 */
+  .intro-stage { min-height:calc(125vh - 70px); }
+  .intro-media { height:min(560px, 82.5vh); }
+  .cert-sheet img { max-width:min(115vw, 1400px); max-height:calc(115vh - 40px); }
+  .cert-sheet--pair img { max-width:min(55vw, 640px); max-height:calc(110vh - 40px); }
+  .lightbox-inner { max-width:120vw; max-height:115vh; }
+  .lightbox img { max-width:120vw; max-height:calc(115vh - 64px); }
+  .lightbox.is-phone { padding:2.5vh 2.5vw; }
+  .lightbox.is-phone .lightbox-inner { max-height:120vh; }
+  .lb-board { width:120vw; height:calc(117.5vh - 88px); }
+}
 .sl-src { display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:18px; align-content:center; }
 .sl-src div { background:#fff; border-radius:14px; padding:12px 14px; box-shadow:0 4px 14px rgba(16,21,34,.06); }
 .sl-src b { display:block; font-size:22px; font-weight:950; color:var(--violet); letter-spacing:-.03em; }
@@ -2346,6 +2360,9 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 </div>
 <footer><div class="container">© 2026 이하영<br>Frontend / Mobile Portfolio.</div></footer>
 <script>
+/* 넓은 화면은 html { zoom:.8 } — 화면 좌표(getBoundingClientRect · innerWidth)를 CSS px로 바꿀 때 나눔 */
+const pageZoom = () => parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+const viewW = () => innerWidth / pageZoom(), viewH = () => innerHeight / pageZoom();
 document.querySelectorAll('[data-carousel]').forEach((carousel) => {
   const track = carousel.querySelector('.track');
   const slides = Array.from(carousel.querySelectorAll('.slide'));
@@ -2437,12 +2454,12 @@ document.querySelectorAll('img[data-src-from]').forEach((img) => {
   const D = 560, EASE = 'cubic-bezier(.4,0,.2,1)';
   const reduce = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate;
   let busy = false;
-  const rel = (r, a) => ({ left: (r.left - a.left) + 'px', top: (r.top - a.top) + 'px', width: r.width + 'px', height: r.height + 'px' });
+  const rel = (r, a, z = pageZoom()) => ({ left: (r.left - a.left) / z + 'px', top: (r.top - a.top) / z + 'px', width: r.width / z + 'px', height: r.height / z + 'px' });
   function flip(el, from, to) {
     if (!el || !from || !to || !to.width || !to.height) return;
     el.style.transformOrigin = '0 0';
     el.animate([
-      { transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.height / to.height})` },
+      { transform: `translate(${(from.left - to.left) / pageZoom()}px, ${(from.top - to.top) / pageZoom()}px) scale(${from.height / to.height})` },
       { transform: 'none' }
     ], { duration: D, easing: EASE });
   }
@@ -2508,7 +2525,8 @@ document.querySelectorAll('img[data-src-from]').forEach((img) => {
     const toggle = ban.querySelector('.pb-toggle');
     ban.style.backgroundImage = 'none';
     ban.style.backgroundColor = 'transparent';
-    const from = { left: (c.left - a.left) + 'px', top: (c.top - a0.top) + 'px', width: c.width + 'px', height: c.height + 'px' };
+    const z = pageZoom();
+    const from = { left: (c.left - a.left) / z + 'px', top: (c.top - a0.top) / z + 'px', width: c.width / z + 'px', height: c.height / z + 'px' };
     const { ov, anim } = morphLayer(pr, bg, from, rel(b, a), ['38px 0 0 0', '38px']);
     fadeIn([text], D * .35);
     flip(chr, cChar, chr && chr.getBoundingClientRect());
@@ -2610,7 +2628,7 @@ document.querySelectorAll('img[data-src-from]').forEach((img) => {
     const btnRect = btn.getBoundingClientRect();
     items.forEach((item) => {
       const r = item.getBoundingClientRect();
-      item.style.setProperty('--dy', (btnRect.top - r.top) + 'px');
+      item.style.setProperty('--dy', (btnRect.top - r.top) / pageZoom() + 'px');
     });
   }
 
@@ -2746,7 +2764,7 @@ function showStage(node, title, mode) {
 function openWebDemo(btn, title) {
   const w = parseFloat(btn.dataset.expandW);
   const h = parseFloat(btn.dataset.expandH);
-  const k = Math.min((window.innerWidth * 0.96 - 24) / w, (window.innerHeight * 0.92 - 88) / h, 2);
+  const k = Math.min((viewW() * 0.96 - 24) / w, (viewH() * 0.92 - 88) / h, 2);
   showStage(scaledFrame(btn.dataset.expandSrc, title, w, h, k).holder, title);
 }
 
@@ -2764,7 +2782,7 @@ function openPhoneDemo(btn, title) {
   holder.className = 'lb-frame lb-phone';
   holder.appendChild(iframe);
   function fit() {
-    const k = Math.min((window.innerHeight * 0.96 - 100) / box.h, (window.innerWidth * 0.96 - 40) / box.w);
+    const k = Math.min((viewH() * 0.96 - 100) / box.h, (viewW() * 0.96 - 40) / box.w);
     holder.style.width = Math.round(box.w * k) + 'px';
     holder.style.height = Math.round(box.h * k) + 'px';
     holder.style.borderRadius = Math.round(26 * k) + 'px';
@@ -2796,7 +2814,7 @@ function openDualDemo(btn) {
   const list = btn.dataset.dualFrames ? JSON.parse(btn.dataset.dualFrames)
     : [['public/demo/bunmin/index.html#autoplay+kiosk+sync', '강의자 화면'], ['public/demo/bunmin/index.html#autoplay-student+kiosk+sync', '수강자 화면']];
   const w = parseFloat(btn.dataset.w || 1120), h = parseFloat(btn.dataset.h || 700), gap = 14, n = list.length;
-  const W = window.innerWidth * 0.96 - 48, H = window.innerHeight * 0.92 - 100;
+  const W = viewW() * 0.96 - 48, H = viewH() * 0.92 - 100;
   /* 1열 ~ n열 중 화면이 가장 크게 보이는 배치를 고른다 */
   let best = { k: 0, cols: n };
   for (let cols = 1; cols <= n; cols++) {
