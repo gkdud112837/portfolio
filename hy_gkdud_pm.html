@@ -1679,6 +1679,7 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 @media (max-width:1100px){#strength .profile-info-list{grid-template-columns:1fr;gap:22px}}
 @media (max-width:720px){#strength .profile-info-item{font-size:17px}#strength .pi-col:last-child{padding-right:0}}
 @media (max-width:900px){#strength .profile-card{grid-template-columns:1fr;padding:28px 28px 220px}#strength .profile-photo-wrap{grid-template-columns:140px 1fr}#strength .profile-photo{width:140px;height:180px}#strength .profile-info-list{margin-top:26px;padding:26px 0 0;border-left:0;border-top:1px solid rgba(255,255,255,.14)}}
+.profile-info-item .tr-proj{display:block;font-style:normal;margin-top:4px;font-size:15px;font-weight:700;color:rgba(255,255,255,.66)}.profile-info-item .tr-proj b{color:rgba(255,255,255,.92);font-weight:850}.profile-info-item .tr-proj::before{content:"└ ";opacity:.5}
 .sl-src { display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:18px; align-content:center; }
 .sl-src div { background:#fff; border-radius:14px; padding:12px 14px; box-shadow:0 4px 14px rgba(16,21,34,.06); }
 .sl-src b { display:block; font-size:22px; font-weight:950; color:var(--violet); letter-spacing:-.03em; }
@@ -1769,7 +1770,7 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
           <div class="profile-info-item"><b>Education</b><span>2019.03 ~ 2023.08<br>금오공과대학교 신소재공학부 졸업</span></div>
           </div>
           <div class="pi-col">
-          <div class="profile-info-item"><b>Training</b><span>2025.07 ~ 2026.06 (1년)<br><button type="button" class="cert-link" data-cert="cert">삼성청년 SW·AI 아카데미, SSAFY 14기 · 수료</button><i class="tr-gap"></i>2026.10 ~ 2027.01 (3개월)<br>CJ 올리브네트웍스 AX 부트캠프 LLM 아카데미 1기 · 진행 중</span></div>
+          <div class="profile-info-item"><b>Training</b><span>2025.07 ~ 2026.06 (1년)<br><button type="button" class="cert-link" data-cert="cert">삼성청년 SW·AI 아카데미, SSAFY 14기 · 수료</button><i class="tr-proj"><b>싸브리타임</b> (2026.01 ~ 02) 안드로이드 앱 프론트 · 디자인</i><i class="tr-proj"><b>오라카이</b> (2026.02 ~ 04) 안드로이드 앱 단독 · 디자인</i><i class="tr-proj"><b>번역의 민족</b> (2026.04 ~ 05) 웹 프론트 · 디자인</i><i class="tr-gap"></i>2026.10 ~ 2027.01 (3개월)<br>CJ 올리브네트웍스 AX 부트캠프 LLM 아카데미 1기 · 진행 중<i class="tr-proj"><b>살피</b> (5주) 팀장 · 기획 · 풀스택 · AI</i><i class="tr-proj"><b>숨길</b> (2주) 팀장 · 기획 · 풀스택 · AI</i></span></div>
           <div class="profile-info-item"><b>Awards</b><span><button type="button" class="cert-link" data-cert="award1">&#x1F947; SSAFY 자율 프로젝트 우수상 · 구미 지역 11개 팀 중 1위</button><br><button type="button" class="cert-link" data-cert="award3">&#x1F949; SSAFY 프로젝트 전시 발표회 전시부문 · 전국 117개 팀 중 3위</button><br><button type="button" class="cert-link" data-cert="patent1">&#x1F3C5; 제7기 IP Meister Program 우수상</button></span></div>
           <div class="profile-info-item"><b>Patents</b><span><button type="button" class="cert-link" data-cert="patent1">특허 제10-1986269호 스탠드-업 보행 보조기</button><em class="sub">2017.12 출원 · 2019.05 등록 · 고등학교 재학 중</em><button type="button" class="cert-link" data-cert="patent2">특허 제10-1834501호 손수레</button><em class="sub">2016.12 출원 · 2018.02 등록 · 고등학교 재학 중</em></span></div>
           </div>
@@ -1930,7 +1931,7 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
             <div class="proj-section proj-meta">
               <div class="proj-label">프로젝트 정보</div>
               <div class="proj-meta-list">
-                <div class="proj-meta-item"><span class="mk">기간</span><span>2026.10.28 ~ 2026.12.04 (CJ 올리브네트웍스 LLM 아카데미)</span></div>
+                <div class="proj-meta-item"><span class="mk">기간</span><span>2026.10.28 ~ 2026.12.04 · 5주 (CJ 올리브네트웍스 LLM 아카데미)</span></div>
                 <div class="proj-meta-item"><span class="mk">참여 인원</span><span>3명 팀 프로젝트 · 팀장 · 내 커밋 442</span></div>
                 <div class="proj-meta-item"><span class="mk">배포</span><span class="proj-links"><a class="proj-link" href="https://jangbaguni-ten.vercel.app" target="_blank" rel="noreferrer">웹 ↗</a><a class="proj-link" href="https://jangbaguni-ten.vercel.app/app" target="_blank" rel="noreferrer">안드로이드 앱 ↗</a></span></div>
               </div>
@@ -2110,7 +2111,7 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
             <div class="proj-section proj-meta">
               <div class="proj-label">프로젝트 정보</div>
               <div class="proj-meta-list">
-                <div class="proj-meta-item"><span class="mk">기간</span><span>2026.12.07 ~ 2026.12.18 (CJ 올리브네트웍스 LLM 아카데미)</span></div>
+                <div class="proj-meta-item"><span class="mk">기간</span><span>2026.12.07 ~ 2026.12.18 · 2주 (CJ 올리브네트웍스 LLM 아카데미)</span></div>
                 <div class="proj-meta-item"><span class="mk">참여 인원</span><span>5명 팀 프로젝트 · 팀장 · 내 커밋 277</span></div>
                 <div class="proj-meta-item"><span class="mk">배포</span><span class="proj-links"><a class="proj-link" href="https://soomgil-daegu.vercel.app/" target="_blank" rel="noreferrer">웹 ↗</a><a class="proj-link" href="https://soomgil-daegu.vercel.app/app" target="_blank" rel="noreferrer">안드로이드 앱 ↗</a><a class="proj-link" href="https://github.com/LLM-Academy/llm-02-p2-team01" target="_blank" rel="noreferrer">GitHub ↗</a></span></div>
               </div>
