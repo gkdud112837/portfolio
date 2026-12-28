@@ -60,7 +60,7 @@ header {
   border-radius:20px; background:rgba(255,255,255,.9); border:1px solid rgba(255,255,255,.9);
   box-shadow:0 12px 30px rgba(32,56,120,.14); backdrop-filter:blur(6px);
   color:inherit; cursor:pointer;
-  opacity:0; transform:scale(.4); animation:role-pop .62s cubic-bezier(.34,1.56,.64,1) forwards;
+  opacity:0; transform:scale(.94); animation:role-pop .5s ease-out forwards;
   transition:box-shadow .22s ease, transform .22s ease;
 }
 .role-node[data-pos="tl"] { animation-delay:.35s; }
@@ -68,9 +68,11 @@ header {
 .role-node[data-pos="bl"] { animation-delay:1.01s; }
 .role-node[data-pos="br"] { animation-delay:1.34s; }
 /* 하나씩 작게 나타났다가 살짝 튀며 자리를 잡는다 */
+@keyframes intro-link-draw { to { stroke-dashoffset:0; } }
+.intro-wrap:not(.is-ready) .role-node { animation:none; }
+@keyframes intro-dot-in { to { opacity:1; } }
 @keyframes role-pop {
-  0% { opacity:0; transform:scale(.4); }
-  60% { opacity:1; transform:scale(1.06); }
+  0% { opacity:0; transform:scale(.94); }
   100% { opacity:1; transform:scale(1); }
 }
 .role-node:hover { box-shadow:0 18px 40px rgba(32,56,120,.24); transform:translateY(-3px); }
@@ -2005,8 +2007,6 @@ a.role-node { display:block; text-decoration:none; }
               <div class="ch-bars" role="cell"><div class="ch-bar old" style="--v:41.5" title="수정 전 41.5%"><b>41.5%</b></div><div class="ch-bar new" style="--v:26.2" title="수정 후 26.2%"><b>26.2%</b></div></div></div>
             <div class="ch-row" role="row"><span class="ch-k" role="rowheader">방향 적중<em>높을수록 좋음</em></span>
               <div class="ch-bars" role="cell"><div class="ch-bar old" style="--v:35.5" title="수정 전 35.5%"><b>35.5%</b></div><div class="ch-bar new" style="--v:45.4" title="수정 후 45.4%"><b>45.4%</b></div></div></div>
-            <div class="ch-row" role="row"><span class="ch-k" role="rowheader">평균 오차<em>낮을수록 좋음</em></span>
-              <div class="ch-bars" role="cell"><div class="ch-bar old" style="--v:22.2" title="수정 전 22.2%p"><b>22.2%p</b></div><div class="ch-bar new" style="--v:19.6" title="수정 후 19.6%p"><b>19.6%p</b></div></div></div>
           </div>
           <p class="ch-note">야채 15개 · 2025.01~2026.11(계수를 고를 때 안 쓴 기간) · 4,107건</p>
         </div>
@@ -3041,7 +3041,9 @@ document.querySelectorAll('img[data-src-from]').forEach((img) => {
   openFromHash(location.hash);
 })();
 
-/* 인트로 마인드맵: 캐릭터에서 각 역할 카드로 곡선을 잇는다. 레이아웃이 바뀌어도 맞도록 실측해 그린다 */
+/* 인트로 마인드맵: 캐릭터에서 각 역할 카드로 곡선을 잇는다.
+   선이 캐릭터 쪽에서 하나씩 뻗어 나가고, 끝에 닿을 때 카드가 나타난다.
+   transform(등장 애니메이션) · CSS zoom 영향이 없도록 offset 값으로 잰다 */
 (() => {
   const wrap = document.getElementById('introWrap');
   if (!wrap) return;
@@ -3049,46 +3051,74 @@ document.querySelectorAll('img[data-src-from]').forEach((img) => {
   const media = wrap.querySelector('.intro-media');
   const nodes = Array.from(wrap.querySelectorAll('.role-node'));
   const NS = 'http://www.w3.org/2000/svg';
+  const START = 0.3, GAP = 0.45, LINE = 0.55;
+  let played = false;
+
+  /* 카드 등장 시점을 선 도착에 맞춘다 */
+  nodes.forEach((node, i) => { node.style.animationDelay = (START + i * GAP + LINE - 0.15) + 's'; });
 
   function draw() {
-    const w = wrap.getBoundingClientRect();
-    svg.setAttribute('viewBox', `0 0 ${w.width} ${w.height}`);
+    const W = wrap.offsetWidth, H = wrap.offsetHeight;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     svg.innerHTML = '';
+    if (getComputedStyle(svg).display === 'none') return;
 
-    const m = media.getBoundingClientRect();
     /* 캐릭터는 영상 중앙보다 조금 아래에 있다 */
-    const ox = m.left - w.left + m.width / 2;
-    const oy = m.top - w.top + m.height * 0.6;
+    const ox = media.offsetLeft + media.offsetWidth / 2;
+    const oy = media.offsetTop + media.offsetHeight * 0.6;
+    const animate = !played;
 
-    nodes.forEach((node) => {
-      const r = node.getBoundingClientRect();
+    nodes.forEach((node, i) => {
       const isLeft = node.dataset.pos[1] === 'l';
-      const x = (isLeft ? r.right : r.left) - w.left;
-      const y = r.top - w.top + r.height / 2;
+      const x = node.offsetLeft + (isLeft ? node.offsetWidth : 0);
+      const y = node.offsetTop + node.offsetHeight / 2;
       const cx = (x + ox) / 2;
+      const d = `M ${ox} ${oy} C ${cx} ${oy}, ${cx} ${y}, ${x} ${y}`;
 
+      const g = document.createElementNS(NS, 'g');
       const path = document.createElementNS(NS, 'path');
-      path.setAttribute('d', `M ${ox} ${oy} C ${cx} ${oy}, ${cx} ${y}, ${x} ${y}`);
+      path.setAttribute('d', d);
       path.setAttribute('fill', 'none');
       path.setAttribute('stroke', 'rgba(255,255,255,.75)');
       path.setAttribute('stroke-width', '2');
       path.setAttribute('stroke-linecap', 'round');
       path.setAttribute('stroke-dasharray', '5 7');
-      svg.appendChild(path);
+      g.appendChild(path);
 
       const dot = document.createElementNS(NS, 'circle');
       dot.setAttribute('cx', x); dot.setAttribute('cy', y); dot.setAttribute('r', '4');
       dot.setAttribute('fill', '#fff');
-      svg.appendChild(dot);
-    });
+      g.appendChild(dot);
+      svg.appendChild(g);
 
+      if (animate) {
+        /* 점선은 dashoffset으로 그릴 수 없어, 실선 마스크를 캐릭터 쪽부터 늘려 드러낸다 */
+        const mask = document.createElementNS(NS, 'mask');
+        mask.id = 'introLinkMask' + i;
+        mask.setAttribute('maskUnits', 'userSpaceOnUse');
+        const mp = document.createElementNS(NS, 'path');
+        mp.setAttribute('d', d);
+        mp.setAttribute('fill', 'none');
+        mp.setAttribute('stroke', '#fff');
+        mp.setAttribute('stroke-width', '12');
+        const len = path.getTotalLength() + 12;
+        mp.style.strokeDasharray = len;
+        mp.style.strokeDashoffset = len;
+        mp.style.animation = `intro-link-draw ${LINE}s ease-out ${START + i * GAP}s forwards`;
+        mask.appendChild(mp);
+        svg.appendChild(mask);
+        path.setAttribute('mask', `url(#${mask.id})`);
+        dot.style.opacity = '0';
+        dot.style.animation = `intro-dot-in .2s ease-out ${START + i * GAP + LINE - 0.1}s forwards`;
+      }
+    });
+    if (animate) played = true;
   }
 
   draw();
+  wrap.classList.add('is-ready'); /* 카드 등장도 선과 같은 시점에 시작 */
   window.addEventListener('resize', draw);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
 })();
-
 /* 좌측 플로팅 메뉴: 닫혀 있을 때 각 항목을 버튼 위치로 접어두고, 열리면 제자리로 펼친다 */
 (() => {
   const fab = document.getElementById('fab');
