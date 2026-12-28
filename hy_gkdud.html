@@ -1703,6 +1703,12 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 #strength .profile-info-item .tr-proj{color:#475467}#strength .profile-info-item .tr-proj b{color:#101522}
 #strength .profile-info-list{border-left-color:#e4e7ec}
 @media (max-width:900px){#strength .profile-info-list{border-top-color:#e4e7ec}}
+#strength .pi-quad{grid-template-columns:1fr 1fr;padding-right:0;gap:0;align-items:stretch}
+#strength .pi-cell{display:grid;gap:22px;align-content:start;padding:4px 32px 30px}
+#strength .pi-cell:nth-child(odd){border-right:1px solid #e4e7ec;padding-left:0}
+#strength .pi-cell:nth-child(-n+2){border-bottom:1px solid #e4e7ec}
+#strength .pi-cell:nth-child(n+3){padding-top:28px}
+@media (max-width:1100px){#strength .pi-quad{grid-template-columns:1fr}#strength .pi-cell{padding:22px 0;border-right:0!important}#strength .pi-cell:nth-child(-n+3){border-bottom:1px solid #e4e7ec}}
 #strength .skills{margin-top:44px}
 #strength .skills-h{margin:0 0 6px;font-size:26px;color:#101522}
 #strength .skills-rule{margin:0 0 18px;font-size:15px;color:#475467}
@@ -1799,15 +1805,19 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
           </div>
         </div>
 
-        <div class="profile-info-list">
-          <div class="pi-col">
+        <div class="profile-info-list pi-quad">
+          <div class="pi-cell">
           <div class="profile-info-item"><b>학력</b><span>2019.03 ~ 2023.08<br>금오공과대학교 신소재공학부 졸업</span></div>
-          <div class="profile-info-item"><b>교육 경험</b><span>2025.07 ~ 2026.06 (1년)<br><button type="button" class="cert-link" data-cert="cert">삼성청년 SW·AI 아카데미, SSAFY 14기 · 수료</button><i class="tr-gap"></i>2026.10 ~ 2027.01 (3개월)<br>CJ 올리브네트웍스 AX 부트캠프 LLM 아카데미 1기 · 진행 중</span></div>
-          <div class="profile-info-item"><b>경력 및 자격증</b><span>2026.09<br>정보처리기사 필기 합격</span></div>
           </div>
-          <div class="pi-col">
+          <div class="pi-cell">
+          <div class="profile-info-item"><b>교육 경험</b><span>2025.07 ~ 2026.06 (1년)<br><button type="button" class="cert-link" data-cert="cert">삼성청년 SW·AI 아카데미, SSAFY 14기 · 수료</button><i class="tr-gap"></i>2026.10 ~ 2027.01 (3개월)<br>CJ 올리브네트웍스 AX 부트캠프 LLM 아카데미 1기 · 진행 중</span></div>
+          </div>
+          <div class="pi-cell">
           <div class="profile-info-item"><b>프로젝트</b><span class="pi-proj"><i class="tr-proj"><b>번역의 민족</b> (8주) 웹 프론트 · 디자인</i><i class="tr-proj"><b>오라카이</b> (7주) 안드로이드 앱 단독 · 디자인</i><i class="tr-proj"><b>살피</b> (5주) 팀장 · 기획 · 풀스택 · AI</i><i class="tr-proj"><b>숨길</b> (2주) 팀장 · 기획 · 풀스택 · AI</i><i class="tr-proj"><b>싸브리타임</b> (6주) 안드로이드 앱 프론트 · 디자인</i><i class="tr-proj"><b>황금어장</b> (진행 중) 기획 · 앱 프론트 · 디자인</i></span></div>
           <div class="profile-info-item"><b>수상</b><span><button type="button" class="cert-link" data-cert="award1">&#x1F947; SSAFY 자율 프로젝트 우수상 · 구미 지역 11개 팀 중 1위</button><br><button type="button" class="cert-link" data-cert="award3">&#x1F949; SSAFY 프로젝트 전시 발표회 전시부문 · 전국 117개 팀 중 3위</button><br><button type="button" class="cert-link" data-cert="patent1">&#x1F3C5; 제7기 IP Meister Program 우수상</button></span></div>
+          </div>
+          <div class="pi-cell">
+          <div class="profile-info-item"><b>경력 및 자격증</b><span>2026.09<br>정보처리기사 필기 합격</span></div>
           <div class="profile-info-item"><b>특허</b><span><button type="button" class="cert-link" data-cert="patent1">특허 제10-1986269호 스탠드-업 보행 보조기</button><em class="sub">2017.12 출원 · 2019.05 등록 · 고등학교 재학 중</em><button type="button" class="cert-link" data-cert="patent2">특허 제10-1834501호 손수레</button><em class="sub">2016.12 출원 · 2018.02 등록 · 고등학교 재학 중</em></span></div>
           </div>
         </div>
