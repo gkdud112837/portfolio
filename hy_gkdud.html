@@ -1389,7 +1389,7 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 }
 .hero-card:after { opacity:.5; }
 /* 카드 안 상자: 한 겹 더 밝은 유리 (흐림은 바깥 카드가 맡는다) */
-.proj-section, .tf, .ts-metric, .ts-compare table, .ai-fig, .info-box {
+.proj-section, .ts-metric, .ts-compare table, .ai-fig, .info-box {
   background:var(--glass-strong) !important; border-color:var(--glass-line) !important;
   box-shadow:0 6px 18px rgba(58,76,160,.06), inset 0 1px 0 rgba(255,255,255,.9);
 }
@@ -1751,6 +1751,24 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 /* 역량 카드 윗부분 배경 통일 (03 배포 카드와 같게) */
 .role-fit .sl-visual{background:radial-gradient(120% 90% at 30% 20%,rgba(255,255,255,.7) 0%,rgba(236,232,255,.45) 55%,rgba(210,204,255,.4) 100%)!important;border-bottom:0}
 .role-fit .rt-arrow{color:#6b5cff}
+/* 트러블 슈팅 단계 = '문제를 찾은 과정'(Q1~Q4) 카드와 같은 모양: 왼쪽 네모 번호, 단계 이름은 제목 위 작은 글씨 */
+.ts-flow { counter-reset:tf; }
+.tf { grid-template-columns:44px 1fr; gap:2px 14px; padding:16px 18px; border-radius:16px; background:#fff; border:1px solid #e9edf5; counter-increment:tf; }
+.tf + .tf::before { display:none; }
+.tf .tf-k { display:contents; }
+.tf .tf-k::before { content:counter(tf); grid-column:1; grid-row:1 / span 2; align-self:start; display:grid; place-items:center; width:40px; height:40px; border-radius:12px; background:rgba(107,92,255,.1); color:var(--violet); font-weight:950; font-size:14px; }
+.tf .tf-k > span { grid-column:2; grid-row:1; font-size:12.5px; font-weight:900; letter-spacing:-.01em; color:var(--violet); line-height:1.4; }
+.tf > div { grid-column:2; grid-row:2; }
+.tf p { margin:4px 0 0; font-size:14.5px; line-height:1.65; }
+.tf--pick .tf-k > span, .tf--next .tf-k > span { color:#128553; }
+/* 제목이 900 굵기 + 좁은 자간이라 글자가 붙어 보였음 → 자간 0, 굵기 800 */
+.trouble-card .ts-title, .tf b, .pp-think b, .ts-lesson b { letter-spacing:0; font-weight:800; }
+.tf .tf-k > span { letter-spacing:.01em; }
+.tf p, .pp-think p, .ts-problem-desc { letter-spacing:.01em; }
+@media (max-width:720px) {
+  .tf { grid-template-columns:40px 1fr; gap:2px 12px; padding:14px 16px; }
+  .tf .tf-k::before { width:36px; height:36px; }
+}
 .proj-role-list .contrib{color:#6b5cff;font-size:1.3em;font-weight:900;letter-spacing:-.02em}
 .proj-board{height:520px;margin-top:6px}
 @media (max-width:700px){.proj-board{height:380px}}
