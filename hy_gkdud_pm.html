@@ -1748,7 +1748,14 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 /* 역량 카드 윗부분 배경 통일 (03 배포 카드와 같게) */
 .role-fit .sl-visual{background:radial-gradient(120% 90% at 30% 20%,rgba(255,255,255,.7) 0%,rgba(236,232,255,.45) 55%,rgba(210,204,255,.4) 100%)!important;border-bottom:0}
 .role-fit .rt-arrow{color:#6b5cff}
-.role-node b:last-child { margin-bottom:0; }
+/* 인트로 말풍선: 캐릭터 쪽으로 꼬리, 누르면 아래 핵심 역량 카드로 */
+a.role-node { display:block; text-decoration:none; }
+.role-node[data-pos] { cursor:pointer; }
+.role-node::after { content:''; position:absolute; top:50%; width:30px; height:34px; margin-top:-17px; background:rgba(255,255,255,.62); -webkit-backdrop-filter:var(--glass-blur); backdrop-filter:var(--glass-blur); }
+.role-node[data-pos$="l"]::after { right:-29px; clip-path:polygon(0 0, 100% 50%, 0 100%); }
+.role-node[data-pos$="r"]::after { left:-29px; clip-path:polygon(100% 0, 0 50%, 100% 100%); }
+.intro-links { display:none; }
+@media (max-width:980px) { .role-node::after { display:none; } }
 @media (max-width:720px) { .role-node b { font-size:20px; word-break:keep-all; } }
 /* 카드 번호 = 제목과 같은 크기 */
 .sl-no, .role-fit .sl-no, .as-no, .rn-no { font-size:1em; vertical-align:baseline; }
