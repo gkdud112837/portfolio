@@ -2465,9 +2465,9 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
           </div>
           <div class="laptop-wrap">
             <div class="laptop-frame">
-              <div class="laptop-bar duo-bar"><b>주민 웹</b><span>악취 예보 · 냄새 흐름 재생 · 제보 · 동네별 비교 · 지난 예보</span></div>
-              <div class="laptop-screen">
-                <div class="demo-embed" data-demo data-unload data-src="public/demo/soomgil/live/demo.html#web+autoplay+kiosk" data-w="1280" data-h="800">
+              <div class="laptop-bar duo-bar"><b>주민 웹</b><span>악취 예보 · 킁이 원인 안내 · 동네별 비교 · 동네 상세</span></div>
+              <div class="laptop-screen" style="aspect-ratio:1280/603">
+                <div class="demo-embed" data-demo data-unload data-src="public/demo/soomgil/video/web.webm" data-w="1280" data-h="603">
                   <div class="demo-embed__scaler"></div>
                   <div class="demo-embed__shield" aria-hidden="true"></div>
                 </div>
@@ -2496,7 +2496,7 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
               </div>
             </div>
           </div>
-          <div class="soomgil-multi"><button type="button" class="duo-expand" data-dual-expand data-w="1280" data-h="800" data-dual-frames='[["public/demo/soomgil/live/demo.html#web+autoplay+kiosk","주민 웹"],["public/demo/soomgil/live/demo.html#admin+autoplay+kiosk","숨길 관리자 화면"],["public/demo/soomgil/live/demo.html#officer+autoplay+kiosk","구청 담당자 화면"]]' data-expand-title="숨길 · 주민 / 관리자 / 구청 화면 동시 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>세 화면 동시에 전체보기</button></div>
+          <div class="soomgil-multi"><button type="button" class="duo-expand" data-dual-expand data-w="1280" data-h="800" data-dual-frames='[["public/demo/soomgil/video/web.webm","주민 웹"],["public/demo/soomgil/live/demo.html#admin+autoplay+kiosk","숨길 관리자 화면"],["public/demo/soomgil/live/demo.html#officer+autoplay+kiosk","구청 담당자 화면"]]' data-expand-title="숨길 · 주민 / 관리자 / 구청 화면 동시 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>세 화면 동시에 전체보기</button></div>
           <div class="cover-sub">주민 앱 · 안드로이드</div>
           <div class="phone-wrap phone-wrap--bare">
             <div class="phone-shell" aria-hidden="true"></div>
@@ -3131,11 +3131,12 @@ document.querySelectorAll('[data-demo]').forEach((host) => {
 let lightboxCleanup = null;
 /* 숨길 데모는 서버(http)에서만 돎: 파일(file://)로 열었으면 녹화 영상으로 대신 보여 줌. 카드 · 전체보기 모두 이걸로 만든다 */
 function demoFrame(src) {
-  const sg = location.protocol === 'file:' && src.match(/soomgil\/live\/demo\.html#(\w+)/);
+  // 주민 웹은 팀 시연영상에서 잘라 낸 영상(.webm)을 늘 씀
+  const sg = /\.webm$/.test(src) ? [0, src.match(/(\w+)\.webm$/)[1]] : location.protocol === 'file:' && src.match(/soomgil\/live\/demo\.html#(\w+)/);
   if (!sg) { const f = document.createElement('iframe'); f.src = src; return f; }
   const v = document.createElement('video');
   Object.assign(v, { src: `public/demo/soomgil/video/${sg[1]}.webm`, autoplay: true, muted: true, loop: true, playsInline: true });
-  v.style.display = 'block';
+  v.style.display = 'block'; v.style.objectFit = 'contain';
   // 앱 영상(440x880)은 폰 둘레 흰 바탕까지 찍혀 있어 폰 모양(좌 30 · 위 40 · 380x800 · 모서리 34)만 남긴다
   if (sg[1] === 'app') v.style.clipPath = 'inset(40px 30px 40px 30px round 34px)';
   else v.style.background = '#fff';
