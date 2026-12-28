@@ -1734,6 +1734,21 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 .proj-overview .proj-meta-item>span:last-child{word-break:keep-all}
 @media (max-width:720px){.proj-overview .proj-meta-item{flex-direction:column;gap:2px;font-size:16px}}
 @media (max-width:720px){#strength .skill-list{grid-template-columns:1fr 1fr;gap:8px}#strength .skill{gap:8px;padding:12px}#strength .skill b{font-size:14px}}
+
+/* 카드 공통 테마 (프로필 카드와 같게, 프로젝트 카드 제외): 반투명 흰 유리 · 검은 글씨 · 보통 굵기 · 보라 포인트 */
+.role-card,.role-node,.xs-stat,.xs-steps li,.xs-case,.ai-item,.closing,#strength .skill{background:rgba(255,255,255,.62)!important;-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border:1px solid rgba(255,255,255,.7)!important;box-shadow:var(--glass-shadow)!important;color:#101522}
+.closing .kicker{color:var(--violet)}
+.closing-h{color:#101522;font-weight:800}
+.closing p,.closing-lead{color:#475467!important}
+.review-card{background:rgba(255,255,255,.62);border:1px solid rgba(16,21,34,.08);box-shadow:0 10px 30px rgba(58,76,160,.08);-webkit-backdrop-filter:none;backdrop-filter:none}
+.review-card b{color:#101522;font-weight:700}
+.review-card p{color:#475467!important;font-weight:400}
+.review-no{background:#6b5cff;color:#fff}
+.review-chars .cm-lines path{stroke:rgba(107,92,255,.4)}
+#strength .skill b{color:#101522;font-weight:600}
+#strength .skill .lv{background:#eef0f4;color:#475467}
+#strength .skill .lv-상{background:#6b5cff;color:#fff}
+.xs-ul li::marker{color:#6b5cff}
 </style>
 </head>
 <body>
