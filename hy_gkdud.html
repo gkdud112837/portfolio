@@ -2002,7 +2002,7 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
           </div>
           <p class="ch-note">야채 15개 · 2025.01~2026.11(계수를 고를 때 안 쓴 기간) · 4,107건</p>
         </div>
-        <div class="sl-text"><h3><span class="sl-no">03</span>예측 모델 고치기 전 측정</h3><p>5년치 과거 자료로 먼저 채점<br>정반대 예측 41.5% → 26.2%</p></div>
+        <div class="sl-text"><h3><span class="sl-no">03</span>예측 모델 고치기 전 측정</h3><p>살피: 시세 예측이 차트와 반대로 말하는데, 계수는 감으로 정한 값<br>5년치 과거 자료로 채점 도구부터 만들어 재 보니 정반대 41.5%, '오르면 더 오른다' 가정이 원인<br>'4주 평균과의 차이'로 공식을 바꿔 정반대 26.2%</p></div>
       </article>
       <article class="role-card sl">
         <div class="sl-visual sl-devices" aria-hidden="true">
@@ -2010,9 +2010,9 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
             <div class="dv-lid"><div class="dv-screen"><img src="public/demo/salpi/assets/home.jpg" alt=""></div></div>
             <div class="dv-base"></div>
           </div>
-          <div class="dv-phone"><div class="dv-pscreen"><img src="public/strength/oracaree-phone.jpg" alt=""></div></div>
+          <div class="dv-phone"><div class="dv-pscreen"><img src="public/strength/ssabree-phone.jpg" alt=""></div></div>
         </div>
-        <div class="sl-text"><h3><span class="sl-no">04</span>배포 후 운영 경험</h3><p>웹 · 안드로이드 앱 직접 배포<br>매일 재학습 · 자동 채점 · 알림 운영</p></div>
+        <div class="sl-text"><h3><span class="sl-no">04</span>배포 후 운영 경험</h3><p>숨길: 배포 후 20시간 예보가 14~15시간에서 끊기고 채점도 일부만 됨<br>확인해 보니 Supabase 조회가 기본 1,000줄에서 잘린 게 원인<br>끝까지 나눠 받게 고치고, 매시 검증을 pg_cron으로 옮겨 자동 운영</p></div>
       </article>
     </div>
 <!--/@pm:cards-->
