@@ -1691,6 +1691,18 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 @media (max-width:900px){#strength .profile-card{padding-bottom:28px}}
 #strength .pi-todo{color:rgba(255,255,255,.4)}
 @media (max-width:900px){#strength .pi-side{grid-column:1/-1}}
+/* 프로필 카드: 흰 배경 · 검은 글씨 · 제목 크게 */
+#strength .profile{background:#fff;border:1px solid #e4e7ec;color:#101522;-webkit-backdrop-filter:none;backdrop-filter:none}
+#strength .profile::before,#strength .profile::after{display:none}
+#strength .profile-name h2{color:#101522}#strength .profile-name p{color:#475467}
+#strength .profile-info-item,#strength .profile-info-item a,#strength .profile-info-item span{color:#101522}
+#strength .profile-info-item>b{font-size:21px;font-weight:900;color:#101522;letter-spacing:-.02em;text-transform:none;margin-bottom:2px}
+#strength .pi-side .profile-info-item>b{font-size:18px}
+#strength .profile-info-item .sub{color:#667085}
+#strength .cert-link{border-bottom-color:rgba(16,21,34,.3)}#strength .cert-link:hover,#strength .cert-link:focus-visible{color:#6b5cff;border-bottom-color:#6b5cff}
+#strength .profile-info-item .tr-proj{color:#475467}#strength .profile-info-item .tr-proj b{color:#101522}
+#strength .profile-info-list{border-left-color:#e4e7ec}
+@media (max-width:900px){#strength .profile-info-list{border-top-color:#e4e7ec}}
 #strength .skills{margin-top:44px}
 #strength .skills-h{margin:0 0 6px;font-size:26px;color:#101522}
 #strength .skills-rule{margin:0 0 18px;font-size:15px;color:#475467}
@@ -1794,7 +1806,7 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
           <div class="profile-info-item"><b>경력 및 자격증</b><span>2026.09<br>정보처리기사 필기 합격</span></div>
           </div>
           <div class="pi-col">
-          <div class="profile-info-item"><b>프로젝트</b><span class="pi-proj"><i class="tr-proj"><b>싸브리타임</b> (6주) 안드로이드 앱 프론트 · 디자인</i><i class="tr-proj"><b>오라카이</b> (7주) 안드로이드 앱 단독 · 디자인</i><i class="tr-proj"><b>번역의 민족</b> (8주) 웹 프론트 · 디자인</i><i class="tr-proj"><b>황금어장</b> (진행 중) 기획 · 앱 프론트 · 디자인</i><i class="tr-proj"><b>살피</b> (5주) 팀장 · 기획 · 풀스택 · AI</i><i class="tr-proj"><b>숨길</b> (2주) 팀장 · 기획 · 풀스택 · AI</i></span></div>
+          <div class="profile-info-item"><b>프로젝트</b><span class="pi-proj"><i class="tr-proj"><b>번역의 민족</b> (8주) 웹 프론트 · 디자인</i><i class="tr-proj"><b>오라카이</b> (7주) 안드로이드 앱 단독 · 디자인</i><i class="tr-proj"><b>살피</b> (5주) 팀장 · 기획 · 풀스택 · AI</i><i class="tr-proj"><b>숨길</b> (2주) 팀장 · 기획 · 풀스택 · AI</i><i class="tr-proj"><b>싸브리타임</b> (6주) 안드로이드 앱 프론트 · 디자인</i><i class="tr-proj"><b>황금어장</b> (진행 중) 기획 · 앱 프론트 · 디자인</i></span></div>
           <div class="profile-info-item"><b>수상</b><span><button type="button" class="cert-link" data-cert="award1">&#x1F947; SSAFY 자율 프로젝트 우수상 · 구미 지역 11개 팀 중 1위</button><br><button type="button" class="cert-link" data-cert="award3">&#x1F949; SSAFY 프로젝트 전시 발표회 전시부문 · 전국 117개 팀 중 3위</button><br><button type="button" class="cert-link" data-cert="patent1">&#x1F3C5; 제7기 IP Meister Program 우수상</button></span></div>
           <div class="profile-info-item"><b>특허</b><span><button type="button" class="cert-link" data-cert="patent1">특허 제10-1986269호 스탠드-업 보행 보조기</button><em class="sub">2017.12 출원 · 2019.05 등록 · 고등학교 재학 중</em><button type="button" class="cert-link" data-cert="patent2">특허 제10-1834501호 손수레</button><em class="sub">2016.12 출원 · 2018.02 등록 · 고등학교 재학 중</em></span></div>
           </div>
