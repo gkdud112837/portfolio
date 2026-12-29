@@ -1681,6 +1681,16 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 .desk-panel .agx{gap:18px}.desk-panel .agx-col + .agx-col{padding-left:18px}
 #desk-ai .agp-row{grid-template-columns:330px 1fr 26px 1fr}
 #desk-ai .agp-sub .agp-row{grid-template-columns:304px 1fr 26px 1fr}
+.desk-panel .agp-node::before{display:none}
+.desk-panel .agp-node{padding:12px 16px}
+.desk-panel .agp-node b{font-size:22px !important}
+.desk-panel .agp-as p,.desk-panel .agp-be p{font-size:19.5px !important}
+.desk-panel .agp-as em,.desk-panel .agp-be em{font-size:16.5px !important}
+.desk-panel .agp-row.is-key .agp-node{background:#fff;border:2.5px solid #6b5cff;box-shadow:0 8px 20px rgba(107,92,255,.18)}
+.desk-panel .agp-row.is-key .agp-node b{color:#4b3fd6}
+.desk-panel .agp-row.is-key .agp-node span,.desk-panel .agp-row.is-key .agp-node small{color:#667085}
+.desk-panel .agp-row.is-key .agp-model{background:#f1efff;color:#4b3fd6}
+.desk-panel .agx-runs b.is-key{background:rgba(255,255,255,.92);color:#4b3fd6;border:2.5px solid #6b5cff}
 
 .bm-note { margin-top:10px !important; font-size:15px !important; font-weight:700; color:#128553 !important; }
 @media (max-width:720px) { .xs-flow--bm .bm-map li { flex-wrap:wrap; } }
