@@ -1448,6 +1448,8 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 .agx-main { padding:8px 22px; border-radius:14px; background:linear-gradient(135deg,#6b5cff,#8b7dff); color:#fff; text-align:center; box-shadow:0 10px 22px rgba(107,92,255,.3); }
 .agx-main b { display:block; font-size:15px; font-weight:950; }
 .agx-main span { display:block; font-size:11.5px; font-weight:700; opacity:.88; }
+.agx-main { background:rgba(255,255,255,.92); border:1px solid #d9d3ff; box-shadow:none; color:#4b3fd6; }
+.agx-main span { color:#667085; opacity:1; }
 .agx-fork { width:66%; height:12px; border:2px solid #b9b0ff; border-bottom:0; border-radius:8px 8px 0 0; margin-top:12px; position:relative; }
 .agx-fork::before { content:""; position:absolute; left:50%; top:-14px; width:2px; height:12px; background:#b9b0ff; }
 .agx-subs { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; width:100%; }
@@ -1648,6 +1650,17 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 #desk-ai .mname small { font-size:14px; }
 #desk-ai .mname b, #desk-ai .mproj { font-size:18px; }
 #desk-ai .mproj { word-break:keep-all; }
+/* 데스크 패널 작은 글자 키우기 */
+.desk-panel .pp-step small,.desk-panel .pp-step em,.desk-panel .pp-lg b,.desk-panel .agx-runs em,.desk-panel .agx-main span,.desk-panel .agx-subs span,.desk-panel .agx-note,.desk-panel .sc-tags span,.desk-panel .ft-box small,.desk-panel .pp-badges span,.desk-panel .ai-proj-tag,.desk-panel .agx-h small,.desk-panel .tl span,.desk-panel .lv-k small,.desk-panel .ft-h small,.desk-panel .sc-col span,.desk-panel .agp-as em,.desk-panel .agp-be em,.desk-panel .xs-flow em{font-size:14px !important}
+.desk-panel .agx-q,.desk-panel .ft-q i,.desk-panel .xs-evi-t,.desk-panel .pb-r em,.desk-panel .xs-nums span,.desk-panel .agp-node small,.desk-panel .agx-runs b,.desk-panel .agx-subs b,.desk-panel .lv-row span,.desk-panel .lv-row em,.desk-panel .sc-label,.desk-panel .pp-lg span,.desk-panel .pp-lg li{font-size:15px !important}
+.desk-panel .pb-r span{font-size:15.5px !important}
+.desk-panel .pp-pie b,.desk-panel .agp-node span,.desk-panel .bm-m,.desk-panel .sub-h small,.desk-panel .lv-k,.desk-panel .lv-big span,.desk-panel .lv-cmp b,.desk-panel .lv-cmp em,.desk-panel .lv-cmp span,.desk-panel .mname small,.desk-panel .xs-go,.desk-panel .xs-stat span{font-size:16px !important}
+.desk-panel .xs-steps span,.desk-panel .xs-tech,.desk-panel .xs-case-h span,.desk-panel .agp-in,.desk-panel .agp-foot,.desk-panel .bm-note,.desk-panel .bm-in,.desk-panel .bm-m b,.desk-panel .bm-out{font-size:16.5px !important}
+.desk-panel .xs-cell h4,.desk-panel .pp-step b,.desk-panel .agx-h,.desk-panel .agx-main b,.desk-panel .ft-h{font-size:17px !important}
+.desk-panel .agx-runs li{grid-template-columns:128px 1fr}
+.desk-panel .agx-subs{gap:8px}
+.desk-panel .agx-subs span{padding:8px 4px}
+
 .bm-note { margin-top:10px !important; font-size:15px !important; font-weight:700; color:#128553 !important; }
 @media (max-width:720px) { .xs-flow--bm .bm-map li { flex-wrap:wrap; } }
 .agp { margin-top:14px; display:grid; gap:8px; }
@@ -1665,7 +1678,7 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 .agp > .agp-in:not(:first-child) { margin-top:8px; }
 .agp-row.is-key .agp-node { background:linear-gradient(135deg,#0f9f62,#22c07f); border:0; }
 .agp-row.is-key .agp-node::before { background:#fff; }
-.agp-row.is-key .agp-node b, .agp-row.is-key .agp-node span { color:#fff; }
+.agp-row.is-key .agp-node b, .agp-row.is-key .agp-node span, .agp-row.is-key .agp-node small { color:#fff; }
 .agp-sub { display:grid; gap:8px; padding-left:26px; position:relative; }
 .agp-sub::before { content:""; position:absolute; left:14px; top:-8px; bottom:28px; width:2px; background:#c9c2ff; }
 .agp-sub .agp-row { grid-template-columns:174px 1fr 26px 1fr; }
@@ -1861,6 +1874,9 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 #strength .skill .lv{background:#eef0f4;color:#475467}
 #strength .skill .lv-상{background:#6b5cff;color:#fff}
 .xs-ul li::marker{color:#6b5cff}
+.xs-ul { list-style:none; padding-left:0; gap:9px; }
+.xs-ul li { position:relative; padding-left:18px; font-size:16.5px; line-height:1.6; color:#475467; }
+.xs-ul li::before { content:""; position:absolute; left:2px; top:.62em; width:7px; height:7px; border-radius:3px; background:var(--violet); }
 @media (min-width:901px){#strength .skill-list{grid-template-columns:repeat(5,minmax(0,1fr))}#strength .skill b{min-width:0;word-break:keep-all}}
 @media (max-width:1320px){#strength .skill-list{gap:10px}#strength .skill{flex-direction:column;align-items:flex-start;gap:8px;padding:14px}#strength .skill b{flex:none;font-size:15px;white-space:nowrap}#strength .skill .lv{padding:2px 9px;font-size:12px}}
 @media (min-width:1321px){#strength .skill{gap:9px;padding:14px 12px}#strength .skill .stack-icon svg{width:26px;height:26px}#strength .skill b{font-size:15.5px;white-space:nowrap}#strength .skill .lv{padding:3px 8px}}
