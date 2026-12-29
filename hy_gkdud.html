@@ -1438,16 +1438,28 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 
 /* 01 에이전트 구조 */
 .as-agents { align-items:center; gap:0; }
-.ag-q { padding:6px 14px; border-radius:999px; background:rgba(255,255,255,.85); font-size:12.5px; font-weight:900; color:#475467; box-shadow:0 4px 12px rgba(58,76,160,.1); }
-.ag-arrow { width:2px; height:14px; background:#b9b0ff; }
-.ag-main { padding:10px 22px; border-radius:16px; background:linear-gradient(135deg,#6b5cff,#8b7dff); color:#fff; text-align:center; box-shadow:0 12px 24px rgba(107,92,255,.3); }
-.ag-main b { display:block; font-size:15.5px; font-weight:950; }
-.ag-main span { display:block; font-size:11.5px; font-weight:700; opacity:.85; }
-.ag-subs { display:flex; gap:8px; margin-top:12px; }
-.ag-subs span { padding:6px 12px; border-radius:10px; background:rgba(255,255,255,.88); border:1px solid #d9d3ff; font-size:12.5px; font-weight:900; color:#4b3fd6; }
-.ag-side { display:flex; gap:10px; margin-top:14px; padding-top:12px; border-top:1px dashed #c9c2ff; }
-.ag-side span { padding:7px 12px; border-radius:12px; background:rgba(226,245,234,.9); border:1px solid rgba(23,161,104,.3); font-size:11.5px; font-weight:700; color:#475467; text-align:center; }
-.ag-side b { display:block; font-size:12.5px; font-weight:950; color:#128553; }
+.agx { display:grid; grid-template-columns:1fr 1fr; gap:22px; width:100%; }
+.agx-col { display:flex; flex-direction:column; align-items:center; min-width:0; }
+.agx-col + .agx-col { border-left:1px dashed #c9c2ff; padding-left:22px; }
+.agx-h { align-self:stretch; margin-bottom:12px; font-size:15px; font-weight:950; color:#101522; }
+.agx-h small { display:block; margin-top:2px; font-size:12px; font-weight:700; color:#667085; }
+.agx-q { padding:6px 14px; border-radius:999px; background:rgba(255,255,255,.9); font-size:12.5px; font-weight:900; color:#475467; box-shadow:0 4px 12px rgba(58,76,160,.1); }
+.agx-line { width:2px; height:12px; background:#b9b0ff; }
+.agx-main { padding:8px 22px; border-radius:14px; background:linear-gradient(135deg,#6b5cff,#8b7dff); color:#fff; text-align:center; box-shadow:0 10px 22px rgba(107,92,255,.3); }
+.agx-main b { display:block; font-size:15px; font-weight:950; }
+.agx-main span { display:block; font-size:11.5px; font-weight:700; opacity:.88; }
+.agx-fork { width:66%; height:12px; border:2px solid #b9b0ff; border-bottom:0; border-radius:8px 8px 0 0; margin-top:12px; position:relative; }
+.agx-fork::before { content:""; position:absolute; left:50%; top:-14px; width:2px; height:12px; background:#b9b0ff; }
+.agx-subs { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; width:100%; }
+.agx-subs span { padding:6px 4px; border-radius:10px; background:rgba(255,255,255,.92); border:1px solid #d9d3ff; text-align:center; font-size:11.5px; font-weight:700; color:#667085; }
+.agx-subs b { display:block; font-size:13px; font-weight:950; color:#4b3fd6; word-break:keep-all; }
+.agx-note { margin-top:10px; font-size:11.5px; font-weight:700; color:#128553; text-align:center; }
+.agx-runs { list-style:none; margin:0; padding:0; width:100%; display:grid; gap:6px; }
+.agx-runs li { display:grid; grid-template-columns:96px 1fr; align-items:center; gap:8px; }
+.agx-runs em { font-style:normal; font-size:11.5px; font-weight:800; color:#667085; text-align:right; }
+.agx-runs em::after { content:" →"; color:#b9b0ff; }
+.agx-runs b { padding:5px 12px; border-radius:10px; background:rgba(255,255,255,.92); border:1px solid #d9d3ff; font-size:13px; font-weight:950; color:#4b3fd6; }
+@media (max-width:720px) { .agx { grid-template-columns:1fr; } .agx-col + .agx-col { border-left:0; padding-left:0; border-top:1px dashed #c9c2ff; padding-top:16px; } }
 
 /* 02 온디바이스 흐름 */
 .as-pipe { gap:12px; }
@@ -1490,7 +1502,6 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 @media (max-width:720px) {
   .as-visual { height:auto; min-height:220px; padding:18px 14px; }
   .pp-step b { font-size:13px; } .pp-step em { font-size:10px; }
-  .ag-side { flex-direction:column; gap:6px; }
   .as-tiles { gap:8px; } .tl { padding:16px 6px; }
 }
 
@@ -2144,22 +2155,38 @@ a.role-node { display:block; text-decoration:none; }
       </section>
       <section class="desk-panel" data-page="ai" id="desk-ai" aria-label="AI 경험" hidden>
     <div class="kicker">AI</div><h2>문제마다 맞는 AI를 골라 넣음</h2>
-    <div class="xs-stats"><div class="xs-stat"><b>41.5 → 26.2%</b><span>살피 정반대 예측</span></div><div class="xs-stat"><b>85.7%</b><span>숨길 1시간 뒤 냄새 적중</span></div><div class="xs-stat"><b>AI 에이전트 9개</b><span>살피 4개 (안내 + 담당 3) · 숨길 5개</span></div><div class="xs-stat"><b>서버 없이 실시간 번역</b><span>번역의 민족 · 인식 · 번역 · 음성 합성을 기기 안에서 처리</span></div></div><div class="xs-sec"><h3 class="xs-h">AI 에이전트</h3><article class="xs-case"><div class="xs-case-h"><b>살피</b><span>대구 외식업 메뉴 원가 관리</span></div><div class="xs-agents"><em>에이전트 4개</em><span>안내</span><span>시세</span><span>원가 · 마진</span><span>내일 준비</span></div><div class="xs-flow"><div><em>문제</em><p>영수증은 있지만 원가율을 다시 계산하기 어려움</p></div><div><em>AI 도입</em><p>Gemini가 영수증 사진을 읽고, 원가율은 규칙으로 계산 (AI가 숫자를 지어내지 않게)</p></div><div><em>결과</em><p>사진 한 장으로 메뉴별 원가율 · 마진 지키는 방법 3가지</p></div></div><div class="xs-flow"><div><em>문제</em><p>시세 예측이 반대로 말함</p></div><div><em>AI 도입</em><p>numpy로 그래디언트 부스팅 직접 구현, 5년치로 되돌려 채점 · 매일 재학습</p></div><div><em>결과</em><p>정반대 예측 41.5% → 26.2%</p></div></div><div class="xs-flow"><div><em>문제</em><p>챗봇 답 한 번에 3분</p></div><div><em>AI 도입</em><p>안내 에이전트 + 시세 · 원가 · 구매 담당 에이전트로 분리, 답 숫자 검사</p></div><div><em>결과</em><p>177.7초 → 11.4초</p></div></div></article><article class="xs-case"><div class="xs-case-h"><b>숨길</b><span>대구 서구 악취 예측</span></div><div class="xs-agents"><em>에이전트 5개</em><span>예보 이유</span><span>생활 코치</span><span>주간 리포트</span><span>제보 확인</span><span>검증 평가</span></div><div class="xs-flow"><div><em>문제</em><p>냄새가 언제 · 어느 동네로 오는지 모름</p></div><div><em>AI 도입</em><p>입자 확산 계산 + LightGBM, 매일 재학습</p></div><div><em>결과</em><p>동 49곳 × 20시간 예보, 1시간 뒤 적중 85.7%</p></div></div><div class="xs-flow"><div><em>문제</em><p>신고해도 달라지는 게 없음</p></div><div><em>AI 도입</em><p>제보 확인 에이전트 + 같은 동 30분 안 서로 다른 3명 규칙, 어려운 제보는 관리자 검토</p></div><div><em>결과</em><p>이웃 제보가 예보를 바로 고침</p></div></div><div class="xs-flow"><div><em>문제</em><p>구청 순찰이 없는 주 79시간</p></div><div><em>AI 도입</em><p>리포트 · 검증 평가 에이전트, 하루 한도가 끝나면 다음 모델로 이음</p></div><div><em>결과</em><p>의심 후보 · 주간 리포트 자동 작성</p></div></div></article></div><div class="xs-sec"><h3 class="xs-h">온디바이스 AI</h3><article class="xs-case"><div class="xs-case-h"><b>번역의 민족</b><span>AI 기반 실시간 강의 번역</span></div><div class="xs-flow"><div><em>문제</em><p>강의를 실시간으로 번역하고 싶음</p></div><div><em>AI 도입</em><p>Whisper · NLLB-200 · Piper TTS를 기기 안에서 실행, 강의 자료는 Qwen3-VL · Surya OCR</p></div><div><em>결과</em><p>GPU · 서버 없이 음성 인식 → 번역 → 음성 합성</p></div></div></article></div><div class="xs-sec xs-ai"><h3 class="sub-h">AI 활용 <small>업무를 AI 에이전트 · 자동화로 바꾼 경험</small></h3>
+    <div class="xs-stats"><div class="xs-stat"><b>41.5 → 26.2%</b><span>살피 정반대 예측</span></div><div class="xs-stat"><b>85.7%</b><span>숨길 1시간 뒤 냄새 적중</span></div><div class="xs-stat"><b>AI 에이전트 9개</b><span>살피 4개 (안내 + 담당 3) · 숨길 5개</span></div><div class="xs-stat"><b>서버 없이 실시간 번역</b><span>번역의 민족 · 인식 · 번역 · 음성 합성을 기기 안에서 처리</span></div></div><div class="xs-sec"><h3 class="xs-h">AI 에이전트</h3><article class="xs-case"><div class="xs-case-h"><b>살피</b><span>대구 외식업 메뉴 원가 관리</span></div><div class="xs-agents"><em>에이전트 4개</em><span>안내</span><span>시세</span><span>원가 · 마진</span><span>내일 준비</span></div><div class="xs-flow"><div><em>문제</em><p>영수증은 있지만 원가율을 다시 계산하기 어려움</p></div><div><em>AI 도입</em><p>Gemini가 영수증 사진을 읽고, 원가율은 규칙으로 계산 (AI가 숫자를 지어내지 않게)</p></div><div><em>결과</em><p>사진 한 장으로 메뉴별 원가율 · 마진 지키는 방법 3가지</p></div></div><div class="xs-flow"><div><em>문제</em><p>시세 예측이 반대로 말함</p></div><div><em>AI 도입</em><p>numpy로 그래디언트 부스팅 직접 구현, 5년치로 되돌려 채점 · 매일 재학습</p></div><div><em>결과</em><p>정반대 예측 41.5% → 26.2%</p></div></div><div class="xs-flow"><div><em>문제</em><p>챗봇 답 한 번에 3분</p></div><div><em>AI 도입</em><p>안내 에이전트 + 시세 · 원가 · 구매 담당 에이전트로 분리, 답 숫자 검사</p></div><div><em>결과</em><p>177.7초 → 11.4초</p></div></div></article><article class="xs-case"><div class="xs-case-h"><b>숨길</b><span>대구 서구 악취 예측</span></div><div class="xs-agents"><em>에이전트 5개</em><span>악취 예측</span><span>생활 코치</span><span>리포트</span><span>제보 확인</span><span>예측 검증</span></div><div class="xs-flow"><div><em>문제</em><p>냄새가 언제 · 어느 동네로 오는지 모름</p></div><div><em>AI 도입</em><p>입자 확산 계산 + LightGBM, 매일 재학습</p></div><div><em>결과</em><p>동 49곳 × 20시간 예보, 1시간 뒤 적중 85.7%</p></div></div><div class="xs-flow"><div><em>문제</em><p>신고해도 달라지는 게 없음</p></div><div><em>AI 도입</em><p>제보 확인 에이전트 + 같은 동 30분 안 서로 다른 3명 규칙, 어려운 제보는 관리자 검토</p></div><div><em>결과</em><p>이웃 제보가 예보를 바로 고침</p></div></div><div class="xs-flow"><div><em>문제</em><p>구청 순찰이 없는 주 79시간</p></div><div><em>AI 도입</em><p>리포트 · 검증 평가 에이전트, 하루 한도가 끝나면 다음 모델로 이음</p></div><div><em>결과</em><p>의심 후보 · 주간 리포트 자동 작성</p></div></div></article></div><div class="xs-sec"><h3 class="xs-h">온디바이스 AI</h3><article class="xs-case"><div class="xs-case-h"><b>번역의 민족</b><span>AI 기반 실시간 강의 번역</span></div><div class="xs-flow"><div><em>문제</em><p>강의를 실시간으로 번역하고 싶음</p></div><div><em>AI 도입</em><p>Whisper · NLLB-200 · Piper TTS를 기기 안에서 실행, 강의 자료는 Qwen3-VL · Surya OCR</p></div><div><em>결과</em><p>GPU · 서버 없이 음성 인식 → 번역 → 음성 합성</p></div></div></article></div><div class="xs-sec xs-ai"><h3 class="sub-h">AI 활용 <small>업무를 AI 에이전트 · 자동화로 바꾼 경험</small></h3>
     <div class="ai-list">
       <article class="ai-item as">
-        <div class="as-visual as-agents" aria-label="살피 AI 에이전트 구조">
-          <div class="ag-q">사장님 질문</div>
-          <div class="ag-arrow"></div>
-          <div class="ag-main"><b>안내 에이전트</b><span>도구를 골라 부르고 말투만 입힘</span></div>
-          <div class="ag-subs"><span>시세</span><span>원가 · 마진</span><span>구매</span></div>
-          <div class="ag-side"><span><b>영수증 OCR</b>사진 → 품목 · 금액</span><span><b>예측 검증</b>기록 → 7일 뒤 채점</span></div>
+        <div class="as-visual as-agents" aria-label="살피 · 숨길 AI 에이전트 구조">
+          <div class="agx">
+            <div class="agx-col">
+              <div class="agx-h">살피 <small>안내가 담당에게 나눔</small></div>
+              <div class="agx-q">사장님 질문</div>
+              <div class="agx-line"></div>
+              <div class="agx-main"><b>안내</b><span>질문 보고 담당 고르기</span></div>
+              <div class="agx-fork"></div>
+              <div class="agx-subs"><span><b>시세</b>언제 살까</span><span><b>원가 · 마진</b>얼마 남나</span><span><b>내일 준비</b>얼마나 준비</span></div>
+              <div class="agx-note">담당마다 도구 5~9개 · 숫자는 도구가 계산</div>
+            </div>
+            <div class="agx-col">
+              <div class="agx-h">숨길 <small>총괄 없이 코드가 정해진 때 부름</small></div>
+              <ul class="agx-runs">
+                <li><em>1시간마다</em><b>악취 예측</b></li>
+                <li><em>예보가 바뀔 때</em><b>생활 코치</b></li>
+                <li><em>새 제보</em><b>제보 확인</b></li>
+                <li><em>매주 월 · 버튼</em><b>리포트</b></li>
+                <li><em>매시 7분</em><b>예측 검증</b></li>
+              </ul>
+            </div>
+          </div>
         </div>
         <div class="as-text">
-          <div class="as-top"><h3><span class="as-no">01</span>AI 에이전트 분리, 예측부터 검증까지</h3><span class="ai-proj-tag">살피</span></div>
+          <div class="as-top"><h3><span class="as-no">01</span>AI 에이전트 분리, 예측부터 검증까지</h3><span class="ai-proj-tag">살피 · 숨길</span></div>
           <ul class="as-points">
-            <li>숫자는 <b>담당 도구만</b> 계산, 안내 에이전트는 말투만</li>
-            <li>영수증은 AI가 읽고 <b>사장님 확인 후</b> 저장</li>
-            <li>예측은 매일 기록 → <b>7일 뒤 자동 채점</b></li>
+            <li>살피: 안내 에이전트가 질문을 <b>담당 3개</b>에 나눔</li>
+            <li>숨길: 총괄 없이 <b>정해진 때 코드가</b> 에이전트 5개를 부름</li>
+            <li>둘 다 숫자는 도구가 계산, 답 속 숫자는 <b>코드가 다시 검사</b></li>
           </ul>
         </div>
       </article>

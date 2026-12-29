@@ -1438,16 +1438,28 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 
 /* 01 에이전트 구조 */
 .as-agents { align-items:center; gap:0; }
-.ag-q { padding:6px 14px; border-radius:999px; background:rgba(255,255,255,.85); font-size:12.5px; font-weight:900; color:#475467; box-shadow:0 4px 12px rgba(58,76,160,.1); }
-.ag-arrow { width:2px; height:14px; background:#b9b0ff; }
-.ag-main { padding:10px 22px; border-radius:16px; background:linear-gradient(135deg,#6b5cff,#8b7dff); color:#fff; text-align:center; box-shadow:0 12px 24px rgba(107,92,255,.3); }
-.ag-main b { display:block; font-size:15.5px; font-weight:950; }
-.ag-main span { display:block; font-size:11.5px; font-weight:700; opacity:.85; }
-.ag-subs { display:flex; gap:8px; margin-top:12px; }
-.ag-subs span { padding:6px 12px; border-radius:10px; background:rgba(255,255,255,.88); border:1px solid #d9d3ff; font-size:12.5px; font-weight:900; color:#4b3fd6; }
-.ag-side { display:flex; gap:10px; margin-top:14px; padding-top:12px; border-top:1px dashed #c9c2ff; }
-.ag-side span { padding:7px 12px; border-radius:12px; background:rgba(226,245,234,.9); border:1px solid rgba(23,161,104,.3); font-size:11.5px; font-weight:700; color:#475467; text-align:center; }
-.ag-side b { display:block; font-size:12.5px; font-weight:950; color:#128553; }
+.agx { display:grid; grid-template-columns:1fr 1fr; gap:22px; width:100%; }
+.agx-col { display:flex; flex-direction:column; align-items:center; min-width:0; }
+.agx-col + .agx-col { border-left:1px dashed #c9c2ff; padding-left:22px; }
+.agx-h { align-self:stretch; margin-bottom:12px; font-size:15px; font-weight:950; color:#101522; }
+.agx-h small { display:block; margin-top:2px; font-size:12px; font-weight:700; color:#667085; }
+.agx-q { padding:6px 14px; border-radius:999px; background:rgba(255,255,255,.9); font-size:12.5px; font-weight:900; color:#475467; box-shadow:0 4px 12px rgba(58,76,160,.1); }
+.agx-line { width:2px; height:12px; background:#b9b0ff; }
+.agx-main { padding:8px 22px; border-radius:14px; background:linear-gradient(135deg,#6b5cff,#8b7dff); color:#fff; text-align:center; box-shadow:0 10px 22px rgba(107,92,255,.3); }
+.agx-main b { display:block; font-size:15px; font-weight:950; }
+.agx-main span { display:block; font-size:11.5px; font-weight:700; opacity:.88; }
+.agx-fork { width:66%; height:12px; border:2px solid #b9b0ff; border-bottom:0; border-radius:8px 8px 0 0; margin-top:12px; position:relative; }
+.agx-fork::before { content:""; position:absolute; left:50%; top:-14px; width:2px; height:12px; background:#b9b0ff; }
+.agx-subs { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; width:100%; }
+.agx-subs span { padding:6px 4px; border-radius:10px; background:rgba(255,255,255,.92); border:1px solid #d9d3ff; text-align:center; font-size:11.5px; font-weight:700; color:#667085; }
+.agx-subs b { display:block; font-size:13px; font-weight:950; color:#4b3fd6; word-break:keep-all; }
+.agx-note { margin-top:10px; font-size:11.5px; font-weight:700; color:#128553; text-align:center; }
+.agx-runs { list-style:none; margin:0; padding:0; width:100%; display:grid; gap:6px; }
+.agx-runs li { display:grid; grid-template-columns:96px 1fr; align-items:center; gap:8px; }
+.agx-runs em { font-style:normal; font-size:11.5px; font-weight:800; color:#667085; text-align:right; }
+.agx-runs em::after { content:" →"; color:#b9b0ff; }
+.agx-runs b { padding:5px 12px; border-radius:10px; background:rgba(255,255,255,.92); border:1px solid #d9d3ff; font-size:13px; font-weight:950; color:#4b3fd6; }
+@media (max-width:720px) { .agx { grid-template-columns:1fr; } .agx-col + .agx-col { border-left:0; padding-left:0; border-top:1px dashed #c9c2ff; padding-top:16px; } }
 
 /* 02 온디바이스 흐름 */
 .as-pipe { gap:12px; }
@@ -1490,7 +1502,6 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 @media (max-width:720px) {
   .as-visual { height:auto; min-height:220px; padding:18px 14px; }
   .pp-step b { font-size:13px; } .pp-step em { font-size:10px; }
-  .ag-side { flex-direction:column; gap:6px; }
   .as-tiles { gap:8px; } .tl { padding:16px 6px; }
 }
 
