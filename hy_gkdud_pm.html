@@ -1579,6 +1579,11 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 .xs-case-h b { font-size:22px; letter-spacing:-.04em; color:#101522; }
 .xs-case-h span { font-size:15px; font-weight:700; color:#667085; }
 .xs-badge { margin-left:auto; padding:5px 12px; border-radius:999px; font-style:normal; font-size:13.5px; font-weight:900; }
+.xs-badge { padding:7px 16px; font-size:17px; }
+.xs-tech-row { display:flex; align-items:center; gap:16px; margin-top:14px; padding-top:12px; border-top:1px dashed #e4eaf6; }
+.xs-tech-row .xs-tech { flex:1; margin:0; padding:0; border:0; }
+.xs-tech-row .xs-go { flex:none; margin-top:0; }
+@media (max-width:720px) { .xs-tech-row { flex-direction:column; align-items:flex-start; } }
 .xs-badge.full { background:#efedff; color:#5b43e0; }
 .xs-badge.fe { background:#e7f7f0; color:#128553; }
 .xs-badge.be { background:#fff1e8; color:#c2561f; }
