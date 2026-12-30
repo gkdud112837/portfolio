@@ -1280,6 +1280,7 @@ details.more > summary em { font-style:normal; font-size:13.5px; font-weight:700
 .as-top h3 .as-no { margin-right:0; flex:none; }
 .as-learn { grid-template-columns:max-content minmax(0,1fr) !important; }
 .as-learn .as-points li { white-space:nowrap; }
+.as-learn .agx-runs b,.as-learn .agx-runs em,.as-learn .agx-h small{ white-space:nowrap; }
 .as-learn .as-text { padding:28px 32px !important; }
 .as-learn .as-top { flex-direction:column; align-items:flex-start; gap:8px; }
 .as-learn .as-points li { font-size:15.5px !important; }
@@ -1683,6 +1684,7 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 .desk-panel .ft-box b{font-size:18px}
 .desk-panel .agx-runs li{grid-template-columns:140px 1fr}
 .desk-panel .agx{gap:18px}.desk-panel .agx-col + .agx-col{padding-left:18px}
+.desk-panel .as-learn .agx{gap:12px}.desk-panel .as-learn .agx-col + .agx-col{padding-left:12px}.desk-panel .as-learn .as-agents{padding:22px 24px 22px 16px}.desk-panel .as-learn:has(.as-agents) .as-text{padding-right:12px !important}
 #desk-ai .agp-row{grid-template-columns:330px 1fr 26px 1fr}
 #desk-ai .agp-sub .agp-row{grid-template-columns:304px 1fr 26px 1fr}
 .desk-panel .agp-node::before{display:none}
@@ -2447,61 +2449,7 @@ a.role-node { display:block; text-decoration:none; }
           </ul>
         </div>
       </article>
-</article></div><div class="xs-sec xs-ai"><h3 class="sub-h">AI 활용 <small>업무를 AI 에이전트 · 자동화로 바꾼 경험</small></h3>
-    <div class="ai-list">
-      <article class="ai-item as">
-        <div class="as-visual as-agents" aria-label="살피 · 숨길 AI 에이전트 구조">
-          <div class="agx">
-            <div class="agx-col">
-              <div class="agx-h">살피 <small>학습 · 영수증은 따로, 질문은 안내가 나눔</small></div>
-              <ul class="agx-runs agx-runs--top"><li><em>매일 새벽</em><b class="is-key">시세 학습</b></li><li><em>영수증 사진</em><b>영수증 읽기</b></li></ul>
-              <div class="agx-q">사장님 질문</div>
-              <div class="agx-line"></div>
-              <div class="agx-main"><b>안내</b><span>질문 보고 담당 고르기</span></div>
-              <div class="agx-fork"></div>
-              <div class="agx-subs"><span><b>시세</b>언제 살까</span><span><b>원가 · 마진</b>얼마 남나</span><span><b>재고</b>얼마나 준비</span></div>
-              <div class="agx-note">담당마다 도구 5~9개 · 숫자는 도구가 계산</div>
-            </div>
-            <div class="agx-col">
-              <div class="agx-h">숨길 <small>총괄 없이 코드가 정해진 때 부름</small></div>
-              <ul class="agx-runs">
-                <li><em>1시간마다</em><b class="is-key">악취 예측 학습</b></li>
-                <li><em>예보가 바뀔 때</em><b>생활 코치</b></li>
-                <li><em>새 제보</em><b>제보 확인</b></li>
-                <li><em>매주 월 · 버튼</em><b>리포트</b></li>
-                <li><em>매시 7분</em><b>예측 검증</b></li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <div class="as-text">
-          <div class="as-top"><h3>AI 에이전트 분리, 예측부터 검증까지</h3><span class="ai-proj-tag">살피 · 숨길</span></div>
-          <ul class="as-points">
-            <li>살피: <b>시세 학습</b>이 매일 다시 학습 · 7일 뒤 실전 채점까지 기록</li>
-            <li>살피: 질문은 안내 에이전트가 <b>담당 3개</b>에 나눔</li>
-            <li>숨길: <b>악취 예측 학습</b> 등 에이전트 5개를 총괄 없이 <b>정해진 때 코드가</b> 부름</li>
-            <li>둘 다 숫자는 도구가 계산, 답 속 숫자는 <b>코드가 다시 검사</b></li>
-          </ul>
-        </div>
-      </article>
-      <article class="ai-item as">
-        <div class="as-visual as-tiles" aria-label="AI 프롬프팅 활용 분야">
-          <div class="tl"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.9 1.4-2-.5-1.3.4-2.5 1.8-2.5H18a3 3 0 0 0 3-3A9 9 0 0 0 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></svg></i><b>디자인</b><span>컨셉 · 캐릭터 · 배너</span></div>
-          <div class="tl"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></i><b>문서</b><span>기획서 · 발표 자료</span></div>
-          <div class="tl"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="8" width="10" height="12" rx="5"/><path d="M9 8a3 3 0 0 1 6 0M12 12v8M3 13h4M17 13h4M4 7l3 2M20 7l-3 2M4 19l3-2M20 19l-3-2"/></svg></i><b>디버깅</b><span>에러 로그 · 리팩터링</span></div>
-        </div>
-        <div class="as-text">
-          <div class="as-top"><h3>디버깅 · 문서 · 디자인까지 AI 프롬프팅</h3></div>
-          <ul class="as-points">
-            <li>캐릭터 · 배너 이미지를 생성해 <b>프로젝트 디자인</b>에 직접 사용</li>
-            <li>기획서 · 발표 자료의 <b>초안과 구조</b> 정리</li>
-            <li>에러 로그 분석으로 <b>디버깅 시간</b> 단축</li>
-          </ul>
-        </div>
-      </article>
-    </div>
-
-    <h3 class="sub-h">AI 학습 <small>모델을 직접 학습시키고, 시험을 통과할 때만 교체</small></h3>
+</article></div><div class="xs-sec xs-ai"><h3 class="sub-h">AI 학습 <small>모델을 직접 학습시키고, 시험을 통과할 때만 교체</small></h3>
     <div class="ai-list" data-reveal>
       <article class="ai-item as as-learn">
         <div class="as-text">
@@ -2569,6 +2517,60 @@ a.role-node { display:block; text-decoration:none; }
             <li>SSAFY AI 챌린지: 파인튜닝 · 하이퍼파라미터 튜닝으로 <b>60점 → 83점</b></li>
             <li>SSAFY AI 챌린지: PEFT로 <b>적은 GPU 메모리</b>에서 학습, Pandas 전처리 → LLM API 자동화</li>
             <li>번역의 민족: Whisper를 <b>int8 양자화</b>해 VRAM 6GB 노트북 GPU에서 실시간 음성 인식</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+    <h3 class="sub-h">AI 활용 <small>업무를 AI 에이전트 · 자동화로 바꾼 경험</small></h3>
+    <div class="ai-list">
+      <article class="ai-item as as-learn">
+        <div class="as-visual as-agents" aria-label="살피 · 숨길 AI 에이전트 구조">
+          <div class="agx">
+            <div class="agx-col">
+              <div class="agx-h">살피 <small>학습 · 영수증은 따로, 질문은 안내가 나눔</small></div>
+              <ul class="agx-runs agx-runs--top"><li><em>매일 새벽</em><b class="is-key">시세 학습</b></li><li><em>영수증 사진</em><b>영수증 읽기</b></li></ul>
+              <div class="agx-q">사장님 질문</div>
+              <div class="agx-line"></div>
+              <div class="agx-main"><b>안내</b><span>질문 보고 담당 고르기</span></div>
+              <div class="agx-fork"></div>
+              <div class="agx-subs"><span><b>시세</b>언제 살까</span><span><b>원가 · 마진</b>얼마 남나</span><span><b>재고</b>얼마나 준비</span></div>
+              <div class="agx-note">담당마다 도구 5~9개 · 숫자는 도구가 계산</div>
+            </div>
+            <div class="agx-col">
+              <div class="agx-h">숨길 <small>총괄 없이 코드가 정해진 때 부름</small></div>
+              <ul class="agx-runs">
+                <li><em>1시간마다</em><b class="is-key">악취 예측 학습</b></li>
+                <li><em>예보가 바뀔 때</em><b>생활 코치</b></li>
+                <li><em>새 제보</em><b>제보 확인</b></li>
+                <li><em>매주 월 · 버튼</em><b>리포트</b></li>
+                <li><em>매시 7분</em><b>예측 검증</b></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="as-text">
+          <div class="as-top"><h3>AI 에이전트 분리, 예측부터 검증까지</h3><span class="ai-proj-tag">살피 · 숨길</span></div>
+          <ul class="as-points">
+            <li>살피: <b>시세 학습</b>이 매일 다시 학습 · 7일 뒤 실전 채점까지 기록</li>
+            <li>살피: 질문은 안내 에이전트가 <b>담당 3개</b>에 나눔</li>
+            <li>숨길: <b>악취 예측 학습</b> 등 에이전트 5개를 총괄 없이 <b>정해진 때 코드가</b> 부름</li>
+            <li>둘 다 숫자는 도구가 계산, 답 속 숫자는 <b>코드가 다시 검사</b></li>
+          </ul>
+        </div>
+      </article>
+      <article class="ai-item as as-learn">
+        <div class="as-visual as-tiles" aria-label="AI 프롬프팅 활용 분야">
+          <div class="tl"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.9 1.4-2-.5-1.3.4-2.5 1.8-2.5H18a3 3 0 0 0 3-3A9 9 0 0 0 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></svg></i><b>디자인</b><span>컨셉 · 캐릭터 · 배너</span></div>
+          <div class="tl"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></i><b>문서</b><span>기획서 · 발표 자료</span></div>
+          <div class="tl"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="8" width="10" height="12" rx="5"/><path d="M9 8a3 3 0 0 1 6 0M12 12v8M3 13h4M17 13h4M4 7l3 2M20 7l-3 2M4 19l3-2M20 19l-3-2"/></svg></i><b>디버깅</b><span>에러 로그 · 리팩터링</span></div>
+        </div>
+        <div class="as-text">
+          <div class="as-top"><h3>디버깅 · 문서 · 디자인까지 AI 프롬프팅</h3></div>
+          <ul class="as-points">
+            <li>캐릭터 · 배너 이미지를 생성해 <b>프로젝트 디자인</b>에 직접 사용</li>
+            <li>기획서 · 발표 자료의 <b>초안과 구조</b> 정리</li>
+            <li>에러 로그 분석으로 <b>디버깅 시간</b> 단축</li>
           </ul>
         </div>
       </article>
