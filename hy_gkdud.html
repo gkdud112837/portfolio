@@ -1479,6 +1479,10 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 .pp-step--sm b { font-size:13px; }
 .pp-badges { display:flex; justify-content:center; gap:8px; }
 .pp-badges span { padding:5px 12px; border-radius:999px; background:#101522; color:#fff; font-size:12px; font-weight:900; }
+.as-pipe .pp-badges{gap:12px}
+.as-pipe .pp-badges span{display:inline-flex;align-items:center;gap:9px;padding:7px 14px 7px 7px;background:#fff;color:#101522;border:1px solid #e4e0ff;box-shadow:0 4px 12px rgba(91,67,224,.12)}
+.as-pipe .pp-badges i{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#9d8cff,#5b43e0);color:#fff;box-shadow:inset 0 -2px 0 rgba(0,0,0,.15)}
+.as-pipe .pp-badges svg{width:20px;height:20px}
 
 /* 03 점수 막대 */
 .as-score { align-items:center; }
@@ -2421,7 +2425,7 @@ a.role-node { display:block; text-decoration:none; }
 <div class="pf-c"><div class="pf-n pf-in"><b>악취 센서 값</b><span>1시간마다 · 정답</span></div></div><div class="pf-c"><i class="pf-a" aria-hidden="true">→</i></div><div class="pf-c"><div class="pf-n pf-calc"><b>지난 예보 채점</b><span>적중률 · 헛경보 · AUC</span></div></div><div class="pf-c"><i class="pf-a" aria-hidden="true">→</i></div><div class="pf-c"><div class="pf-n pf-ai"><b>⑤ 예측 검증 에이전트</b><span>“예보가 맞았을까” · 지난 7일 등급 · 요약 · 어디서 틀렸는지 주장</span><em class="agp-model">코드 채점 + Groq gpt-oss-120b</em></div></div><div class="pf-c"><i class="pf-a" aria-hidden="true">→</i></div><div class="pf-c"><div class="pf-n pf-calc"><b>검증의 검증</b><span>AI 등급 · 주장 다시 계산</span></div></div><div class="pf-c"><i class="pf-a" aria-hidden="true">→</i></div><div class="pf-c"><div class="pf-n pf-start"><b>검증 결과 저장</b><span>관리자 화면 평가</span></div></div>
 </div></div>
 
-</div></article></div><div class="xs-sec"><h3 class="xs-h">온디바이스 AI</h3><article class="xs-case"><div class="xs-case-h"><b>번역의 민족</b><span>AI 기반 실시간 강의 번역</span></div><div class="xs-flow xs-flow--bm"><div><em>문제</em><ul class="as-points"><li>외국인 유학생이 수업을 알아듣지 못해 <b>진도를 따라오지 못함</b></li><li>강의를 매번 따로 번역해 올리면 <b>진도가 늦어짐</b></li></ul></div><div><em>AI 도입</em><div class="bm-tbl"><span class="bm-th">실행</span><span class="bm-th">입력</span><span class="bm-th">모델</span><span class="bm-th">화면</span><span class="bm-run">강의자<br>노트북 1대<small>VRAM 6GB<br>GPU</small></span><span class="bm-in">강의자료</span><span class="bm-ms"><span class="bm-m"><b>OCR</b>Qwen3-VL · Surya</span><span class="bm-m"><b>MT</b>NLLB-200</span></span><span class="bm-out">슬라이드 위 번역 · 원본/번역 토글</span><span class="bm-in">강의자 음성</span><span class="bm-ms"><span class="bm-m"><b>ASR</b>Whisper int8</span><span class="bm-m"><b>MT</b>NLLB-200 · 용어 사전</span></span><span class="bm-out">수강자 실시간 자막</span><span class="bm-run bm-run--one">수강자 노트북</span><span class="bm-in">번역 자막</span><span class="bm-ms"><span class="bm-m"><b>TTS</b>Piper · <em class="bm-where">수강자 브라우저에서 실행(웹 어셈블리)</em></span></span><span class="bm-out">번역 음성</span></div></div><div><em>결과</em><ul class="as-points bm-res"><li>수강자는 강의를 들으면서 <b>번역 자료 · 자막 · 음성</b>을 바로 받음, 따로 번역해 올릴 필요 없음</li><li>AI 파이프라인 지연 <b>4.8초 → 2초 이하</b>, 기업 요구 충족</li><li>고사양 장비 · 클라우드 없이 <b>강의자 노트북 1대</b>로 동작, 외부 API 비용 없음 · LAN으로 강의실 단위 도입</li><li>화면 공유 지연 <b>300~500ms → 50ms 이하</b>, 자막 · 슬라이드가 어긋나지 않음</li></ul></div></div>
+</div></article></div><div class="xs-sec"><h3 class="xs-h">온디바이스 AI</h3><article class="xs-case"><div class="xs-case-h"><b>번역의 민족</b><span>AI 기반 실시간 강의 번역</span></div><div class="xs-flow xs-flow--bm"><div><em>문제</em><ul class="as-points"><li>외국인 유학생이 수업을 알아듣지 못해 <b>진도를 따라오지 못함</b></li><li>강의를 매번 따로 번역해 올리면 <b>진도가 늦어짐</b></li></ul></div><div><em>AI 도입</em><div class="bm-tbl"><span class="bm-th">실행</span><span class="bm-th">입력</span><span class="bm-th">모델</span><span class="bm-th">화면</span><span class="bm-run">강의자<br>노트북 1대<small>VRAM 6GB<br>GPU</small></span><span class="bm-in">강의자료</span><span class="bm-ms"><span class="bm-m"><b>OCR</b>Qwen3-VL · Surya</span><span class="bm-m"><b>MT</b>NLLB-200</span></span><span class="bm-out">슬라이드 위 번역 · 원본/번역 토글</span><span class="bm-in">강의자 음성</span><span class="bm-ms"><span class="bm-m"><b>ASR</b>Whisper int8</span><span class="bm-m"><b>MT</b>NLLB-200 · 용어 사전</span></span><span class="bm-out">수강자 실시간 자막</span><span class="bm-run bm-run--one">수강자 노트북</span><span class="bm-in">번역 자막</span><span class="bm-ms"><span class="bm-m"><b>TTS</b>Piper · <em class="bm-where">수강자 브라우저에서 실행(웹 어셈블리)</em></span></span><span class="bm-out">번역 음성</span></div></div><div><em>결과</em><ul class="as-points bm-res"><li>강의가 <b>번역 자료 · 자막 · 음성</b>으로 <br>실시간 번역됨.</li><li>AI 파이프라인 지연 <b>4.8초 → 2초 이하</b>, 기업 요구 충족</li><li>고사양 장비 · 클라우드 없이 <b>강의자 노트북 1대</b>로 동작, 외부 API 비용 없음 · LAN으로 강의실 단위 도입</li><li>화면 공유 지연 <b>300~500ms → 50ms 이하</b>, 자막 · 슬라이드가 어긋나지 않음</li></ul></div></div>
       <article class="ai-item as">
         <div class="as-visual as-pipe" aria-label="온디바이스 번역 흐름">
           <div class="pp-row">
@@ -2430,15 +2434,15 @@ a.role-node { display:block; text-decoration:none; }
             <div class="pp-step"><small>음성 합성</small><b>Piper TTS</b><em>WASM</em></div>
           </div>
           <div class="pp-row pp-row--sub"><div class="pp-step pp-step--sm"><small>자료 인식</small><b>Qwen3-VL + Surya OCR</b></div></div>
-          <div class="pp-badges"><span>노트북 1대</span><span>클라우드 없이</span><span>2초 이하</span></div>
+          <div class="pp-badges"><span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg></i>노트북 1대</span><span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.1 9.5 4.3 4.3 0 0 0 7 18z"/><path d="M4 4l16 16"/></svg></i>클라우드 없이</span><span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M10 2.5h4"/></svg></i>2초 이하</span></div>
         </div>
         <div class="as-text">
           <div class="as-top"><h3>온디바이스 AI로 강의 실시간 번역</h3></div>
           <ul class="as-points">
-            <li>32코어 · 128GB 고사양 장비 전제 → 강의장에 있을 법한 <b>VRAM 6GB GPU 노트북 1대</b>로 온디바이스 구현</li>
-            <li>여러 발화를 동시에 처리해 GPU 경합 → 모델 호출 직전 락으로 한 번에 하나씩: <b>4.8초 → 3.4초</b></li>
+            <li>강의장에 있을 법한 <b>VRAM 6GB GPU 노트북 1대</b>로 온디바이스 구현</li>
+            <li>여러 발화를 동시에 처리해 GPU 경합되는 문제<br>: 모델 호출 직전 락으로 한 번에 하나씩: <b>4.8초 → 3.4초</b></li>
             <li>전문 용어 사전으로 <b>강의 용어 오역</b> 줄임</li>
-            <li>웹 어셈블리로 TTS를 수강자 브라우저에서 실행, 자막만 바로 보냄: 데이터 <b>8,000배</b> 감소, 기업 요구 <b>2초 이하</b> 충족</li>
+            <li>웹 어셈블리로 TTS를 수강자 브라우저에서 실행<br>: 데이터 <b>8,000배</b> 감소, 기업 요구 <b>2초 이하</b> 충족</li>
             <li>TTS 시점에 맞춰 <b>화면 · 음성 싱크</b>를 맞춤</li>
           </ul>
         </div>
