@@ -2197,6 +2197,8 @@ a.role-node { display:block; text-decoration:none; }
 .proj-meta-list>.proj-meta-item{display:grid;grid-template-columns:subgrid;grid-column:1/-1}
 .proj-meta-item .mk{min-width:0}
 .proj-meta-item .impl-list{padding-left:0 !important}
+.pj-link{color:inherit;font:inherit;text-decoration:none;cursor:pointer}
+.pj-link:hover{text-decoration:underline;text-underline-offset:3px}
 /* 프로필 카드: 글씨 키우고 회색 대신 진하게 */
 #strength .profile .contact-item,#strength .profile .contact-item a{font-size:16.5px;color:#101522}
 #strength .stack-icon i{font-size:12.5px;color:#344054}
@@ -2360,7 +2362,7 @@ a.role-node { display:block; text-decoration:none; }
           <div class="profile-info-item"><b>학력</b><ul class="pi-ul"><li><span class="nm">금오공과대학교 신소재공학부 졸업</span> <span class="dt">- 2019.03 ~ 2023.08</span></li></ul></div>
           </div>
           <div class="pi-cell">
-          <div class="profile-info-item"><b>교육 경험</b><ul class="pi-ul"><li><span class="nm"><button type="button" class="cert-link" data-cert="cert">삼성청년 SW·AI 아카데미, SSAFY 14기 · 수료</button> / 삼성 SW 역량 테스트 IM</span> <span class="dt">- 2025.07 ~ 2026.06 (1년)</span><ul class="pi-cur"><li><b>코딩 기초</b><span>Python 기초 알고리즘 교육, 삼성 SW 역량 테스트, Vue · Django · HTML · CSS 활용 미니 프로젝트 진행</span></li><li><b>팀 프로젝트 3건</b><span><em class="pj">싸브리타임</em> (Kotlin · 6주 · 배포 및 운영) · <em class="pj">오라카이</em> (Kotlin · 7주)<br><em class="pj">번역의 민족</em> (React · TypeScript · 8주 · 오니온AI 기업 연계)</span></li><li><b>AI 교육</b><span>SSAFY AI 챌린지 이미지 분류 모델 파인튜닝 (PEFT · Colab GPU, 정확도 60 → 83점)<br>Pandas 전처리 → LLM API 자동화 · 실전 서비스 연동</span></li></ul></li><li><span class="nm">CJ 올리브네트웍스 AX 부트캠프 LLM 아카데미 1기 · 수료</span> <span class="dt">- 2026.10 ~ 2027.01 (3개월)</span><ul class="pi-cur"><li><b>Local (7일)</b><span>로컬 리서치 · 콘텐츠 아카이빙 · 페르소나 · 스토리보드</span></li><li><b>Lifestyle (10일)</b><span>산업 밸류체인 · 페인포인트 · AX 비즈니스 모델 · 서비스 시나리오 · 시장 검증</span></li><li><b>Modeling (12일)</b><span>컨텍스트 엔지니어링 · 멀티모달 · 에이전틱 코딩 · AI 데이터 분석 · AI 에이전트 자동화</span></li><li><b>팀 프로젝트 3건</b><span><em class="pj">살피</em> (Python · FastAPI · 5주) · <em class="pj">숨길</em> (Python · FastAPI · 2주), AX 해커톤</span></li></ul></li></ul></div>
+          <div class="profile-info-item"><b>교육 경험</b><ul class="pi-ul"><li><span class="nm"><button type="button" class="cert-link" data-cert="cert">삼성청년 SW·AI 아카데미, SSAFY 14기 · 수료</button> / 삼성 SW 역량 테스트 IM</span> <span class="dt">- 2025.07 ~ 2026.06 (1년)</span><ul class="pi-cur"><li><b>코딩 기초</b><span>Python 기초 알고리즘 교육, 삼성 SW 역량 테스트<br>Vue · Django · HTML · CSS 활용 미니 프로젝트 진행</span></li><li><b>팀 프로젝트 3건</b><span><em class="pj">싸브리타임</em> (Kotlin · 6주 · 배포 및 운영) · <em class="pj">오라카이</em> (Kotlin · 7주)<br><em class="pj">번역의 민족</em> (React · TypeScript · 8주 · 오니온AI 기업 연계)</span></li><li><b>AI 교육</b><span>SSAFY AI 챌린지 이미지 분류 모델 파인튜닝 (PEFT · Colab GPU, 정확도 60 → 83점)<br>Pandas 전처리 → LLM API 자동화 · 실전 서비스 연동</span></li></ul></li><li><span class="nm">CJ 올리브네트웍스 AX 부트캠프 LLM 아카데미 1기 · 수료</span> <span class="dt">- 2026.10 ~ 2027.01 (3개월)</span><ul class="pi-cur"><li><b>Local (7일)</b><span>로컬 리서치 · 콘텐츠 아카이빙 · 페르소나 · 스토리보드</span></li><li><b>Lifestyle (10일)</b><span>산업 밸류체인 · 페인포인트 · AX 비즈니스 모델 · 서비스 시나리오 · 시장 검증</span></li><li><b>Modeling (12일)</b><span>컨텍스트 엔지니어링 · 멀티모달 · 에이전틱 코딩 · AI 데이터 분석 · AI 에이전트 자동화</span></li><li><b>팀 프로젝트 3건</b><span><em class="pj">살피</em> (Python · FastAPI · 5주) · <em class="pj">숨길</em> (Python · FastAPI · 2주), AX 해커톤</span></li></ul></li></ul></div>
           </div>
           <div class="pi-cell">
           <div class="profile-info-item"><b>자격 및 경력</b><p class="pi-sub">자격증</p><ul class="pi-ul"><li><span class="nm">정보처리기사 필기 합격</span> <span class="dt">- 2026.09</span></li></ul><p class="pi-sub">사회 경험</p><ul class="pi-ul"><li><span class="nm">개인 카페</span> <span class="dt">- 1년 8개월</span></li><li><span class="nm">프랜차이즈 카페 1</span> <span class="dt">- 11개월</span></li><li><span class="nm">프랜차이즈 카페 2</span> <span class="dt">- 1년</span></li></ul></div>
@@ -2414,7 +2416,7 @@ a.role-node { display:block; text-decoration:none; }
             <div class="rt-foot">지연 50ms 이하</div>
           </div>
         </div>
-        <div class="sl-text"><h3><span class="sl-no">02</span>원인을 찾을 때까지 파고듦</h3><p>번역의 민족: 강의 화면 공유가 300~500ms 늦고 자주 멈춤<br>화질을 낮춰도 글씨만 깨져 다시 보니, JPEG 반복 전송과 Canvas 통째 다시 그리기가 원인<br>WebRTC 전송 + Canvas 3개 레이어로 바꿔 지연 50ms 이하</p></div>
+        <div class="sl-text"><h3><span class="sl-no">02</span>원인을 찾기 위해 구조까지 파고듦</h3><p>번역의 민족: 강의 화면 공유가 300~500ms 늦고 자주 멈춤<br>화질을 낮춰도 글씨만 깨져 다시 보니, JPEG 반복 전송과 Canvas 통째 다시 그리기가 원인<br>WebRTC 전송 + Canvas 3개 레이어로 바꿔 지연 50ms 이하</p></div>
       </article>
       <article class="role-card sl" id="rf-3">
         <div class="sl-visual sl-chart">
@@ -3537,6 +3539,28 @@ document.querySelectorAll('img[data-src-from]').forEach((img) => {
     const pr = hash && document.querySelector(hash);
     if (pr && pr.classList.contains('project')) { openAnimated(pr); setTimeout(() => pr.scrollIntoView({ block: 'start', behavior: 'smooth' }), 60); }
   }
+  /* 페이지 곳곳의 프로젝트 이름을 그 프로젝트 카드로 가는 링크로 바꾼다 (자기 카드 안 · 버튼 · 링크 안은 그대로) */
+  const PJ = { '번역의 민족': 'bunmin', '오라카이': 'oracaree', '살피': 'salpi', '숨길': 'soomgil', '싸브리타임': 'ssabree', '황금어장': 'goldfish' };
+  const PJ_RE = new RegExp('(?<![가-힣])(' + Object.keys(PJ).join('|') + ')', 'g');
+  const SKIP = 'a,button,script,style,svg,iframe,textarea,title,.fab,.cert-modal';
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const hits = [];
+  for (let n; (n = walker.nextNode());) if (PJ_RE.test(n.data) && !n.parentElement.closest(SKIP)) hits.push(n);
+  hits.forEach((n) => {
+    const own = n.parentElement.closest('.project')?.id;
+    const frag = document.createDocumentFragment();
+    let last = 0;
+    n.data.replace(PJ_RE, (m, name, i) => {
+      if ('project-' + PJ[name] === own) return m;
+      frag.append(n.data.slice(last, i));
+      const a = document.createElement('a');
+      a.className = 'pj-link'; a.href = '#project-' + PJ[name]; a.textContent = name;
+      frag.append(a);
+      last = i + name.length;
+      return m;
+    });
+    if (last) { frag.append(n.data.slice(last)); n.replaceWith(frag); }
+  });
   document.querySelectorAll('a[href^="#project-"]').forEach((a) => a.addEventListener('click', () => openFromHash(a.getAttribute('href'))));
   window.addEventListener('hashchange', () => openFromHash(location.hash));
   openFromHash(location.hash);
