@@ -3580,9 +3580,11 @@ document.querySelectorAll('img[data-src-from]').forEach((img) => {
     });
     if (last) { frag.append(n.data.slice(last)); n.replaceWith(frag); }
   });
-  document.querySelectorAll('a[href^="#project-"]').forEach((a) => a.addEventListener('click', () => openFromHash(a.getAttribute('href'))));
-  window.addEventListener('hashchange', () => openFromHash(location.hash));
-  openFromHash(location.hash);
+  /* 링크는 주소에 #을 남기지 않는다: 남으면 새로고침할 때마다 그 프로젝트가 다시 열림 */
+  document.querySelectorAll('a[href^="#project-"]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); openFromHash(a.getAttribute('href')); }));
+  window.addEventListener('hashchange', () => { if (/^#project-/.test(location.hash)) { openFromHash(location.hash); history.replaceState(null, '', location.pathname + location.search); } });
+  /* 공유 링크(#project-xxx)로 처음 들어왔을 때만 열고, 주소에서는 지움 */
+  if (/^#project-/.test(location.hash)) { openFromHash(location.hash); history.replaceState(null, '', location.pathname + location.search); }
 })();
 
 /* 인트로 마인드맵: 캐릭터에서 각 역할 카드로 곡선을 잇는다.
