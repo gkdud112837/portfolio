@@ -2384,7 +2384,7 @@ a.role-node { display:block; text-decoration:none; }
       </section>
       <section class="desk-panel" data-page="ai" id="desk-ai" aria-label="AI 경험" hidden>
     <div class="kicker">AI</div><h2>문제마다 맞는 AI를 골라 넣음</h2>
-    <div class="xs-stats"><div class="xs-stat"><b>41.5 → 26.2%</b><span>살피 정반대 예측</span></div><div class="xs-stat"><b>85.7%</b><span>숨길 1시간 뒤 냄새 적중</span></div><div class="xs-stat"><b>AI 에이전트 12개</b><span>살피 7개 · 숨길 5개</span></div><div class="xs-stat"><b>4.8 → 2초 이하</b><span>번역의 민족 · 노트북 1대로 실시간 번역</span></div></div><div class="xs-sec"><h3 class="xs-h">AI 에이전트</h3><article class="xs-case"><div class="xs-case-h"><b>살피</b><span>대구 외식업 메뉴 원가 관리</span></div><div class="pf">
+    <div class="xs-stats"><div class="xs-stat"><b>41.5 → 26.2%</b><span>살피 정반대 예측</span></div><div class="xs-stat"><b>85.7%</b><span>숨길 1시간 뒤 냄새 적중</span></div><div class="xs-stat"><b>AI 에이전트 11개</b><span>살피 6개 · 숨길 5개</span></div><div class="xs-stat"><b>4.8 → 2초 이하</b><span>번역의 민족 · 노트북 1대로 실시간 번역</span></div></div><div class="xs-sec"><h3 class="xs-h">AI 에이전트</h3><article class="xs-case"><div class="xs-case-h"><b>살피</b><span>대구 외식업 메뉴 원가 관리</span></div><div class="pf">
 <div class="pf-lane"><div class="pf-lane-t">학습 · 챗봇과 따로 돎</div>
 <div class="pf-row"><div class="pf-n pf-start"><b>매일 새벽 예약 실행</b></div><i class="pf-a" aria-hidden="true">→</i><div class="pf-n pf-ai pf-key pf-wide"><b>시세 학습 에이전트</b><span>미리 정한 기준을 넘을 때만 모델 교체</span><ol class="pf-steps"><li><b>1 다시 학습</b><span>부스팅 학습</span></li><li class=is-ai><b>2 실험 고르기</b><span>AI가 약점 진단</span></li><li><b>3 채점</b><span>계산</span></li><li><b>4 나을 때만 교체</b><span>미리 정한 기준</span></li><li><b>5 기록 · 실전 채점</b><span>매일 쌓음</span></li></ol><em class="agp-model">numpy 부스팅 + Gemini 3.8 Flash</em></div><i class="pf-a" aria-hidden="true">→</i><div class="pf-n pf-model" data-pf-from="price"><b>시세 예측 모델</b><span>그래디언트 부스팅 · 야채 15 · 과일 11품목</span></div></div>
 <div class="pf-row"><div class="pf-n pf-calc"><b>판매량 학습</b><span>가상 판매 기록으로 한 번 학습</span></div><i class="pf-a" aria-hidden="true">→</i><div class="pf-n pf-model" data-pf-from="demand"><b>판매량 예측 모델</b><span>그래디언트 부스팅 · 시연 가게 5메뉴</span></div></div>
@@ -2403,7 +2403,7 @@ a.role-node { display:block; text-decoration:none; }
 <div class="pf-c" style="grid-area:o"><div class="pf-n pf-ai"><b>영수증 읽기 에이전트</b><span>사진 촬영 → 품목 · 수량 · 금액 분석</span><em class="agp-model">Groq qwen3.8-27b 비전 → Gemini</em></div></div><div class="pf-c" style="grid-area:a5"><i class="pf-a" aria-hidden="true">→</i></div>
 <div class="pf-c" style="grid-area:h"><div class="pf-n pf-human"><b>사장님 확인</b><span>→ 원가 · 마진 · 재고 +</span></div></div>
 </div></div>
-<p class="pf-foot">숫자는 계산과 학습 모델이 만들고, AI는 무엇을 할지 판단하고 말로 풀어 줌 · Groq가 막히면 qwen3.8-27b → gpt-oss-20b → Gemini</p>
+
 </div></article><article class="xs-case"><div class="xs-case-h"><b>숨길</b><span>대구 서구 악취 예측</span></div><div class="pf">
 <div class="pf-lane"><div class="pf-lane-t">매일 학습</div>
 <div class="pf-row"><div class="pf-n pf-start"><b>매일 06:30</b></div><i class="pf-a" aria-hidden="true">→</i><div class="pf-n pf-in"><b>센서 · 바람 · 날씨</b><span>어제까지 자료 모으기</span></div><i class="pf-a" aria-hidden="true">→</i><div class="pf-n pf-calc pf-key"><b>악취 예측 모델 다시 학습</b><span>LightGBM</span></div><i class="pf-a" aria-hidden="true">→</i><div class="pf-n pf-model" data-pf-from="odor"><b>악취 예측 모델</b><span>다시 학습한 모델을 ① 에이전트가 사용</span></div></div></div>
@@ -2448,13 +2448,13 @@ a.role-node { display:block; text-decoration:none; }
         <div class="as-visual as-agents" aria-label="살피 · 숨길 AI 에이전트 구조">
           <div class="agx">
             <div class="agx-col">
-              <div class="agx-h">살피 <small>학습 · 검증 · 영수증은 따로, 질문은 안내가 나눔</small></div>
-              <ul class="agx-runs agx-runs--top"><li><em>매일 새벽</em><b class="is-key">시세 학습</b></li><li><em>매일 · 7일 뒤</em><b class="is-key">예측 검증</b></li><li><em>영수증 사진</em><b>영수증 읽기</b></li></ul>
+              <div class="agx-h">살피 <small>학습 · 영수증은 따로, 질문은 안내가 나눔</small></div>
+              <ul class="agx-runs agx-runs--top"><li><em>매일 새벽</em><b class="is-key">시세 학습</b></li><li><em>영수증 사진</em><b>영수증 읽기</b></li></ul>
               <div class="agx-q">사장님 질문</div>
               <div class="agx-line"></div>
               <div class="agx-main"><b>안내</b><span>질문 보고 담당 고르기</span></div>
               <div class="agx-fork"></div>
-              <div class="agx-subs"><span><b>시세</b>언제 살까</span><span><b>원가 · 마진</b>얼마 남나</span><span><b>내일 준비</b>얼마나 준비</span></div>
+              <div class="agx-subs"><span><b>시세</b>언제 살까</span><span><b>원가 · 마진</b>얼마 남나</span><span><b>재고</b>얼마나 준비</span></div>
               <div class="agx-note">담당마다 도구 5~9개 · 숫자는 도구가 계산</div>
             </div>
             <div class="agx-col">
@@ -2472,7 +2472,7 @@ a.role-node { display:block; text-decoration:none; }
         <div class="as-text">
           <div class="as-top"><h3>AI 에이전트 분리, 예측부터 검증까지</h3><span class="ai-proj-tag">살피 · 숨길</span></div>
           <ul class="as-points">
-            <li>살피: <b>시세 학습</b>이 매일 다시 학습, <b>예측 검증</b>이 7일 뒤 채점</li>
+            <li>살피: <b>시세 학습</b>이 매일 다시 학습 · 7일 뒤 실전 채점까지 기록</li>
             <li>살피: 질문은 안내 에이전트가 <b>담당 3개</b>에 나눔</li>
             <li>숨길: <b>악취 예측 학습</b> 등 에이전트 5개를 총괄 없이 <b>정해진 때 코드가</b> 부름</li>
             <li>둘 다 숫자는 도구가 계산, 답 속 숫자는 <b>코드가 다시 검사</b></li>
