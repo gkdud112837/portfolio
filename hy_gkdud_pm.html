@@ -1690,6 +1690,16 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 .desk-panel .agp-row.is-key .agp-node b{color:#4b3fd6}
 .desk-panel .agp-row.is-key .agp-node span,.desk-panel .agp-row.is-key .agp-node small{color:#667085}
 .desk-panel .agp-row.is-key .agp-model{background:#f1efff;color:#4b3fd6}
+#desk-ai .xs-flow.xs-flow--bm{grid-template-columns:minmax(0,.85fr) minmax(0,1.7fr) minmax(0,1.25fr);align-items:stretch}
+#desk-ai .xs-flow--bm > div{position:relative}
+#desk-ai .xs-flow--bm > div + div::before{content:"→";position:absolute;left:-9px;top:50%;transform:translate(-50%,-50%);font-weight:900;color:#b9b0ff;font-size:18px}
+.bm-tbl{display:grid;grid-template-columns:auto 1fr auto;gap:8px 8px;align-items:center;margin-top:8px}
+.bm-th{font-size:14px !important;font-weight:900;color:#98a2b3;letter-spacing:.04em}
+.bm-ms{display:flex;flex-direction:column;gap:4px}
+.bm-tbl .bm-in,.bm-tbl .bm-out{text-align:center;word-break:keep-all}
+.bm-tbl .bm-out{max-width:150px}
+#desk-ai .xs-flow--bm .bm-res li{font-size:17px !important}
+@media (max-width:720px){#desk-ai .xs-flow.xs-flow--bm{grid-template-columns:1fr}#desk-ai .xs-flow--bm > div + div::before{display:none}}
 .desk-panel .agx-runs b.is-key{background:rgba(255,255,255,.92);color:#4b3fd6;border:2.5px solid #6b5cff}
 #desk-ai .agp-row{grid-template-columns:330px minmax(0,.6fr) 22px minmax(0,1.4fr)}
 #desk-ai .agp-sub .agp-row{grid-template-columns:304px minmax(0,.6fr) 22px minmax(0,1.4fr)}
