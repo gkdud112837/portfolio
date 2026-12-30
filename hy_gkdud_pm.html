@@ -2562,7 +2562,7 @@ a.role-node { display:block; text-decoration:none; }
         <div class="pp-card"><h5>전망 · 다음 단계</h5><ul class="pp-out"><li>실제 가게 시범 운영 → 실제 영수증으로 다시 검증 (지금은 연습 영수증 20장)</li><li>수산물처럼 값이 거의 안 움직이는 품목은 가격 범위만 안내, 효과를 보며 확대</li><li>대구에서 검증한 뒤 같은 구조로 전국 한식집 · 전통시장으로</li></ul></div>
       </div></div>
       </details>
-      <details class="more"><summary><span>설계 · 아키텍처</span><b class="role-pill">풀스택</b></summary>
+      <details class="more" open><summary><span>설계 · 아키텍처</span><b class="role-pill">풀스택</b></summary>
         <div class="more-body"><div class="pa-part"><div class="pa-h"><i class="pa-tag be">백엔드</i><b>아키텍처 · 데이터 플로우 · API 설계</b><em class="pa-own">내 담당</em></div><ul class="pa-why"><li><b>AI가 숫자를 지어내지 않게</b> — 원가 · 시세는 서버 계산과 학습 모델만, AI는 글자 읽기 · 담당 나누기 · 말하기만<br>답의 숫자는 한 번 더 검사</li><li><b>다른 가게 자료를 못 건드리게</b> — 가게 번호를 받지 않고 토큰 → 계정 → 가게로만 찾음</li><li><b>무료 서버가 처음 켜질 때 46초</b> — 메모리 + 보관함 2단 캐시로 1.4초</li></ul>
       <div class="board-card diag" data-diag="salpi" data-name="살피">
           <div class="diag-tabs"><button type="button" class="is-on" data-k="arch" data-h="745">① 아키텍처</button><button type="button" data-k="flow" data-h="795">② 데이터 플로우</button><button type="button" data-k="seq" data-h="840">③ 시퀀스</button><button type="button" class="diag-full">전체보기</button></div>
@@ -2727,7 +2727,7 @@ a.role-node { display:block; text-decoration:none; }
         <div class="pp-card"><h5>전망 · 다음 단계</h5><ul class="pp-out"><li>계산 방식이 지역에 묶이지 않아, 다른 악취관리지역의 배출원 · 지형 · 바람 자료만 넣으면 같은 방식으로 예측 — 염색산단이 옮겨 가도 유효</li><li>IoT 연동: 악취가 오기 전에 공기청정기를 켜는 가전 연결</li><li>제보로 모은 포인트를 지역 상품권으로 — 참여가 이어지는 구조</li></ul></div>
       </div></div>
       </details>
-      <details class="more"><summary><span>설계 · 아키텍처</span><b class="role-pill">풀스택 · AI</b></summary>
+      <details class="more" open><summary><span>설계 · 아키텍처</span><b class="role-pill">풀스택 · AI</b></summary>
         <div class="more-body"><div class="pa-part"><div class="pa-h"><i class="pa-tag be">백엔드</i><b>아키텍처 · 데이터 플로우 · API 설계</b><em class="pa-own">내 담당</em></div><ul class="pa-why"><li><b>제보 조작을 막게</b> — AI는 믿을 만한지만 판단, 예보에 반영할지는 코드가 서로 다른 계정 3명으로 정함</li><li><b>외부가 멈춰도 예보는 나오게</b> — 센서가 끊기면 센서 없이, AI 한도가 차면 예비 모델 → 정해진 문장으로</li><li><b>서버는 가볍게</b> — 학습은 GitHub Actions, 서버는 모델 파일만 읽어 재배포 없이 교체</li></ul>
       <div class="board-card diag" data-diag="soomgil" data-name="숨길">
           <div class="diag-tabs"><button type="button" class="is-on" data-k="arch" data-h="745">① 아키텍처</button><button type="button" data-k="flow" data-h="795">② 데이터 플로우</button><button type="button" data-k="seq" data-h="840">③ 시퀀스</button><button type="button" class="diag-full">전체보기</button></div>
