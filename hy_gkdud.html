@@ -1278,7 +1278,7 @@ details.more > summary em { font-style:normal; font-size:13.5px; font-weight:700
 /* 카드 제목: 번호 옆에 줄을 맞춰, 줄이 바뀌어도 번호 아래로 내려가지 않게 */
 .as-top h3 { display:flex; align-items:baseline; gap:10px; word-break:keep-all; }
 .as-top h3 .as-no { margin-right:0; flex:none; }
-.as-learn { grid-template-columns:minmax(0,6fr) minmax(0,4fr) !important; }
+.as-learn { grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important; }
 .as-learn .as-text { padding:28px 32px !important; }
 .as-learn .as-top { flex-direction:column; align-items:flex-start; gap:8px; }
 .as-learn .as-points li { font-size:15.5px !important; }
@@ -1290,10 +1290,11 @@ details.more > summary em { font-style:normal; font-size:13.5px; font-weight:700
 .lv-big i { font-style:normal; color:#98a2b3; }
 .lv-big b { font-size:40px; color:var(--violet); line-height:1; }
 .lv-big span { font-size:14px; font-weight:800; color:#667085; letter-spacing:0; }
-.lv-row { display:grid; grid-template-columns:96px 1fr 52px; align-items:center; gap:10px; font-size:13px; font-weight:800; color:#475467; }
+.lv-row { display:grid; grid-template-columns:auto 1fr 64px; align-items:center; gap:10px; font-size:13px; font-weight:800; color:#475467; }
 .lv-row i { height:12px; border-radius:6px; width:0; transition:width 1s cubic-bezier(.22,1,.36,1); }
 .lv-row i.b { background:#d0d5dd; } .lv-row i.a { background:linear-gradient(90deg,#8b7dff,var(--violet)); }
 .in .lv-row i { width:calc(var(--v) * 1%); }
+.lv-row span { white-space:nowrap; min-width:96px; }
 .lv-row em { font-style:normal; text-align:right; font-weight:950; color:#344054; }
 .lv-cmp { display:grid; grid-template-columns:80px 1fr 1fr; gap:8px; padding:6px 0; border-bottom:1px solid rgba(16,21,34,.06); font-size:14px; }
 .lv-cmp span { font-weight:800; color:#667085; }
@@ -2842,7 +2843,7 @@ a.role-node { display:block; text-decoration:none; }
         <li class="tf tf--fail"><span class="tf-k"><span>측정 결과</span></span><div><b>정반대로 말한 예측이 41.5%</b><p>"가격 그대로일 거예요"라고만 말하는 것보다 오차가 컸음(22.2%p vs 20.4%p)<br><em>예측이 없는 편이 나은 상태</em>였음<br>숫자를 맞춰 넣는 착시를 막으려고 계수를 고르는 기간(2021~2024)과 고를 때 안 쓴 기간(2025~2026)을 나눠 채점했음</p></div></li>
         <li class="tf tf--find"><span class="tf-k"><span>원인</span></span><div><b>'올랐으니 더 오른다'가 틀린 가정이었음</b><p>실제 대구 도매가는 일주일 안에 <em>4주 평균 쪽으로 되돌아오는</em> 경우가 더 많았음<br>'최근 2주 흐름' 요인을 빼고 '4주 평균과의 차이'(평소보다 비싸면 내려옴)로 바꿨음</p></div></li>
         <li class="tf tf--cmp"><span class="tf-k"><span>덜어내기</span></span><div><b>더 넣는다고 좋아지지 않았음</b><p>도매 경락가 흐름 · 경매 물량은 세기와 방향을 바꿔 넣어도 모두 나빠져서 뺐음<br>수산물은 어떤 공식도 '그대로'를 못 이겨, 대부분 "유지"라고 말하게 했음</p><div class="ts-compare"><table><thead><tr><th>공식</th><th>방향 적중</th><th>정반대</th><th>평균 오차</th></tr></thead><tbody><tr><td>예전 · 최근 2주 흐름</td><td><span class="num">35.5%</span></td><td><span class="num bad">41.5%</span></td><td><span class="num">22.2%p</span></td></tr><tr class="is-pick"><td>지금 · 4주 평균과의 차이</td><td><span class="num">45.4%</span></td><td><span class="num good">26.2%</span></td><td><span class="num">19.6%p</span></td></tr><tr class="is-trial"><td>부스팅 · 요인 추가</td><td><span class="num">51.5%</span></td><td><span class="num">23.0%</span></td><td><span class="num">18.6%p</span></td></tr></tbody></table><p class="ts-compare-note">야채 15개 · 2025.01~2026.11(계수를 고를 때 안 쓴 기간) · 4,107건 · "가격 그대로"라고만 했을 때 평균 오차 20.4%p</p></div></div></li>
-        <li class="tf tf--next"><span class="tf-k"><span>다음 시도</span></span><div><b>채택 기준을 먼저 정하고 부스팅과 비교 → 적용</b><p>"정반대와 평균 오차가 둘 다 지금보다 낮을 것"을 미리 정한 뒤 비교했음<br>PC 보안 정책이 LightGBM을 막아 numpy로 히스토그램 부스팅을 직접 구현했고, 매일 새벽 다시 학습해 기준을 넘을 때만 모델을 바꾸도록 GitHub Actions에 올렸음<br>오답률(정반대)은 고정 공식 37.6%에서 17.2%로 내려갔음</p></div></li>
+        <li class="tf tf--next"><span class="tf-k"><span>다음 시도</span></span><div><b>채택 기준을 먼저 정하고 부스팅과 비교 → 적용</b><p>"정반대와 평균 오차가 둘 다 지금보다 낮을 것"을 미리 정한 뒤 비교했음<br>numpy로 히스토그램 부스팅을 직접 구현했고, 매일 새벽 다시 학습해 기준을 넘을 때만 모델을 바꾸도록 GitHub Actions에 올렸음<br>오답률(정반대)은 고정 공식 37.6%에서 17.2%로 내려갔음</p></div></li>
         <li class="tf tf--result"><span class="tf-k"><span>결과</span></span><div><div class="ts-metrics"><div class="ts-metric"><b>41.5 → 26.2%</b><span>정반대 예측</span></div><div class="ts-metric"><b>35.5 → 45.4%</b><span>방향 적중</span></div><div class="ts-metric"><b>19.6%p</b><span>평균 오차 · 처음으로 '그대로'(20.4%p)보다 작아짐</span></div></div></div></li>
       </ol>
       <div class="ts-section-label" style="margin-top:30px">남은 한계</div>
