@@ -2224,6 +2224,7 @@ a.role-node { display:block; text-decoration:none; }
 #strength .container{width:min(1585px, calc(100% - 123px))}
 #strength .profile-card{padding:34px 44px;grid-template-columns:268px 1fr;column-gap:0}
 #strength .contact-item,#strength .contact-item a{white-space:nowrap}
+#strength .profile-card{zoom:.83}  /* 카드 글씨 한 단계 작게: 노트북 한 화면(1536×730)에 들어가게 */
 #strength .profile-card{word-break:keep-all;overflow-wrap:normal}
 #strength .profile-info-list.pi-quad{padding-left:30px;padding-right:0}
 #strength .pi-awards .nm,#strength .pi-awards .cert-link{white-space:normal}
@@ -4097,12 +4098,10 @@ window.addEventListener('message', (e) => {
    본문 → 기준 글씨 크기, 짧은 굵은 라벨 → '자격증' 라벨 크기. 차트 · 그림 · 칩처럼 칸이 정해진 곳은 제외 */
 (() => {
   const SKIP = 'svg,iframe,header,footer,script,style,.desk-hot,.stack-icon,.lv,.rn-no,.sl-visual,.fab,.proj-banner,.cert-modal,'
-    + '.pf,[class*="pf-"],[class*="odf"],[class*="agx"],[class*="fa-"],.project-cover,.board-embed,.demo-embed';
+    + '.pf,[class*="pf-"],[class*="odf"],[class*="agx"],[class*="fa-"],.project-cover,.board-embed,.demo-embed,#strength .profile-card';
   function apply() {
     document.querySelectorAll('[data-fs]').forEach((e) => { e.style.removeProperty('font-size'); e.removeAttribute('data-fs'); });
-    const ref = document.querySelector('#strength .pi-qual .pi-ul .nm'), refSub = document.querySelector('#strength .pi-qual .pi-sub');
-    if (!ref || !refSub) return;
-    const base = parseFloat(getComputedStyle(ref).fontSize), sub = parseFloat(getComputedStyle(refSub).fontSize);
+    const base = 18.5, sub = 16.5;  // 프로필 '자격 및 경력' 글씨 · '자격증' 라벨 크기 (카드는 따로 줄였으므로 숫자로 고정)
     const set = [];
     const w = document.createTreeWalker(document.querySelector('main') || document.body, NodeFilter.SHOW_TEXT);
     for (let n; (n = w.nextNode());) {
