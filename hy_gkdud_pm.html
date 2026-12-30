@@ -2198,6 +2198,11 @@ a.role-node { display:block; text-decoration:none; }
 /* 사장님 확인 사다리꼴: 외곽선 대신 그림자 */
 .pf-human{filter:drop-shadow(0 4px 10px rgba(16,21,34,.12));box-shadow:none !important;background:transparent !important}
 .pf-human::before{background:#fff}.pf-human::after{display:none}
+.pf-fork{display:grid !important;grid-template-columns:14px minmax(0,1fr);grid-auto-rows:1fr;gap:8px 0;align-items:center}
+.pf-fork>.pf-n{grid-column:2}
+.pf-fk{grid-column:1;grid-row:1/3;align-self:stretch;position:relative}
+.pf-fk::before{content:"";position:absolute;left:0;right:0;top:25%;bottom:25%;border:2.5px solid #a99eff;border-right:0;border-radius:8px 0 0 8px}
+.pf-in{background:#dfe5f7 !important;box-shadow:0 2px 6px rgba(16,21,34,.08),0 6px 16px rgba(91,67,224,.12) !important}
 /* 까만 칸 → 보라 */
 .pf-model{background:linear-gradient(135deg,#6b5cff,#9284ff) !important;border-radius:14px;box-shadow:0 8px 20px rgba(107,92,255,.3)}
 .pf-model b{color:#fff}.pf-model span{color:#ece9ff}

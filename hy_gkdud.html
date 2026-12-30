@@ -2198,6 +2198,11 @@ a.role-node { display:block; text-decoration:none; }
 /* 사장님 확인 사다리꼴: 외곽선 대신 그림자 */
 .pf-human{filter:drop-shadow(0 4px 10px rgba(16,21,34,.12));box-shadow:none !important;background:transparent !important}
 .pf-human::before{background:#fff}.pf-human::after{display:none}
+.pf-fork{display:grid !important;grid-template-columns:14px minmax(0,1fr);grid-auto-rows:1fr;gap:8px 0;align-items:center}
+.pf-fork>.pf-n{grid-column:2}
+.pf-fk{grid-column:1;grid-row:1/3;align-self:stretch;position:relative}
+.pf-fk::before{content:"";position:absolute;left:0;right:0;top:25%;bottom:25%;border:2.5px solid #a99eff;border-right:0;border-radius:8px 0 0 8px}
+.pf-in{background:#dfe5f7 !important;box-shadow:0 2px 6px rgba(16,21,34,.08),0 6px 16px rgba(91,67,224,.12) !important}
 /* 까만 칸 → 보라 */
 .pf-model{background:linear-gradient(135deg,#6b5cff,#9284ff) !important;border-radius:14px;box-shadow:0 8px 20px rgba(107,92,255,.3)}
 .pf-model b{color:#fff}.pf-model span{color:#ece9ff}
@@ -2461,7 +2466,7 @@ a.role-node { display:block; text-decoration:none; }
 </div></div>
 <div class="pf-lane"><div class="pf-lane-t">검증 기능</div>
 <div class="pf-grid pf-grid--soom pf-grid--v">
-<div class="pf-c"><div class="pf-n pf-in"><b>주민 제보</b><span>냄새 종류 · 세기 · 메모</span></div></div><div class="pf-c"><i class="pf-a" aria-hidden="true">→</i></div><div class="pf-c"><div class="pf-n pf-calc"><b>자료 맞춰 보기</b><span>센서 · 바람 · 예보</span></div></div><div class="pf-c"><i class="pf-a" aria-hidden="true">→</i></div><div class="pf-c"><div class="pf-n pf-ai"><b>④ 제보 검증 에이전트</b><span>“이 제보를 믿어도 될까” · ok · suspect · unsure + 이유</span><em class="agp-model">Groq gpt-oss-120b (첫 모델만)</em></div></div><div class="pf-c"><i class="pf-a" aria-hidden="true">→</i></div><div class="pf-c"><div class="pf-n pf-calc"><b>사람 수 세기</b><span>같은 동 · 30분 안 3명</span></div></div><div class="pf-c"><i class="pf-a" aria-hidden="true">→</i></div><div class="pf-c pf-stack"><div class="pf-n pf-start"><b>3명 이상 → 예보에 반영</b></div><div class="pf-n pf-human"><b>관리자 확인</b><span>보류 · 걸러 냄</span></div></div>
+<div class="pf-c"><div class="pf-n pf-in"><b>주민 제보</b><span>냄새 종류 · 세기 · 메모</span></div></div><div class="pf-c"><i class="pf-a" aria-hidden="true">→</i></div><div class="pf-c"><div class="pf-n pf-calc"><b>자료 맞춰 보기</b><span>센서 · 바람 · 예보</span></div></div><div class="pf-c"><i class="pf-a" aria-hidden="true">→</i></div><div class="pf-c"><div class="pf-n pf-ai"><b>④ 제보 검증 에이전트</b><span>“이 제보를 믿어도 될까” · ok · suspect · unsure + 이유</span><em class="agp-model">Groq gpt-oss-120b (첫 모델만)</em></div></div><div class="pf-c"><i class="pf-a" aria-hidden="true">→</i></div><div class="pf-c"><div class="pf-n pf-calc"><b>사람 수 세기</b><span>같은 동 · 30분 안 3명</span></div></div><div class="pf-c"><i class="pf-a" aria-hidden="true">→</i></div><div class="pf-c pf-stack pf-fork"><i class="pf-fk" aria-hidden="true"></i><div class="pf-n pf-start"><b>3명 이상<br>예보에 자동 반영</b></div><div class="pf-n pf-human"><b>관리자 확인</b><span>보류 · 걸러 냄</span></div></div>
 <div class="pf-c"><div class="pf-n pf-in"><b>악취 센서 값</b><span>1시간마다 · 정답</span></div></div><div class="pf-c"><i class="pf-a" aria-hidden="true">→</i></div><div class="pf-c"><div class="pf-n pf-calc"><b>지난 예보 채점</b><span>적중률 · 헛경보 · AUC</span></div></div><div class="pf-c"><i class="pf-a" aria-hidden="true">→</i></div><div class="pf-c"><div class="pf-n pf-ai"><b>⑤ 예측 검증 에이전트</b><span>“예보가 맞았을까” · 지난 7일 등급 · 요약 · 어디서 틀렸는지 주장</span><em class="agp-model">코드 채점 + Groq gpt-oss-120b</em></div></div><div class="pf-c"><i class="pf-a" aria-hidden="true">→</i></div><div class="pf-c"><div class="pf-n pf-calc"><b>검증의 검증</b><span>AI 등급 · 주장 다시 계산</span></div></div><div class="pf-c"><i class="pf-a" aria-hidden="true">→</i></div><div class="pf-c"><div class="pf-n pf-start"><b>검증 결과 저장</b><span>관리자 화면 평가</span></div></div>
 </div></div>
 
