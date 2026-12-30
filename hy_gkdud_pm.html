@@ -2192,6 +2192,12 @@ a.role-node { display:block; text-decoration:none; }
 .proj-role-list{display:grid;grid-template-columns:max-content minmax(0,1fr)}
 .proj-role-list>div{display:grid;grid-template-columns:subgrid;grid-column:1/-1}
 .proj-role-list .rk{min-width:0}
+/* 프로젝트 개요도 역할 칸처럼: 항목명 칸을 가장 긴 이름 폭에, 주요 특징 목록 안쪽 여백 없앰 */
+.proj-meta-list{display:grid;grid-template-columns:max-content minmax(0,1fr)}
+.proj-meta-list>.proj-meta-item{display:grid;grid-template-columns:subgrid;grid-column:1/-1}
+.proj-meta-item .mk{min-width:0}
+.proj-meta-item .impl-list{padding-left:0 !important}
+@media (max-width:720px){.proj-meta-list{display:flex}.proj-meta-list>.proj-meta-item{display:flex}}
 /* 구현 내용: 제목만 보이고, 제목을 누르면 그 항목 상세만 아래 카드로 */
 .impl-titles{margin:0;padding:0;list-style:none;display:grid;gap:2px}
 .impl-titles,.impl-titles li{font-size:17.5px !important;line-height:1.65}
