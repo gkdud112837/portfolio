@@ -2178,6 +2178,8 @@ a.role-node { display:block; text-decoration:none; }
 .impl-list li{position:relative;padding-left:14px;line-height:1.65;word-break:keep-all}
 .impl-list li::before{content:"";position:absolute;left:0;top:.7em;width:5px;height:5px;border-radius:50%;background:#6b5cff}
 .impl-list b{font-weight:800;color:#101522;margin-right:4px}
+.proj-role-list .impl-list,.proj-meta-item .impl-list,.impl-list li{font-size:17.5px !important}
+@media (max-width:720px){.proj-meta-item .impl-list,.proj-meta-item .impl-list li{font-size:16px !important}}
 .tag-ic{display:inline-flex;align-items:center;gap:7px}
 .tag-ic svg{width:18px;height:18px;flex:none}
 .project > .proj-figs{margin:0 40px 18px}
@@ -2687,7 +2689,7 @@ a.role-node { display:block; text-decoration:none; }
               <div class="proj-role-list">
                 <div><span class="rk">직무</span>프론트엔드 개발 · 디자인</div>
                 <div><span class="rk">기여도</span><span><b class="contrib">50%</b> · 프론트 화면 · 화면 공유 구조를 맡음</span></div>
-                <div><span class="rk">담당 범위</span>강의자료 · 화면 공유 · 자막 · 필기 · 라이브러리</div>
+                <div><span class="rk">담당 범위</span>강의자료 · 화면 공유 · 자막 · 필기 · 라이브러리 · 디자인</div>
                 <div><span class="rk">구현 내용</span><ul class="impl-list"><li><b>UI 설계</b> Figma로 강의자 · 수강자 화면 전체 시안을 먼저 만들고 그대로 구현</li><li><b>실시간 자막</b> WebSocket으로 오는 번역 · 자막 이벤트를 Zustand 단일 store에 모으고, 슬라이드 · 번역 · 자막을 요청 → 완료 단계로 나눠 도착 순서가 달라도 화면이 어긋나지 않게 함</li><li><b>자료 · 원본/번역 토글</b> 강의자료를 올리면 인식(OCR) · 번역 결과를 store로 받아 슬라이드에 겹쳐 보여 주고, 토글 입력도 store를 거쳐 수강자 화면까지 같이 바뀜</li><li><b>화면 공유 지연</b> JPEG 프레임을 WebSocket으로 반복 전송하던 방식을 WebRTC 트랙으로 바꾸고, 화면을 영상 · 번역 · 필기 Canvas 3개 레이어로 나눠 영상이 바뀌어도 번역 · 필기는 다시 그리지 않음 → 300~500ms → 50ms 이하, Freeze 0</li><li><b>Canvas 필기 동기화</b> 필기는 전용 Canvas 레이어에만 그리고, 필기 입력을 store에 반영해 수강자 화면에 같은 필기가 그려지게 함</li><li><b>번역 음성</b> VAD · ONNX · Piper TTS를 웹 어셈블리(WASM)로 바꿔 수강자 브라우저에서 번역 음성을 냄, 자막만 보내 데이터 8,000배 감소</li></ul></div>
                 <div><span class="rk">사용 기술</span><span class="rk-tags"><span class="tag tag-ic"><svg viewBox="-11.5 -10.23 23 20.46"><circle r="2.05" fill="#61dafb"/><g stroke="#61dafb" stroke-width="1" fill="none"><ellipse rx="11" ry="4.2"/><ellipse rx="11" ry="4.2" transform="rotate(60)"/><ellipse rx="11" ry="4.2" transform="rotate(120)"/></g></svg>React</span><span class="tag tag-ic"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="3" fill="#3178c6"/><text x="21" y="20.5" text-anchor="end" font-family="Arial,sans-serif" font-weight="700" font-size="11" fill="#fff">TS</text></svg>TypeScript</span><span class="tag tag-ic"><svg viewBox="0 0 24 24"><path d="M12 12V0a12 12 0 0 1 12 12z" fill="#f44336"/><path d="M12 12h12a12 12 0 0 1-12 12z" fill="#ffc107"/><path d="M12 12v12A12 12 0 0 1 0 12z" fill="#4caf50"/><path d="M12 12H0A12 12 0 0 1 12 0z" fill="#2196f3"/><circle cx="12" cy="12" r="6.2" fill="#fff"/><path d="M8.6 10h4.6v4H8.6zM13.2 11.4l2.4-1.4v4l-2.4-1.4z" fill="#333"/></svg>WebRTC</span><span class="tag tag-ic"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#344054"/><path d="M6 9h8M14 9l-3-3M18 15h-8M10 15l3 3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>WebSocket</span><span class="tag tag-ic"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#e34f26"/><path d="M6 17c3-1 4-6 7-8s4 0 5-2" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Canvas</span></span></div>
                 <div><span class="rk">데이터 관리</span>WebRTC 트랙 기반 스트림 수신 · 상태 동기화</div>
