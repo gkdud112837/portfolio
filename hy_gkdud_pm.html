@@ -1278,7 +1278,8 @@ details.more > summary em { font-style:normal; font-size:13.5px; font-weight:700
 /* 카드 제목: 번호 옆에 줄을 맞춰, 줄이 바뀌어도 번호 아래로 내려가지 않게 */
 .as-top h3 { display:flex; align-items:baseline; gap:10px; word-break:keep-all; }
 .as-top h3 .as-no { margin-right:0; flex:none; }
-.as-learn { grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important; }
+.as-learn { grid-template-columns:max-content minmax(0,1fr) !important; }
+.as-learn .as-points li { white-space:nowrap; }
 .as-learn .as-text { padding:28px 32px !important; }
 .as-learn .as-top { flex-direction:column; align-items:flex-start; gap:8px; }
 .as-learn .as-points li { font-size:15.5px !important; }
@@ -1480,10 +1481,8 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 .pp-step--sm b { font-size:13px; }
 .pp-badges { display:flex; justify-content:center; gap:8px; }
 .pp-badges span { padding:5px 12px; border-radius:999px; background:#101522; color:#fff; font-size:12px; font-weight:900; }
-.as-pipe .pp-badges{gap:12px}
-.as-pipe .pp-badges span{display:inline-flex;align-items:center;gap:9px;padding:7px 14px 7px 7px;background:#fff;color:#101522;border:1px solid #e4e0ff;box-shadow:0 4px 12px rgba(91,67,224,.12)}
-.as-pipe .pp-badges i{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#9d8cff,#5b43e0);color:#fff;box-shadow:inset 0 -2px 0 rgba(0,0,0,.15)}
-.as-pipe .pp-badges svg{width:20px;height:20px}
+.od-ill{display:grid;gap:14px;margin-top:6px}
+.od-svg{display:block;width:100%;height:auto;background:#fff;border:1px solid #e4e0ff;border-radius:16px;padding:10px 12px}
 
 /* 03 점수 막대 */
 .as-score { align-items:center; }

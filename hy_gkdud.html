@@ -1278,7 +1278,8 @@ details.more > summary em { font-style:normal; font-size:13.5px; font-weight:700
 /* 카드 제목: 번호 옆에 줄을 맞춰, 줄이 바뀌어도 번호 아래로 내려가지 않게 */
 .as-top h3 { display:flex; align-items:baseline; gap:10px; word-break:keep-all; }
 .as-top h3 .as-no { margin-right:0; flex:none; }
-.as-learn { grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important; }
+.as-learn { grid-template-columns:max-content minmax(0,1fr) !important; }
+.as-learn .as-points li { white-space:nowrap; }
 .as-learn .as-text { padding:28px 32px !important; }
 .as-learn .as-top { flex-direction:column; align-items:flex-start; gap:8px; }
 .as-learn .as-points li { font-size:15.5px !important; }
@@ -1480,10 +1481,8 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 .pp-step--sm b { font-size:13px; }
 .pp-badges { display:flex; justify-content:center; gap:8px; }
 .pp-badges span { padding:5px 12px; border-radius:999px; background:#101522; color:#fff; font-size:12px; font-weight:900; }
-.as-pipe .pp-badges{gap:12px}
-.as-pipe .pp-badges span{display:inline-flex;align-items:center;gap:9px;padding:7px 14px 7px 7px;background:#fff;color:#101522;border:1px solid #e4e0ff;box-shadow:0 4px 12px rgba(91,67,224,.12)}
-.as-pipe .pp-badges i{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#9d8cff,#5b43e0);color:#fff;box-shadow:inset 0 -2px 0 rgba(0,0,0,.15)}
-.as-pipe .pp-badges svg{width:20px;height:20px}
+.od-ill{display:grid;gap:14px;margin-top:6px}
+.od-svg{display:block;width:100%;height:auto;background:#fff;border:1px solid #e4e0ff;border-radius:16px;padding:10px 12px}
 
 /* 03 점수 막대 */
 .as-score { align-items:center; }
@@ -2435,7 +2434,45 @@ a.role-node { display:block; text-decoration:none; }
             <div class="pp-step"><small>음성 합성</small><b>Piper TTS</b><em>WASM</em></div>
           </div>
           <div class="pp-row pp-row--sub"><div class="pp-step pp-step--sm"><small>자료 인식</small><b>Qwen3-VL + Surya OCR</b></div></div>
-          <div class="pp-badges"><span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg></i>노트북 1대</span><span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.1 9.5 4.3 4.3 0 0 0 7 18z"/><path d="M4 4l16 16"/></svg></i>클라우드 없이</span><span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M10 2.5h4"/></svg></i>2초 이하</span></div>
+          <div class="od-ill"><svg class="od-svg" viewBox="0 0 560 215" role="img" aria-label="강의자 노트북 안에서 모든 처리, 외부 클라우드 · API 서버 연결 없음">
+<defs><linearGradient id="odv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a596ff"/><stop offset="1" stop-color="#5b43e0"/></linearGradient></defs>
+<rect x="18" y="14" width="262" height="150" rx="12" fill="#e4e7ee"/><rect x="28" y="24" width="242" height="128" rx="6" fill="#fff"/>
+<text x="149" y="54" text-anchor="middle" font-size="17" font-family="inherit" font-weight="800" fill="#4b3fd6">노트북 안에서 모든 처리</text>
+<rect x="37" y="72" width="50" height="46" rx="10" fill="url(#odv)"/><text x="62" y="101" text-anchor="middle" font-size="16" font-family="inherit" font-weight="800" fill="#fff">ASR</text><path d="M89 95h4" stroke="#b9b0ff" stroke-width="3"/><rect x="95" y="72" width="50" height="46" rx="10" fill="url(#odv)"/><text x="120" y="101" text-anchor="middle" font-size="16" font-family="inherit" font-weight="800" fill="#fff">MT</text><path d="M147 95h4" stroke="#b9b0ff" stroke-width="3"/><rect x="153" y="72" width="50" height="46" rx="10" fill="url(#odv)"/><text x="178" y="101" text-anchor="middle" font-size="16" font-family="inherit" font-weight="800" fill="#fff">자막</text><path d="M205 95h4" stroke="#b9b0ff" stroke-width="3"/><rect x="211" y="72" width="50" height="46" rx="10" fill="url(#odv)"/><text x="236" y="101" text-anchor="middle" font-size="16" font-family="inherit" font-weight="800" fill="#fff">TTS</text>
+<text x="149" y="140" text-anchor="middle" font-size="16" font-weight="700" fill="#667085">음성 → 번역 → 자막 → 음성</text>
+<path d="M6 164h286l-12 14H18z" fill="#cfd4dc"/>
+<path d="M300 60h92M300 140h92" stroke="#98a2b3" stroke-width="4" stroke-dasharray="10 9"/>
+<g stroke="#6b5cff" stroke-width="10" stroke-linecap="round"><path d="M332 44l28 32M360 44l-28 32"/><path d="M332 124l28 32M360 124l-28 32"/></g>
+<g fill="#eef0f4" stroke="#cfd4dc" stroke-width="2"><path d="M420 82h110a24 24 0 0 0 0-48 34 34 0 0 0-64-10 26 26 0 0 0-46 22 18 18 0 0 0 0 36z"/></g>
+<text x="472" y="66" text-anchor="middle" font-size="16" font-family="inherit" font-weight="800" fill="#475467">외부 클라우드</text>
+<g fill="#eef0f4" stroke="#cfd4dc" stroke-width="2"><rect x="414" y="104" width="120" height="24" rx="5"/><rect x="414" y="130" width="120" height="24" rx="5"/></g>
+<g fill="#8b7dff"><circle cx="512" cy="116" r="4"/><circle cx="522" cy="116" r="4"/><circle cx="512" cy="142" r="4"/><circle cx="522" cy="142" r="4"/></g>
+<text x="474" y="178" text-anchor="middle" font-size="16" font-family="inherit" font-weight="800" fill="#475467">외부 API 서버</text>
+<text x="149" y="206" text-anchor="middle" font-size="18" font-weight="900" fill="#101522">노트북 1대 · 클라우드 없이 · 2초 이하</text>
+</svg><svg class="od-svg" viewBox="0 0 560 230" role="img" aria-label="강의자 노트북에서 LAN 스위치를 거쳐 수강자 노트북으로 전송">
+<circle cx="70" cy="62" r="26" fill="#f4c7a1"/><path d="M44 58a26 26 0 0 1 52 0c-8-12-40-12-52 0z" fill="#6b5a4e"/>
+<path d="M30 150a40 40 0 0 1 80 0z" fill="#3b4f8f"/><path d="M66 112l4 30 4-30z" fill="#4b6fd6"/>
+<path d="M60 150l50-46h66l-30 46z" fill="#cfd4dc"/><path d="M20 150h170v12H20z" fill="#e4c9a3"/>
+<rect x="104" y="96" width="14" height="22" rx="7" fill="#475467"/>
+<path d="M150 112H236" stroke="#8b7dff" stroke-width="3.5"/>
+<rect x="236" y="96" width="64" height="32" rx="6" fill="#fff" stroke="#d0d5dd" stroke-width="2"/><rect x="236" y="96" width="64" height="10" rx="5" fill="#6b5cff"/>
+<rect x="244" y="112" width="8" height="8" rx="1" fill="#475467"/><rect x="256" y="112" width="8" height="8" rx="1" fill="#475467"/><rect x="268" y="112" width="8" height="8" rx="1" fill="#475467"/><rect x="280" y="112" width="8" height="8" rx="1" fill="#475467"/><rect x="292" y="112" width="8" height="8" rx="1" fill="#475467"/><path d="M300 112H340V30H392" fill="none" stroke="#8b7dff" stroke-width="3.5"/><circle cx="392" cy="30" r="4" fill="#6b5cff"/>
+<rect x="402" y="10" width="58" height="36" rx="4" fill="#e4e7ee"/><rect x="407" y="15" width="48" height="26" rx="2" fill="#fff"/><path d="M398 46h66l-4 6h-58z" fill="#cfd4dc"/>
+<path d="M423 24h5l6-5v18l-6-5h-5z" fill="#6b5cff"/><path d="M438 26a6 6 0 0 1 0 10" stroke="#6b5cff" stroke-width="2.2" fill="none"/>
+<circle cx="490" cy="22" r="10" fill="#f4c7a1"/><path d="M474 48a16 14 0 0 1 32 0z" fill="#5b8def"/><path d="M300 112H340V78H392" fill="none" stroke="#8b7dff" stroke-width="3.5"/><circle cx="392" cy="78" r="4" fill="#6b5cff"/>
+<rect x="402" y="58" width="58" height="36" rx="4" fill="#e4e7ee"/><rect x="407" y="63" width="48" height="26" rx="2" fill="#fff"/><path d="M398 94h66l-4 6h-58z" fill="#cfd4dc"/>
+<path d="M423 72h5l6-5v18l-6-5h-5z" fill="#6b5cff"/><path d="M438 74a6 6 0 0 1 0 10" stroke="#6b5cff" stroke-width="2.2" fill="none"/>
+<circle cx="490" cy="70" r="10" fill="#f4c7a1"/><path d="M474 96a16 14 0 0 1 32 0z" fill="#7aa7f5"/><path d="M300 112H340V126H392" fill="none" stroke="#8b7dff" stroke-width="3.5"/><circle cx="392" cy="126" r="4" fill="#6b5cff"/>
+<rect x="402" y="106" width="58" height="36" rx="4" fill="#e4e7ee"/><rect x="407" y="111" width="48" height="26" rx="2" fill="#fff"/><path d="M398 142h66l-4 6h-58z" fill="#cfd4dc"/>
+<path d="M423 120h5l6-5v18l-6-5h-5z" fill="#6b5cff"/><path d="M438 122a6 6 0 0 1 0 10" stroke="#6b5cff" stroke-width="2.2" fill="none"/>
+<circle cx="490" cy="118" r="10" fill="#f4c7a1"/><path d="M474 144a16 14 0 0 1 32 0z" fill="#e879b9"/><path d="M300 112H340V174H392" fill="none" stroke="#8b7dff" stroke-width="3.5"/><circle cx="392" cy="174" r="4" fill="#6b5cff"/>
+<rect x="402" y="154" width="58" height="36" rx="4" fill="#e4e7ee"/><rect x="407" y="159" width="48" height="26" rx="2" fill="#fff"/><path d="M398 190h66l-4 6h-58z" fill="#cfd4dc"/>
+<path d="M423 168h5l6-5v18l-6-5h-5z" fill="#6b5cff"/><path d="M438 170a6 6 0 0 1 0 10" stroke="#6b5cff" stroke-width="2.2" fill="none"/>
+<circle cx="490" cy="166" r="10" fill="#f4c7a1"/><path d="M474 192a16 14 0 0 1 32 0z" fill="#8b5cf6"/>
+<text x="268" y="152" text-anchor="middle" font-size="16" font-family="inherit" font-weight="800" fill="#475467">LAN</text>
+<text x="105" y="190" text-anchor="middle" font-size="17" font-family="inherit" font-weight="800" fill="#101522">강의자 노트북</text>
+<text x="268" y="222" text-anchor="middle" font-size="18" font-weight="900" fill="#101522">강의실 LAN으로 수강자에게 자막 · 음성 전송</text>
+</svg></div>
         </div>
         <div class="as-text">
           <div class="as-top"><h3>온디바이스 AI로 강의 실시간 번역</h3></div>
