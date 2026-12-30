@@ -2180,6 +2180,19 @@ a.role-node { display:block; text-decoration:none; }
 .impl-list b{font-weight:800;color:#101522;margin-right:4px}
 .proj-role-list .impl-list,.proj-meta-item .impl-list,.impl-list li{font-size:17.5px !important}
 @media (max-width:720px){.proj-meta-item .impl-list,.proj-meta-item .impl-list li{font-size:16px !important}}
+/* 트러블 슈팅 글씨: 개요 · 구현 내용(17.5px)과 맞춤 */
+.trouble-card .ts-badge{font-size:21px}
+.trouble-card .ts-section-label{font-size:19px}
+.trouble-card .ts-problem-desc,.trouble-card .tf p,.trouble-card .tf p em,.trouble-card .ts-compare table,.trouble-card .ts-compare-note,.trouble-card .ts-lesson p{font-size:17.5px}
+.trouble-card .tf b{font-size:19px}
+.trouble-card .tf .tf-k>span,.trouble-card .ts-compare thead th,.trouble-card .ts-metric span{font-size:15px}
+.trouble-card .ts-compare tr.is-pick td:first-child::after,.trouble-card .ts-compare tr.is-trial td:first-child::after{font-size:12.5px}
+@media (max-width:720px){.trouble-card .ts-problem-desc,.trouble-card .tf p,.trouble-card .tf p em,.trouble-card .ts-compare table,.trouble-card .ts-compare-note,.trouble-card .ts-lesson p{font-size:16px}.trouble-card .tf b{font-size:17.5px}}
+/* 직무 · 기여도 칸: 항목명 칸을 가장 긴 이름 폭에 맞춰 내용을 앞으로 당김 */
+.proj-role-list{display:grid;grid-template-columns:max-content minmax(0,1fr)}
+.proj-role-list>div{display:grid;grid-template-columns:subgrid;grid-column:1/-1}
+.proj-role-list .rk{min-width:0}
+@media (max-width:720px){.proj-role-list{font-size:16px}.proj-role-list .impl-list,.proj-role-list .impl-list li{font-size:16px !important}}
 .tag-ic{display:inline-flex;align-items:center;gap:7px}
 .tag-ic svg{width:18px;height:18px;flex:none}
 .project > .proj-figs{margin:0 40px 18px}
