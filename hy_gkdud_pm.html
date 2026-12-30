@@ -4097,5 +4097,40 @@ window.addEventListener('message', (e) => {
   window.addEventListener('resize', all);
 })();
 </script>
+<script>
+/* 글씨 크기 바닥: 프로필 '자격 및 경력' 글씨를 기준으로, 그보다 작은 글씨를 키운다.
+   본문 → 기준 글씨 크기, 짧은 굵은 라벨 → '자격증' 라벨 크기. 차트 · 그림 · 칩처럼 칸이 정해진 곳은 제외 */
+(() => {
+  const SKIP = 'svg,iframe,header,footer,script,style,.desk-hot,.stack-icon,.lv,.rn-no,.sl-visual,.fab,.proj-banner,.cert-modal,'
+    + '.pf,[class*="pf-"],[class*="odf"],[class*="agx"],[class*="fa-"],.project-cover,.board-embed,.demo-embed';
+  function apply() {
+    document.querySelectorAll('[data-fs]').forEach((e) => { e.style.removeProperty('font-size'); e.removeAttribute('data-fs'); });
+    const ref = document.querySelector('#strength .pi-qual .pi-ul .nm'), refSub = document.querySelector('#strength .pi-qual .pi-sub');
+    if (!ref || !refSub) return;
+    const base = parseFloat(getComputedStyle(ref).fontSize), sub = parseFloat(getComputedStyle(refSub).fontSize);
+    const set = [];
+    const w = document.createTreeWalker(document.querySelector('main') || document.body, NodeFilter.SHOW_TEXT);
+    for (let n; (n = w.nextNode());) {
+      const e = n.parentElement;
+      if (!n.data.trim() || e.hasAttribute('data-fs-done') || e.closest(SKIP)) continue;
+      e.setAttribute('data-fs-done', '');
+      const cs = getComputedStyle(e), fs = parseFloat(cs.fontSize);
+      if (fs >= base - 0.01) continue;
+      const label = e.textContent.trim().length <= 12 && (parseInt(cs.fontWeight) >= 700 || cs.textTransform === 'uppercase');
+      const to = label ? Math.max(fs, sub) : base;
+      if (to > fs) set.push([e, to]);
+    }
+    document.querySelectorAll('[data-fs-done]').forEach((e) => e.removeAttribute('data-fs-done'));
+    set.forEach(([e, to]) => { e.style.setProperty('font-size', to + 'px', 'important'); e.setAttribute('data-fs', ''); });  // CSS에 !important 크기가 있어도 이기게
+  }
+  apply();
+  /* 탭 · 패널을 열 때 스크립트가 새로 그리는 글씨도 맞춘다 */
+  let m;
+  new MutationObserver((recs) => { if (recs.some((r) => r.addedNodes.length)) { clearTimeout(m); m = setTimeout(apply, 60); } })
+    .observe(document.querySelector('main') || document.body, { childList: true, subtree: true });
+  let t; let wide = innerWidth >= 1200;
+  addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { if ((innerWidth >= 1200) !== wide) { wide = !wide; apply(); } }, 200); });
+})();
+</script>
 </body>
 </html>
