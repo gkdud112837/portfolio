@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>번역의 민족 — 움직이는 아키텍처 · 데이터 플로우 · 시퀀스</title>
+<style>
+:root{--g:#6B5CFF;--gc:#ECE9FF;--gd:#3A2F99;--o:#E86A2E;--oc:#FFE9DD;--t:#0F8A6A;--bg:#F7F6FD;--ink:#1B1C2A;--mut:#5E6275;--line:#DCDAEA}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Malgun Gothic","맑은 고딕",sans-serif}
+header{padding:28px 32px 8px;max-width:1120px;margin:auto}
+header .k{color:var(--g);font-weight:700;letter-spacing:.04em;font-size:14px}
+header h1{margin:6px 0 4px;font-size:28px}
+header p{margin:0;color:var(--mut);font-size:14px}
+nav{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+nav a{padding:7px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:13px;font-weight:600}
+nav a:hover{border-color:var(--g);color:var(--g)}
+.card{max-width:1120px;margin:18px auto 28px;background:#fff;border-radius:18px;box-shadow:0 2px 4px rgba(20,30,22,.06),0 8px 24px rgba(20,30,22,.07);padding:22px 26px 18px}
+.card h2{margin:0;font-size:19px;display:flex;align-items:center;gap:10px}
+.card h2 .no{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--g);color:#fff;font-size:14px}
+.card .desc{color:var(--mut);font-size:13.5px;margin:6px 0 4px;line-height:1.6}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin:6px 0 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.cap{min-height:22px;font-size:13px;color:var(--mut);border-top:1px dashed var(--line);padding-top:10px;margin-top:6px;transition:color .2s}
+.cap.on{color:var(--ink)}
+.cap b{color:var(--g)}
+svg.dg{width:100%;height:auto;display:block}
+.lbl,.ttl,.sub,.plab{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.ttl{font-size:15px;font-weight:700;fill:var(--ink)}
+.sub{font-size:11.5px;fill:var(--mut)}
+.lbl{font-size:12px;fill:#3d463f;font-weight:600}
+.plab{font-size:11.5px;font-weight:700;letter-spacing:.12em;fill:var(--g)}
+.plab.o{fill:var(--o)} .plab.t{fill:var(--t)}
+.edge{fill:none;stroke:#8A918C;stroke-width:1.4}
+.edge.dash{stroke-dasharray:5 4}
+.edge.acc{stroke:var(--o);stroke-width:1.8}
+.edge.grn{stroke:var(--g);stroke-width:1.8}
+.dot{fill:var(--g)} .dot.acc{fill:var(--o)} .dot.tail{opacity:.45}
+.box{animation:boxIn .7s cubic-bezier(.22,1,.36,1) backwards;animation-delay:var(--d,0ms);transition:opacity .25s;cursor:default}
+.path{animation:fade .6s ease backwards;animation-delay:.5s;transition:opacity .25s}
+.scene.hov .box.dim{opacity:.2} .scene.hov .path.dim{opacity:.1}
+.scene.hov .path.hot .edge{stroke-width:2.4}
+@keyframes boxIn{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.shadow{fill:rgba(58,47,153,.16);filter:url(#blur)}
+.step circle{fill:#fff;stroke:var(--o);stroke-width:1.6} .step text{font-size:10.5px;font-weight:700;fill:var(--o)}
+/* 시퀀스 */
+.life{stroke:#C9CFC6;stroke-dasharray:3 5}
+.row{opacity:.18;transition:opacity .35s}
+.row.on{opacity:1}
+.row.now .band{fill:rgba(107,92,255,.07)}
+.band{fill:transparent;transition:fill .3s}
+.rno{font-size:10.5px;font-weight:700;fill:var(--mut)}
+.act{fill:var(--gc);stroke:var(--g)}
+.act.o{fill:var(--oc);stroke:var(--o)} .act.t{fill:#DDF3EC;stroke:var(--t)}
+.ctrl{display:flex;gap:8px;align-items:center;margin-top:8px}
+.ctrl button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font:600 12.5px inherit;cursor:pointer;font-family:inherit}
+.ctrl button:hover{border-color:var(--g);color:var(--g)}
+footer{max-width:1120px;margin:0 auto 30px;padding:0 32px;color:var(--mut);font-size:12px}
+.video header,.video footer,.video .card:not(.sel){display:none}
+.video .card{max-width:none;margin:0;border-radius:0;box-shadow:none;height:100vh;padding:44px 80px 34px;display:flex;flex-direction:column}
+.video .card h2{font-size:38px}.video .card h2 .no{width:46px;height:46px;font-size:24px}
+.video .desc{font-size:21px;margin-top:10px}.video .legend{font-size:18px}.video .legend i{width:16px;height:16px}
+.video .card>div[id$=Svg]{flex:1;min-height:0;display:flex;justify-content:center}
+.video svg.dg{height:100%;width:100%}
+.video .cap{font-size:23px;min-height:40px;padding-top:14px}
+.video .ctrl button{display:none}.video #seqCap{font-size:23px}
+@media(prefers-reduced-motion:reduce){.box,.path{animation:none}.dot{display:none}}
+
+.embed,.embed body{background:#fff;overflow:hidden}
+.embed header,.embed footer{display:none}
+.embed .card{display:none;max-width:none;margin:0;box-shadow:none;border-radius:0;padding:14px 20px 10px}
+html[data-embed=arch] #arch,html[data-embed=flow] #flow,html[data-embed=seq] #seq{display:block}
+.embed .card .desc,.embed .card .legend{display:none}
+</style></head>
+<body>
+<header>
+  <div class="k">번역의 민족 · 외국인 유학생을 위한 온디바이스 AI 실시간 강의 번역</div>
+  <h1>움직이는 아키텍처 · 데이터 플로우 · 시퀀스</h1>
+  <p>강의자 노트북 1대와 수강자 브라우저로 도는 구조를 움직이는 그림으로 옮긴 것<br>상자에 마우스를 올리면 연결과 설명이 보임</p>
+  <nav><a href="#arch">① 아키텍처</a><a href="#flow">② 데이터 플로우</a><a href="#seq">③ 시퀀스</a></nav>
+</header>
+
+<section class="card" id="arch">
+  <h2><span class="no">1</span>시스템 아키텍처</h2>
+  <div class="desc">강의자 노트북 1대(VRAM 6GB GPU)에서 음성 인식 · 번역 · 자료 인식, 수강자 브라우저에서 번역 음성. 클라우드 · 외부 API 없이 LAN으로만</div>
+  <div class="legend"><span><i style="background:#7F70FF"></i>강의 서버 · 전송</span><span><i style="background:#1C9A78"></i>수강자 브라우저</span><span><i style="background:#E86A2E"></i>AI 모델</span><span><i style="background:#E5E4EE;border:1px solid #bbb"></i>화면</span></div>
+  <div id="archSvg"></div><div class="cap" id="archCap"></div>
+</section>
+
+<section class="card" id="flow">
+  <h2><span class="no">2</span>데이터 플로우</h2>
+  <div class="desc">세 갈래 — <b style="color:var(--o)">강의 음성 → 자막 · 음성</b> / <b style="color:var(--g)">강의자료 → 번역 슬라이드</b> / <b style="color:var(--t)">화면 공유 · 필기</b></div>
+  <div id="flowSvg"></div><div class="cap" id="flowCap"></div>
+</section>
+
+<section class="card" id="seq">
+  <h2><span class="no">3</span>시퀀스 — 강의 음성 → 수강자 자막 · 번역 음성</h2>
+  <div class="desc">한 단계씩 차례로 켜지고, 점이 지금 오가는 요청을 따라 움직임<br>끝나면 처음부터 다시</div>
+  <div id="seqSvg"></div>
+  <div class="ctrl"><button id="seqPlay">일시 정지</button><button id="seqRestart">처음부터</button><span class="cap" id="seqCap" style="border:0;margin:0;padding:0"></span></div>
+</section>
+<footer>번역의 민족 · 최종 발표 자료 기준</footer>
+
+<script>
+const ONLY = new URLSearchParams(location.search).get("only");
+const EMBED = new URLSearchParams(location.search).get("embed");
+if (EMBED) { document.documentElement.classList.add("embed"); document.documentElement.dataset.embed = EMBED; }
+const ICON = {"user": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7\"/>", "monitor": "<rect x=\"2.5\" y=\"4\" width=\"19\" height=\"13\" rx=\"1.5\"/><path d=\"M8 21h8M12 17v4\"/>", "phone": "<rect x=\"6.5\" y=\"2\" width=\"11\" height=\"20\" rx=\"2.2\"/><path d=\"M10.5 18.5h3\"/>", "android": "<path d=\"M5 11a7 7 0 0 1 14 0v1H5z\"/><path d=\"M7.5 5.5 6 3.5M16.5 5.5 18 3.5\"/><rect x=\"5\" y=\"13\" width=\"14\" height=\"8\" rx=\"1.5\"/><circle cx=\"9.5\" cy=\"8.5\" r=\".6\" fill=\"currentColor\"/><circle cx=\"14.5\" cy=\"8.5\" r=\".6\" fill=\"currentColor\"/>", "kakao": "<path d=\"M12 3.5c-5 0-9 3.1-9 7 0 2.5 1.7 4.7 4.2 5.9L6.3 20l4-2.6c.6.1 1.1.1 1.7.1 5 0 9-3.1 9-7s-4-7-9-7z\"/>", "cloud": "<path d=\"M7 19h10.5a4.5 4.5 0 0 0 .6-8.96A6 6 0 0 0 6.6 9.1 5 5 0 0 0 7 19z\"/>", "server": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"5.5\" rx=\"1\"/><rect x=\"3\" y=\"9.3\" width=\"18\" height=\"5.5\" rx=\"1\"/><rect x=\"3\" y=\"15.6\" width=\"18\" height=\"5.5\" rx=\"1\"/><path d=\"M6.5 5.7h.01M6.5 12h.01M6.5 18.3h.01M10 5.7h7M10 12h7M10 18.3h7\"/>", "db": "<ellipse cx=\"12\" cy=\"5\" rx=\"8\" ry=\"2.8\"/><path d=\"M4 5v14c0 1.5 3.6 2.8 8 2.8s8-1.3 8-2.8V5\"/><path d=\"M4 9.7c0 1.5 3.6 2.8 8 2.8s8-1.3 8-2.8M4 14.4c0 1.5 3.6 2.8 8 2.8s8-1.3 8-2.8\"/>", "folder": "<path d=\"M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.2h8.5A1.5 1.5 0 0 1 21 8.7V18a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18z\"/><path d=\"M3 10.5h18\"/>", "shield": "<path d=\"M12 2.5 4.5 5.5v6c0 4.8 3.2 8.6 7.5 10 4.3-1.4 7.5-5.2 7.5-10v-6z\"/><path d=\"m8.8 12 2.3 2.3 4.2-4.6\"/>", "ai": "<path d=\"M12 2.5c.7 4.7 2.8 6.8 7.5 7.5-4.7.7-6.8 2.8-7.5 7.5-.7-4.7-2.8-6.8-7.5-7.5 4.7-.7 6.8-2.8 7.5-7.5z\"/><path d=\"M18.5 15.5c.3 1.9 1.1 2.7 3 3-1.9.3-2.7 1.1-3 3-.3-1.9-1.1-2.7-3-3 1.9-.3 2.7-1.1 3-3z\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5.2l3.4 2\"/>", "card": "<rect x=\"2.5\" y=\"5\" width=\"19\" height=\"14\" rx=\"2\"/><path d=\"M2.5 9.5h19M6 15h4\"/>", "cart": "<path d=\"M2.5 3.5h3l2.2 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 7.5H6.4\"/><circle cx=\"9.5\" cy=\"20\" r=\"1.4\"/><circle cx=\"17.5\" cy=\"20\" r=\"1.4\"/>", "bell": "<path d=\"M6 16V11a6 6 0 0 1 12 0v5l1.8 2.2H4.2z\"/><path d=\"M10 20.5a2 2 0 0 0 4 0\"/>", "bolt": "<path d=\"M13 2.5 5 13.5h6l-1 8 8-11h-6z\"/>", "doc": "<path d=\"M6 2.5h8.5L19 7v14.5H6z\"/><path d=\"M14 2.5V7.5h5M9 12h7M9 15.5h7M9 19h4\"/>", "gov": "<path d=\"M3 9.5 12 4l9 5.5zM4.5 20.5h15M3 22h18\"/><path d=\"M6.5 10.5v8M10 10.5v8M14 10.5v8M17.5 10.5v8\"/>", "git": "<circle cx=\"6\" cy=\"5.5\" r=\"2.3\"/><circle cx=\"6\" cy=\"18.5\" r=\"2.3\"/><circle cx=\"18\" cy=\"8.5\" r=\"2.3\"/><path d=\"M6 7.8v8.4M18 10.8c0 4-6 3.2-11 6\"/>", "chat": "<path d=\"M4 4.5h16a1.5 1.5 0 0 1 1.5 1.5v9.5A1.5 1.5 0 0 1 20 17H9l-4.5 3.5V17H4a1.5 1.5 0 0 1-1.5-1.5V6A1.5 1.5 0 0 1 4 4.5z\"/><path d=\"M7.5 9.5h9M7.5 12.8h6\"/>", "lock": "<rect x=\"4.5\" y=\"10.5\" width=\"15\" height=\"11\" rx=\"1.6\"/><path d=\"M8 10.5V7.5a4 4 0 0 1 8 0v3\"/>"};
+const NS = "http://www.w3.org/2000/svg";
+const CX = .866, SY = .5;
+const iso = (x, y, z = 0) => [(x - y) * CX, (x + y) * SY - z];
+const P = (p) => p[0].toFixed(1) + "," + p[1].toFixed(1);
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const TONE = {
+  g: ["#B9AEFF", "#7F70FF", "#6B5CFF", "#5B4CE6", "#4E40CC", "#3A2F99", "#D9D3FF", "#fff"],
+  o: ["#FFC29E", "#F08A4E", "#E86A2E", "#C9541C", "#B8481A", "#8F3713", "#FFD3B8", "#fff"],
+  t: ["#86DEC3", "#2FA889", "#1C9A78", "#0F8A6A", "#0C7559", "#085641", "#BDEBDD", "#fff"],
+  n: ["#FFFFFF", "#EFEEF5", "#E5E4EE", "#D6D4E2", "#CDCBDB", "#BAB8CC", "#AFADC2", "#1B1C2A"],
+};
+function defs() {
+  let s = '<defs><filter id="blur" x="-40%" y="-80%" width="180%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>';
+  for (const [k, c] of Object.entries(TONE)) {
+    s += `<linearGradient id="${k}T" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient>`;
+    s += `<linearGradient id="${k}L" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[2]}"/><stop offset="1" stop-color="${c[3]}"/></linearGradient>`;
+    s += `<linearGradient id="${k}R" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[4]}"/><stop offset="1" stop-color="${c[5]}"/></linearGradient>`;
+    s += `<linearGradient id="${k}C" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${c[2]}"/><stop offset=".55" stop-color="${c[3]}"/><stop offset="1" stop-color="${c[5]}"/></linearGradient>`;
+  }
+  for (const [id, c] of [["ar", "#8A918C"], ["arO", "#E86A2E"], ["arG", "#6B5CFF"]])
+    s += `<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${c}"/></marker>`;
+  return s + "</defs>";
+}
+function icon(k, cx, cy, size, color) {
+  const sc = size / 24;
+  return `<g transform="translate(${cx - size / 2} ${cy - size / 2}) scale(${sc})" fill="none" stroke="${color}" color="${color}" stroke-width="${1.8 / sc * sc}" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</g>`;
+}
+function plate({ x, y, w, d, t = 8, label, tone = "g", grid = 40 }) {
+  const A = iso(x, y, t), B = iso(x + w, y, t), C = iso(x + w, y + d, t), D = iso(x, y + d, t);
+  const C0 = iso(x + w, y + d), D0 = iso(x, y + d), B0 = iso(x + w, y);
+  const col = { g: ["#F1EFFF", "#C9C1FF"], t: ["#E8F6F1", "#9FD6C3"], o: ["#FFF3EB", "#F3C2A3"] }[tone];
+  let g = "";
+  for (let gx = x + grid; gx < x + w; gx += grid) g += `M${P(iso(gx, y, t))} L${P(iso(gx, y + d, t))} `;
+  for (let gy = y + grid; gy < y + d; gy += grid) g += `M${P(iso(x, gy, t))} L${P(iso(x + w, gy, t))} `;
+  return `<g><polygon points="${P(D)} ${P(C)} ${P(C0)} ${P(D0)}" fill="${col[1]}" opacity=".75"/>` +
+    `<polygon points="${P(B)} ${P(C)} ${P(C0)} ${P(B0)}" fill="${col[1]}" opacity=".5"/>` +
+    `<polygon points="${P(A)} ${P(B)} ${P(C)} ${P(D)}" fill="${col[0]}" stroke="${col[1]}" stroke-dasharray="6 4"/>` +
+    `<path d="${g}" stroke="${col[1]}" stroke-opacity=".35" fill="none"/>` +
+    (label ? `<text class="plab ${tone}" x="${C[0]}" y="${C[1] + 26}" text-anchor="middle">${esc(label)}</text>` : "") + "</g>";
+}
+function boxSvg(b, i) {
+  const { x, y, w, d, h, tone = "g", shape = "box", ic, title, sub, step, label = "below" } = b;
+  const c = TONE[tone];
+  const base = iso(x + w / 2, y + d / 2, 0), topC = iso(x + w / 2, y + d / 2, h);
+  let s = `<ellipse class="shadow" cx="${base[0]}" cy="${base[1] + 6}" rx="${(w + d) * .55}" ry="${(w + d) * .25}"/>`;
+  if (shape === "cyl") {             // DB 원통: 바닥 원이 등각 투영된 타원
+    const r = Math.min(w, d) / 2, rx = r * 1.2247, ry = r * .7071;
+    const ty = topC[1], by = base[1], cx = base[0];
+    s += `<path d="M${cx - rx},${ty} L${cx - rx},${by} A${rx},${ry} 0 0 0 ${cx + rx},${by} L${cx + rx},${ty} Z" fill="url(#${tone}C)" stroke="${c[5]}" stroke-width=".8"/>`;
+    for (const f of [.36, .68]) s += `<path d="M${cx - rx},${ty + (by - ty) * f} A${rx},${ry} 0 0 0 ${cx + rx},${ty + (by - ty) * f}" fill="none" stroke="${c[6]}" stroke-width="1.1" opacity=".8"/>`;
+    s += `<ellipse cx="${cx}" cy="${ty}" rx="${rx}" ry="${ry}" fill="url(#${tone}T)" stroke="${c[6]}" stroke-width="1.2"/>`;
+  } else {
+    const A = iso(x, y, h), B = iso(x + w, y, h), C = iso(x + w, y + d, h), D = iso(x, y + d, h);
+    const B0 = iso(x + w, y), C0 = iso(x + w, y + d), D0 = iso(x, y + d);
+    s += `<polygon points="${P(D)} ${P(C)} ${P(C0)} ${P(D0)}" fill="url(#${tone}L)" stroke="${c[5]}" stroke-width=".7" stroke-linejoin="round"/>`;
+    s += `<polygon points="${P(B)} ${P(C)} ${P(C0)} ${P(B0)}" fill="url(#${tone}R)" stroke="${c[5]}" stroke-width=".7" stroke-linejoin="round"/>`;
+    s += `<polygon points="${P(A)} ${P(B)} ${P(C)} ${P(D)}" fill="url(#${tone}T)" stroke="${c[6]}" stroke-width="1.1" stroke-linejoin="round"/>`;
+    s += `<polyline points="${P(D)} ${P(A)} ${P(B)}" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.2"/>`;
+  }
+  if (ic) {
+    const sz = Math.min(w, d) * .48;
+    s += `<ellipse cx="${topC[0]}" cy="${topC[1] + 1}" rx="${sz * .95}" ry="${sz * .6}" fill="${tone === "n" ? "#fff" : "rgba(0,0,0,.14)"}" stroke="${tone === "n" ? "#CFCDE0" : "rgba(255,255,255,.5)"}" stroke-width=".8"/>`;
+    s += icon(ic, topC[0], topC[1], sz, c[7]);
+  }
+  if (step != null) { const D = iso(x, y + d, h); s += `<g class="step"><circle cx="${D[0] + 2}" cy="${D[1] - 2}" r="9"/><text x="${D[0] + 2}" y="${D[1] + 2}" text-anchor="middle">${step}</text></g>`; }
+  const C0 = iso(x + w, y + d), A = iso(x, y, h), B0 = iso(x + w, y), D0 = iso(x, y + d), B = iso(x + w, y, h), D = iso(x, y + d, h);
+  let lx = C0[0], ly = C0[1] + 18, an = "middle";
+  if (label === "above") { lx = A[0]; ly = A[1] - (sub ? 24 : 10); }
+  else if (label === "right") { lx = B0[0] + 12; ly = (B[1] + B0[1]) / 2 - (sub ? 4 : -4); an = "start"; }
+  else if (label === "left") { lx = D0[0] - 12; ly = (D[1] + D0[1]) / 2 - (sub ? 4 : -4); an = "end"; }
+  s += `<text class="ttl" x="${lx}" y="${ly}" text-anchor="${an}">${esc(title)}</text>`;
+  if (sub) s += `<text class="sub" x="${lx}" y="${ly + 15}" text-anchor="${an}">${esc(sub)}</text>`;
+  return `<g class="box" data-id="${b.id}" style="--d:${i * 70}ms">${s}</g>`;
+}
+function pathSvg(p, z, part, i) {
+  const sp = p.pts.map(([x, y]) => iso(x, y, z));
+  const d = sp.map((q, j) => (j ? "L" : "M") + P(q)).join(" ");
+  const cls = `edge${p.dash ? " dash" : ""}${p.acc ? " acc" : ""}${p.grn ? " grn" : ""}`;
+  const mk = p.noArrow ? "" : `marker-end="url(#${p.acc ? "arO" : p.grn ? "arG" : "ar"})"` + (p.both ? ` marker-start="url(#${p.acc ? "arO" : p.grn ? "arG" : "ar"})"` : "");
+  let s = "";
+  if (part === "line") {
+    s += `<path class="${cls}" d="${d}" ${mk}/>`;
+    if (p.flow) {
+      const dur = p.dur || 2.6, dc = `dot${p.acc ? " acc" : ""}`;
+      s += `<circle r="4" class="${dc}"><animateMotion dur="${dur}s" repeatCount="indefinite" path="${d}"/></circle>`;
+      s += `<circle r="2.6" class="${dc} tail"><animateMotion dur="${dur}s" begin="-${dur / 2}s" repeatCount="indefinite" path="${d}"/></circle>`;
+    }
+  } else if (p.label) {
+    let bi = 1, best = -1;
+    if (p.seg != null) bi = p.seg + 1;
+    else for (let j = 1; j < sp.length; j++) { const L = Math.hypot(sp[j][0] - sp[j - 1][0], sp[j][1] - sp[j - 1][1]); if (L > best) { best = L; bi = j; } }
+    const mx = (sp[bi][0] + sp[bi - 1][0]) / 2 + (p.dx || 0), my = (sp[bi][1] + sp[bi - 1][1]) / 2 + (p.dy ?? -7);
+    s += `<text class="lbl" x="${mx}" y="${my}" text-anchor="middle">${esc(p.label)}</text>`;
+  }
+  return `<g class="path" data-from="${p.from || ""}" data-to="${p.to || ""}">${s}</g>`;
+}
+function scene(el, cap, { w, h, origin, plates = [], paths = [], boxes, extra = "", hint }) {
+  const z = 8;
+  const sorted = [...boxes].sort((a, b) => (a.x + a.w + a.y + a.d) - (b.x + b.w + b.y + b.d));
+  el.innerHTML = `<svg class="dg" viewBox="0 0 ${w} ${h}" xmlns="${NS}">${defs()}<g class="scene" transform="translate(${origin[0]} ${origin[1]})">` +
+    plates.map(plate).join("") + paths.map((p, i) => pathSvg(p, z, "line", i)).join("") +
+    sorted.map(boxSvg).join("") + paths.map((p, i) => pathSvg(p, z, "label", i)).join("") + `</g>${extra}</svg>`;
+  el.dataset.order = boxes.map((b) => b.id).join(",");
+  const sc = el.querySelector(".scene"), byId = Object.fromEntries(boxes.map((b) => [b.id, b]));
+  cap.innerHTML = hint;
+  sc.querySelectorAll(".box").forEach((g) => {
+    g.addEventListener("mouseenter", () => {
+      const id = g.dataset.id, rel = new Set([id]);
+      sc.querySelectorAll(".path").forEach((p) => {
+        const hot = p.dataset.from === id || p.dataset.to === id;
+        p.classList.toggle("hot", hot); p.classList.toggle("dim", !hot);
+        if (hot) { rel.add(p.dataset.from); rel.add(p.dataset.to); }
+      });
+      sc.querySelectorAll(".box").forEach((b) => b.classList.toggle("dim", !rel.has(b.dataset.id)));
+      sc.classList.add("hov");
+      const b = byId[id]; cap.innerHTML = `<b>${esc(b.title)}</b> — ${esc(b.detail || b.sub || "")}`; cap.classList.add("on");
+    });
+    g.addEventListener("mouseleave", () => { sc.classList.remove("hov"); cap.innerHTML = hint; cap.classList.remove("on"); });
+  });
+}
+
+/* ① 아키텍처 */
+const renderArch = () => scene(document.getElementById("archSvg"), document.getElementById("archCap"), {
+  w: 1300, h: 570, origin: [600, 20], hint: "상자에 마우스를 올리면 연결된 곳만 밝게 남고 설명이 나옵니다",
+  plates: [
+    { x: 0, y: 0, w: 320, d: 350, label: "강의자 노트북 1대 · VRAM 6GB GPU", tone: "g" },
+    { x: 420, y: 40, w: 250, d: 250, label: "수강자 브라우저 · 서버 없이", tone: "t" },
+  ],
+  paths: [
+    { pts: [[180, 64], [180, 120]], from: "lui", to: "srv", flow: true, grn: true },
+    { pts: [[150, 125], [74, 125]], from: "srv", to: "asr", both: true, flow: true, acc: true },
+    { pts: [[150, 215], [74, 215]], from: "srv", to: "nmt", both: true, flow: true, acc: true, dur: 3 },
+    { pts: [[195, 230], [195, 305], [74, 305]], from: "srv", to: "ocr", both: true, flow: true, acc: true, dur: 3.4, label: "모델 호출 직전 GPU 락 · 순서대로", seg: 1, dy: 18 },
+    { pts: [[240, 160], [340, 160], [340, 110], [450, 110]], from: "srv", to: "sui", flow: true, grn: true, label: "WebSocket · 자막 · 번역 (LAN)", seg: 2, dy: -8 },
+    { pts: [[210, 42], [485, 42], [485, 80]], from: "lui", to: "sui", flow: true, grn: true, dash: true, dur: 2, label: "WebRTC 화면 트랙", seg: 0, dy: -8 },
+    { pts: [[485, 140], [485, 200]], from: "sui", to: "cvs", flow: true, grn: true },
+    { pts: [[520, 115], [627, 115], [627, 200]], from: "sui", to: "tts", flow: true, acc: true, label: "번역 문장", seg: 1, dx: 44, dy: 2 },
+  ],
+  boxes: [
+    { id: "lui", x: 150, y: 20, w: 60, d: 44, h: 18, tone: "n", ic: "monitor", title: "강의자 화면", sub: "React · 강의 음성 · 자료 → 서버", label: "above", detail: "강의자료 업로드, 마이크 켜고 강의 시작, 판서 · 원본/번역 토글. 화면은 WebRTC 트랙으로 수강자에게 바로" },
+    { id: "srv", x: 150, y: 120, w: 90, d: 110, h: 40, tone: "g", ic: "server", title: "강의 서버", sub: "강의자 노트북에서 실행", label: "below", detail: "강의 음성 · 강의자료를 모델에 넘기고, 나온 자막 · 번역을 WebSocket 이벤트로 수강자에게. 외부 클라우드 · API 없음" },
+    { id: "asr", x: 20, y: 105, w: 54, d: 40, h: 22, tone: "o", ic: "ai", title: "Whisper int8", sub: "강의 음성 → 원문 자막", label: "left", detail: "GPU 하나를 여러 모델이 나눠 써서 밀리던 것을 모델 호출 직전 락으로 순서대로 처리 → 4.8초에서 3.4초" },
+    { id: "nmt", x: 20, y: 195, w: 54, d: 40, h: 22, tone: "o", ic: "ai", title: "NLLB-200", sub: "번역 · 전문 용어 사전", label: "left", detail: "원문 자막과 강의자료 글을 번역. 강의 전문 용어는 사전으로 맞춤" },
+    { id: "ocr", x: 20, y: 285, w: 54, d: 40, h: 22, tone: "o", ic: "doc", title: "Qwen3-VL · Surya", sub: "강의자료 글자 인식", label: "left", detail: "올린 강의자료에서 글자와 위치를 읽어 번역에 넘김" },
+    { id: "sui", x: 450, y: 80, w: 70, d: 60, h: 30, tone: "t", ic: "monitor", title: "수강자 화면", sub: "React · Zustand 단일 store", label: "right", detail: "자막 · 번역 · 슬라이드 이벤트를 store 한 곳에 모으고, 요청 → 완료 단계로 나눠 도착 순서가 달라도 화면이 어긋나지 않게 함" },
+    { id: "cvs", x: 455, y: 200, w: 60, d: 44, h: 18, tone: "t", ic: "doc", title: "Canvas 3개 레이어", sub: "영상 · 번역 · 필기", label: "below", detail: "영상 프레임이 바뀌어도 번역 · 필기 레이어는 다시 그리지 않음 → 화면 공유 지연 300~500ms에서 50ms 이하" },
+    { id: "tts", x: 600, y: 200, w: 54, d: 40, h: 22, tone: "o", ic: "ai", title: "Piper TTS", sub: "웹 어셈블리 · VAD · ONNX", label: "below", detail: "번역 음성을 수강자 브라우저에서 만듦. 음성 대신 자막 글자만 보내 데이터 8,000배 감소, 전체 2초 이하" },
+  ],
+});
+
+/* ② 데이터 플로우 */
+const R = { w: 58, d: 42, h: 24 };
+const row = (x, i) => ({ x, y: 20 + i * 120, ...R });
+const renderFlow = () => scene(document.getElementById("flowSvg"), document.getElementById("flowCap"), {
+  w: 1300, h: 730, origin: [640, 30], hint: "번호 순서대로 자료가 흐릅니다 — 상자에 마우스를 올려 단계 설명 보기",
+  plates: [{ x: 0, y: 0, w: 720, d: 600, tone: "g", grid: 60 }],
+  paths: [
+    { pts: [[49, 62], [49, 140]], from: "a1", to: "a2", label: "강의 음성", dx: 40, dy: 3, flow: true, grn: true },
+    { pts: [[49, 182], [49, 260]], from: "a2", to: "a3", label: "원문 자막", dx: 40, dy: 3, flow: true, acc: true },
+    { pts: [[49, 302], [49, 380]], from: "a3", to: "a4", label: "번역 문장", dx: 40, dy: 3, flow: true, acc: true },
+    { pts: [[49, 422], [49, 500]], from: "a4", to: "a5", label: "글자만 (LAN)", dx: 48, dy: 3, flow: true, grn: true },
+    { pts: [[349, 62], [349, 140]], from: "b1", to: "b2", label: "자료 파일", dx: 40, dy: 3, flow: true, grn: true },
+    { pts: [[349, 182], [349, 260]], from: "b2", to: "b3", label: "글자 · 위치", dx: 44, dy: 3, flow: true, acc: true },
+    { pts: [[349, 302], [349, 380]], from: "b3", to: "b4", label: "번역 결과", dx: 40, dy: 3, flow: true, acc: true },
+    { pts: [[349, 422], [349, 500]], from: "b4", to: "b5", label: "완료된 것만", dx: 44, dy: 3, flow: true, grn: true },
+    { pts: [[649, 62], [649, 140]], from: "c1", to: "c2", label: "화면 · 판서", dx: 44, dy: 3, flow: true, grn: true },
+    { pts: [[649, 182], [649, 260]], from: "c2", to: "c3", label: "영상 트랙", dx: 40, dy: 3, flow: true, grn: true },
+    { pts: [[649, 302], [649, 380]], from: "c3", to: "c4", label: "필기 · 토글 입력", dx: 54, dy: 3, flow: true, grn: true },
+    { pts: [[649, 422], [649, 500]], from: "c4", to: "c5", label: "바뀐 층만", dx: 40, dy: 3, flow: true, grn: true },
+  ],
+  boxes: [
+    { id: "a1", step: 1, ...row(20, 0), tone: "n", ic: "user", title: "강의자 마이크", sub: "강의자 화면에서 강의 시작", label: "left", detail: "강의자 화면에서 마이크를 켜고 강의를 시작하면 음성이 강의자 노트북으로" },
+    { id: "a2", step: 2, ...row(20, 1), tone: "o", ic: "ai", title: "Whisper int8", sub: "음성 → 원문 자막", label: "left", detail: "강의자 노트북 GPU에서 음성 인식. 모델 호출 직전 GPU 락으로 다른 모델과 순서대로" },
+    { id: "a3", step: 3, ...row(20, 2), tone: "o", ic: "ai", title: "NLLB-200", sub: "번역 · 전문 용어 사전", label: "left", detail: "원문 자막을 번역하고 전문 용어는 사전으로 맞춤" },
+    { id: "a4", step: 4, ...row(20, 3), tone: "g", ic: "server", title: "WebSocket 자막 이벤트", sub: "음성 대신 글자만", label: "left", detail: "번역 음성을 보내지 않고 자막 글자만 보내 데이터 8,000배 감소" },
+    { id: "a5", step: 5, ...row(20, 4), tone: "t", ic: "monitor", title: "자막 · 번역 음성", sub: "수강자 브라우저 Piper TTS", label: "left", detail: "수강자 브라우저가 웹 어셈블리로 번역 음성을 만들고 화면 · 음성 싱크를 맞춤 → 전체 2초 이하" },
+    { id: "b1", step: 1, ...row(320, 0), tone: "n", ic: "folder", title: "강의자료 업로드", sub: "강의자 화면", label: "left", detail: "강의자가 강의자료를 올림" },
+    { id: "b2", step: 2, ...row(320, 1), tone: "o", ic: "doc", title: "Qwen3-VL · Surya", sub: "글자 인식(OCR)", label: "left", detail: "슬라이드에서 글자와 위치를 읽음" },
+    { id: "b3", step: 3, ...row(320, 2), tone: "o", ic: "ai", title: "NLLB-200 번역", sub: "같은 번역 모델", label: "left", detail: "읽은 글자를 번역해 결과를 이벤트로 보냄" },
+    { id: "b4", step: 4, ...row(320, 3), tone: "g", ic: "db", title: "Zustand 단일 store", sub: "요청 → 완료 단계", label: "left", detail: "슬라이드 · 번역 · 자막을 요청 → 완료 단계로 나눠 한 곳에. 도착 순서가 달라도 완료된 것만 화면에" },
+    { id: "b5", step: 5, ...row(320, 4), tone: "t", ic: "monitor", title: "번역 슬라이드", sub: "원본/번역 토글", label: "left", detail: "번역을 슬라이드 위에 겹쳐 보여 주고, 토글 입력도 store를 거쳐 수강자 화면까지 같이 바뀜" },
+    { id: "c1", step: 1, ...row(620, 0), tone: "n", ic: "monitor", title: "강의자 화면 공유", sub: "판서 · 커서", label: "left", detail: "강의자가 화면을 공유하고 판서함" },
+    { id: "c2", step: 2, ...row(620, 1), tone: "g", ic: "bolt", title: "WebRTC 트랙", sub: "JPEG 반복 전송 대신", label: "left", detail: "프레임 사이 압축 · 하드웨어 인코딩 · 네트워크 상태에 따라 화질 자동 조절" },
+    { id: "c3", step: 3, ...row(620, 2), tone: "t", ic: "doc", title: "영상 레이어", sub: "Canvas ① 영상", label: "left", detail: "영상 프레임은 영상 레이어에만 그림" },
+    { id: "c4", step: 4, ...row(620, 3), tone: "g", ic: "db", title: "store 갱신", sub: "필기 · 토글 입력", label: "left", detail: "필기 입력을 store에 반영해 수강자 화면에 같은 필기가 그려지게 함" },
+    { id: "c5", step: 5, ...row(620, 4), tone: "t", ic: "doc", title: "번역 · 필기 레이어", sub: "Canvas ② 번역 ③ 필기", label: "left", detail: "영상이 바뀌어도 번역 · 필기는 다시 그리지 않음 → 300~500ms에서 50ms 이하, 멈춤(Freeze) 0" },
+  ],
+  extra: `<text class="plab o" x="${640 + (49 - 600) * CX}" y="${40 + (49 + 600) * SY + 8}" text-anchor="middle">강의 음성 → 자막 · 음성</text>` +
+         `<text class="plab" x="${640 + (349 - 600) * CX}" y="${40 + (349 + 600) * SY + 8}" text-anchor="middle">강의자료 → 번역 슬라이드</text>` +
+         `<text class="plab t" x="${640 + (649 - 600) * CX}" y="${40 + (649 + 600) * SY + 8}" text-anchor="middle">화면 공유 · 필기</text>`,
+});
+
+/* ③ 시퀀스 */
+const renderSeq = () => {
+  const actors = [
+    { name: "강의자 화면", tone: "n", ic: "monitor" }, { name: "강의 서버", tone: "g", ic: "server" },
+    { name: "AI 모델 (GPU)", tone: "o", ic: "ai" }, { name: "수강자 화면", tone: "t", ic: "monitor" },
+  ];
+  const M = [
+    [0, 1, "강의 음성"], [1, 2, "GPU 락을 잡고 Whisper int8 음성 인식"],
+    [2, 1, "원문 자막", 1], [1, 2, "NLLB-200 번역 · 전문 용어 사전"],
+    [2, 1, "번역 문장", 1], [1, 3, "WebSocket 자막 이벤트 — 음성 대신 글자만 (LAN)"],
+    [3, 3, "store에 요청 → 완료 단계로 반영"], [3, 3, "Piper TTS(웹 어셈블리)로 번역 음성 · 싱크"],
+    [0, 3, "WebRTC 화면 트랙 → 영상 레이어만 다시 그림"],
+  ];
+
+  const W = 1060, pad = 130, top = 150, rh = 46, H = top + M.length * rh + 20;
+  const xs = actors.map((_, i) => pad + i * (W - pad * 2) / (actors.length - 1));
+  let s = `<svg class="dg" viewBox="0 0 ${W} ${H}" xmlns="${NS}">${defs()}`;
+  actors.forEach((a, i) => {
+    s += `<line class="life" x1="${xs[i]}" y1="118" x2="${xs[i]}" y2="${H - 6}"/>`;
+    s += `<g transform="translate(${xs[i] - 5.2} 28)">${boxSvg({ id: "a" + i, x: 0, y: 0, w: 52, d: 40, h: 26, tone: a.tone, ic: a.ic, shape: a.shape, title: a.name, label: "below" }, i)}</g>`;
+  });
+  M.forEach(([f, t, l, back], i) => {
+    const y = top + i * rh + 12, x1 = xs[f], x2 = xs[t], self = f === t, dir = x2 > x1 ? 1 : -1;
+    const tone = actors[t].tone === "n" ? "" : actors[t].tone;
+    s += `<g class="row" data-i="${i}"><rect class="band" x="40" y="${y - rh / 2}" width="${W - 80}" height="${rh}" rx="6"/>`;
+    s += `<text class="rno" x="58" y="${y + 4}" text-anchor="middle">${String(i + 1).padStart(2, "0")}</text>`;
+    s += `<rect class="act ${tone}" x="${x2 - 4}" y="${y - 12}" width="8" height="24" rx="2"/>`;
+    if (self) {
+      const g = f === actors.length - 1 ? -1 : 1;  // 맨 오른쪽 배우는 왼쪽으로 고리
+      s += `<path class="edge grn" d="M${x1 + g * 4},${y - 9} L${x1 + g * 34},${y - 9} L${x1 + g * 34},${y + 9} L${x1 + g * 6},${y + 9}" marker-end="url(#arG)"/>`;
+      s += `<text class="lbl" x="${x1 + g * 42}" y="${y + 4}" text-anchor="${g < 0 ? "end" : "start"}">${esc(l)}</text>`;
+    } else {
+      const c = t === 2 || f === 2 ? "acc" : "grn";
+      s += `<line class="edge ${c}${back ? " dash" : ""}" x1="${x1 + dir * 4}" y1="${y}" x2="${x2 - dir * 6}" y2="${y}" marker-end="url(#${c === "acc" ? "arO" : "arG"})"/>`;
+      s += `<text class="lbl" x="${(x1 + x2) / 2}" y="${y - 8}" text-anchor="middle">${esc(l)}</text>`;
+    }
+    s += `</g>`;
+  });
+  s += `<circle id="seqDot" r="6" class="dot" cx="-20" cy="-20"/></svg>`;
+  const el = document.getElementById("seqSvg"); el.innerHTML = s;
+  const rows = [...el.querySelectorAll(".row")], dot = el.querySelector("#seqDot"), cap = document.getElementById("seqCap");
+  let i = -1, t0 = 0, playing = true, raf;
+  const STEP = 1500;
+  function show(k) {
+    rows.forEach((r, j) => { r.classList.toggle("on", j <= k); r.classList.toggle("now", j === k); });
+    cap.textContent = k >= 0 ? `${k + 1} / ${M.length} — ${M[k][2]}` : "";
+  }
+  function tick(now) {
+    if (!t0) t0 = now;
+    draw(now - t0);
+    raf = requestAnimationFrame(tick);
+  }
+  function draw(ms) {
+    const total = (M.length + 2) * STEP, el2 = ms % total, k = Math.floor(el2 / STEP);
+    if (k !== i) { i = k; show(Math.min(k, M.length - 1)); }
+    if (k < M.length) {
+      const [f, t] = M[k], y = top + k * rh + 12, p = Math.min(1, (el2 % STEP) / (STEP * .7)), e = p < .5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2;
+      let x, yy = y;
+      if (f === t) { const g = f === actors.length - 1 ? -1 : 1, L = 30 * 2 + 18, q = e * L; x = xs[f] + g * (q < 30 ? q : q < 48 ? 30 : 30 - (q - 48)); yy = q < 30 ? y - 9 : q < 48 ? y - 9 + (q - 30) : y + 9; }
+      else x = xs[f] + (xs[t] - xs[f]) * e;
+      dot.setAttribute("cx", x); dot.setAttribute("cy", yy);
+      dot.setAttribute("class", "dot" + (f === 2 || t === 2 ? " acc" : ""));
+    } else dot.setAttribute("cx", -20);
+  }
+  window.seqDraw = draw;
+  if (ONLY) return;
+  raf = requestAnimationFrame(tick);
+  let pausedAt = 0;
+  document.getElementById("seqPlay").onclick = (e) => {
+    playing = !playing; e.target.textContent = playing ? "일시 정지" : "다시 재생";
+    if (playing) { t0 += performance.now() - pausedAt; raf = requestAnimationFrame(tick); } else { pausedAt = performance.now(); cancelAnimationFrame(raf); }
+  };
+  document.getElementById("seqRestart").onclick = () => {
+    t0 = 0; i = -1;
+    if (!playing) { playing = true; document.getElementById("seqPlay").textContent = "일시 정지"; raf = requestAnimationFrame(tick); }
+  };
+};
+
+/* 영상 모드: ?only=arch|flow|seq — 그림 하나만 1920×1080 에 채우고, 녹화기가 startVideo() 를 부르면 시작 */
+const RENDER = { arch: renderArch, flow: renderFlow, seq: renderSeq };
+if (EMBED && RENDER[EMBED]) RENDER[EMBED]();  // 숨은 그림의 그라데이션 id를 빌려 쓰면 색이 빠져서, 보이는 그림 하나만 그림
+else if (!ONLY) Object.values(RENDER).forEach((f) => f());
+else {
+  document.body.classList.add("video");
+  document.getElementById(ONLY).classList.add("sel");
+  // 녹화기가 frame(ms) 로 시각을 정해 줌: CSS 애니메이션 · SVG 움직임 · 상자 비추기 · 시퀀스를 모두 그 시각으로 맞춤
+  let gs, cur = -1;
+  window.startVideo = () => {
+    RENDER[ONLY]();
+    const host = document.getElementById(ONLY + "Svg");
+    gs = (host.dataset.order || "").split(",").filter(Boolean).map((id) => host.querySelector(`.box[data-id="${id}"]`));
+    const cap = document.querySelector(`#${ONLY} .cap`); if (cap && ONLY !== "seq") cap.innerHTML = "번역의 민족 구성 요소를 하나씩 살펴봅니다";
+  };
+  window.frame = (ms) => {
+    document.getAnimations().forEach((a) => { a.pause(); a.currentTime = ms; });
+    document.querySelectorAll("svg.dg").forEach((s) => { s.pauseAnimations(); s.setCurrentTime(ms / 1000); });
+    if (ONLY === "seq") window.seqDraw(ms);
+    else {                               // 2.6초부터 상자를 하나씩 2.4초씩 비추며 설명 띄우기
+      const k = ms < 2600 ? -1 : Math.floor((ms - 2600) / 2400);
+      if (k !== cur) {
+        if (gs[cur]) gs[cur].dispatchEvent(new Event("mouseleave"));
+        if (gs[k]) gs[k].dispatchEvent(new Event("mouseenter"));
+        cur = k;
+      }
+    }
+    return new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  };
+}
+</script>
+</body></html>

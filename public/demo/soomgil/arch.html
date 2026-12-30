@@ -397,7 +397,8 @@ const renderSeq = () => {
 
 /* 영상 모드: ?only=arch|flow|seq — 그림 하나만 1920×1080 에 채우고, 녹화기가 startVideo() 를 부르면 시작 */
 const RENDER = { arch: renderArch, flow: renderFlow, seq: renderSeq };
-if (!ONLY) Object.values(RENDER).forEach((f) => f());
+if (EMBED && RENDER[EMBED]) RENDER[EMBED]();  // 숨은 그림의 그라데이션 id를 빌려 쓰면 색이 빠져서, 보이는 그림 하나만 그림
+else if (!ONLY) Object.values(RENDER).forEach((f) => f());
 else {
   document.body.classList.add("video");
   document.getElementById(ONLY).classList.add("sel");
