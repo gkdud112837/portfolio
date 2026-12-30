@@ -2192,19 +2192,18 @@ a.role-node { display:block; text-decoration:none; }
 .proj-role-list{display:grid;grid-template-columns:max-content minmax(0,1fr)}
 .proj-role-list>div{display:grid;grid-template-columns:subgrid;grid-column:1/-1}
 .proj-role-list .rk{min-width:0}
-/* 구현 내용: 제목만 보이고, 누르면 아래 카드로 상세 */
-.proj-role-list .rk-tog{cursor:pointer}
-.impl-more>summary{list-style:none;cursor:pointer}
-.impl-more>summary::-webkit-details-marker{display:none}
+/* 구현 내용: 제목만 보이고, 제목을 누르면 그 항목 상세만 아래 카드로 */
 .impl-titles{margin:0;padding:0;list-style:none;display:grid;gap:2px}
 .impl-titles,.impl-titles li{font-size:17.5px !important;line-height:1.65}
 @media (max-width:720px){.impl-titles,.impl-titles li{font-size:16px !important}}
-.impl-titles li{position:relative;padding-left:14px;font-weight:800;color:#101522}
+.impl-titles li{position:relative;padding-left:14px}
 .impl-titles li::before{content:"";position:absolute;left:0;top:.8em;width:5px;height:5px;border-radius:50%;background:#6b5cff}
-.impl-tog{display:inline-block;margin-top:6px;font-size:15px;font-weight:900;color:var(--violet)}
-.impl-tog::after{content:"자세히 보기 ▾"}
-.impl-more[open] .impl-tog::after{content:"접기 ▴"}
-.impl-card{margin-top:12px;padding:18px 20px;border-radius:16px;background:#fff;box-shadow:0 1px 3px rgba(16,21,34,.06),0 8px 22px rgba(91,67,224,.12)}
+.impl-it>summary{list-style:none;cursor:pointer;font-weight:800;color:#101522}
+.impl-it>summary::-webkit-details-marker{display:none}
+.impl-it>summary::after{content:"▾";margin-left:6px;font-size:.8em;color:var(--violet)}
+.impl-it[open]>summary::after{content:"▴"}
+.impl-it>summary:hover{color:var(--violet)}
+.impl-card{margin:6px 0 10px;padding:14px 18px;border-radius:14px;background:#fff;color:#344054;word-break:keep-all;box-shadow:0 1px 3px rgba(16,21,34,.06),0 8px 22px rgba(91,67,224,.12)}
 @media (max-width:720px){.proj-role-list{font-size:16px}.proj-role-list .impl-list,.proj-role-list .impl-list li{font-size:16px !important}}
 .tag-ic{display:inline-flex;align-items:center;gap:7px}
 .tag-ic svg{width:18px;height:18px;flex:none}
