@@ -3433,10 +3433,10 @@ window.addEventListener('message', (e) => {
     let svg = pf.querySelector(':scope > .pf-svg');
     if (!svg) { svg = document.createElementNS(NS,'svg'); svg.setAttribute('class','pf-svg'); svg.innerHTML = '<defs><marker id="pfh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6b5cff"/></marker></defs>'; pf.appendChild(svg); }
     svg.querySelectorAll('path.pf-l, text').forEach((e) => e.remove());
-    const add = (d, label, lx, ly) => {
+    const add = (d, label, lx, ly, anchor, noHead) => {
       const p = document.createElementNS(NS,'path'); p.setAttribute('d', d); p.setAttribute('class','pf-l');
-      p.setAttribute('fill','none'); p.setAttribute('stroke','#6b5cff'); p.setAttribute('stroke-width','2'); p.setAttribute('marker-end','url(#pfh)'); svg.appendChild(p);
-      if (label) { const t = document.createElementNS(NS,'text'); t.setAttribute('x', lx); t.setAttribute('y', ly); t.setAttribute('fill','#6b5cff'); t.setAttribute('font-size','13'); t.setAttribute('font-weight','800'); t.textContent = label; svg.appendChild(t); }
+      p.setAttribute('fill','none'); p.setAttribute('stroke','#6b5cff'); p.setAttribute('stroke-width','2'); if (!noHead) p.setAttribute('marker-end','url(#pfh)'); svg.appendChild(p);
+      if (label) { const t = document.createElementNS(NS,'text'); t.setAttribute('x', lx); t.setAttribute('y', ly); t.setAttribute('fill','#6b5cff'); t.setAttribute('font-size','13'); t.setAttribute('font-weight','800'); if (anchor) t.setAttribute('text-anchor', anchor); t.textContent = label; svg.appendChild(t); }
     };
     pf.querySelectorAll('[data-pf-from]').forEach((from, i) => {
       const key = from.dataset.pfFrom, to = pf.querySelector('[data-pf-to="' + key + '"]');
@@ -3444,9 +3444,14 @@ window.addEventListener('message', (e) => {
       const a = R(from), b = R(to), lane = from.closest('.pf-lane'), lb = R(lane);
       const busY = lb.b + 8 + i * 6;
       if (key === 'demand') {
-        // 판매량 → 재고: 레인 아래로 내려와 에이전트 오른쪽으로 들어감
-        const gx = b.r + 12;
-        add(`M${a.cx} ${a.b} V${busY} H${gx} V${b.cy} H${b.r + 2}`, '판매량 예측 모델', gx + 4, busY + 14);
+        // 판매량 → 재고: 곧장 내려와 안내 에이전트 뒤를 지나 재고 왼쪽으로 들어감
+        const via = pf.querySelector('[data-pf-via="demand"]'), v = via ? R(via) : null;
+        if (v) { add(`M${a.cx} ${a.b} V${v.t}`, '판매량 예측 모델', a.cx + 6, lb.b + 15, null, true); add(`M${a.cx} ${v.b} V${b.cy} H${b.l - 2}`); }
+        else add(`M${a.cx} ${a.b} V${b.cy} H${b.l - 2}`, '판매량 예측 모델', a.cx + 6, lb.b + 15);
+      } else if (key === 'price') {
+        // 시세 → 세 에이전트: 곧장 내려와 묶음 오른쪽(첫 에이전트 높이)으로 들어감
+        const f = R(to.querySelector('.pf-n') || to);
+        add(`M${a.cx} ${a.b} V${f.cy} H${b.r + 2}`, '시세 예측 모델 → 세 에이전트', a.cx - 6, lb.b + 15, 'end');
       } else {
         const tx = key === 'price' ? b.cx - 40 : b.cx;
         add(`M${a.cx} ${a.b} V${busY} H${tx} V${b.t - 2}`, key === 'price' ? '시세 예측 모델 → 세 에이전트' : '다시 학습한 모델', Math.min(a.cx, tx) + 6, busY - 5);
