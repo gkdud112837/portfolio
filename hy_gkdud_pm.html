@@ -2096,6 +2096,15 @@ a.role-node { display:block; text-decoration:none; }
 .role-fit .pp-lg li.is-top, .role-fit .pp-lg li.is-top b { font-size:18px; }
 .role-fit .pp-lg li b { font-size:17px; }
 .role-fit .pp-lg i { width:13px; height:13px; }
+/* 01 그래프: 범례가 칸 아래로 잘리지 않게 여백 정리 */
+.role-fit .sl-find2 .pf { margin-top:0; gap:0; }
+.role-fit .sl-find2 .pp { gap:8px; }
+.role-fit .sl-find2 .pp-pie { width:96px; height:96px; }
+.role-fit .sl-find2 .pp-lg { gap:2px; }
+.role-fit .sl-find2 .pp-lg li { line-height:1.25; }
+.role-fit .sl-find2 .pb { row-gap:5px; }
+@media (min-width:721px) and (max-width:1199px) { .role-fit .sl-find2 .pf-t { font-size:14px; } .role-fit .sl-find2 .pb-r span, .role-fit .sl-find2 .pb-r em { font-size:14px; } .role-fit .sl-find2 .pp-lg li, .role-fit .sl-find2 .pp-lg li b, .role-fit .sl-find2 .pp-lg li.is-top, .role-fit .sl-find2 .pp-lg li.is-top b { font-size:13.5px; } .role-fit .sl-find2 .pp-lg span { white-space:nowrap; } }
+@media (min-width:721px) and (max-width:1000px) { .role-fit .role-card .sl-visual.sl-find2 { height:auto; grid-template-columns:1fr; gap:18px; } }
 .role-fit .sl-chart { padding:14px 24px 12px; }
 .role-fit .ch-head b { font-size:21px; }
 .role-fit .ch-legend { font-size:18px; gap:8px; }
