@@ -1483,6 +1483,24 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 .pp-badges { display:flex; justify-content:center; gap:8px; }
 .pp-badges span { padding:5px 12px; border-radius:999px; background:#101522; color:#fff; font-size:12px; font-weight:900; }
 .od-ill{display:grid;gap:14px;margin-top:6px}
+.odf{display:grid;gap:0;width:100%}
+.odf-zone{border:2px solid #8b7dff;border-radius:16px;background:#fff;padding:12px 14px;display:grid;gap:10px}
+.odf-zone--cl{border-style:dashed;border-color:#b9b0ff;background:#faf9ff}
+.odf-zt{font-size:17px;font-weight:900;color:#4b3fd6}.odf-zt small{margin-left:6px;font-size:16px;font-weight:700;color:#667085}
+.odf-row{display:flex;align-items:center;gap:6px}
+.odf-zone:not(.odf-zone--cl) .odf-row{display:grid;grid-template-columns:84px auto 1fr auto 1fr auto 118px}
+.odf-zone--cl .odf-row{display:grid;grid-template-columns:84px auto 1fr auto 118px}
+.odf-in,.odf-out{text-align:center}
+.odf-a{font-style:normal;font-weight:900;color:#b9b0ff;flex:none}
+.odf-in{flex:none;padding:6px 10px;border-radius:10px;background:#f2f4f7;font-size:16px;font-weight:800;color:#475467;white-space:nowrap}
+.odf-m{flex:1;min-width:0;display:grid;justify-items:center;padding:6px 8px;border:1px solid #d9d3ff;border-radius:10px;text-align:center}
+.odf-m small{font-size:16px;font-weight:700;color:#98a2b3}.odf-m b{font-size:17px;font-weight:900;color:#101522;white-space:nowrap}.odf-m em{font-style:normal;font-size:16px;font-weight:800;color:#6b5cff}
+.odf-out{flex:none;padding:6px 10px;border-radius:10px;background:#6b5cff;font-size:16px;font-weight:800;color:#fff;white-space:nowrap}
+.odf-link{justify-self:center;display:flex;flex-direction:column;align-items:center;padding:4px 0}
+.odf-link::before,.odf-link::after{content:"";width:3px;height:10px;background:#8b7dff}
+.odf-link span{padding:3px 12px;border-radius:999px;background:#101522;color:#fff;font-size:16px;font-weight:900}
+.od-ill{margin-top:14px}
+
 .od-ill img{display:block;width:100%;height:auto;background:#fff;border:1px solid #e4e0ff;border-radius:16px;padding:10px 12px}
 
 /* 03 점수 막대 */
@@ -2430,12 +2448,7 @@ a.role-node { display:block; text-decoration:none; }
 </div></article></div><div class="xs-sec"><h3 class="xs-h">온디바이스 AI</h3><article class="xs-case"><div class="xs-case-h"><b>번역의 민족</b><span>AI 기반 실시간 강의 번역</span></div><div class="xs-flow xs-flow--bm"><div><em>문제</em><ul class="as-points"><li>외국인 유학생이 수업을 알아듣지 못해 <b>진도를 따라오지 못함</b></li><li>강의를 매번 따로 번역해 올리면 <b>진도가 늦어짐</b></li></ul></div><div><em>AI 도입</em><div class="bm-tbl"><span class="bm-th">실행</span><span class="bm-th">입력</span><span class="bm-th">모델</span><span class="bm-th">화면</span><span class="bm-run">강의자<br>노트북 1대<small>VRAM 6GB<br>GPU</small></span><span class="bm-in">강의자료</span><span class="bm-ms"><span class="bm-m"><b>OCR</b>Qwen3-VL · Surya</span><span class="bm-m"><b>MT</b>NLLB-200</span></span><span class="bm-out">슬라이드 위 번역 · 원본/번역 토글</span><span class="bm-in">강의자 음성</span><span class="bm-ms"><span class="bm-m"><b>ASR</b>Whisper int8</span><span class="bm-m"><b>MT</b>NLLB-200 · 용어 사전</span></span><span class="bm-out">수강자 실시간 자막</span><span class="bm-run bm-run--one">수강자 노트북</span><span class="bm-in">번역 자막</span><span class="bm-ms"><span class="bm-m"><b>TTS</b>Piper · <em class="bm-where">수강자 브라우저에서 실행(웹 어셈블리)</em></span></span><span class="bm-out">번역 음성</span></div></div><div><em>결과</em><ul class="as-points bm-res"><li>강의가 <b>번역 자료 · 자막 · 음성</b>으로 <br>실시간 번역됨.</li><li>AI 파이프라인 지연 <b>4.8초 → 2초 이하</b>, 기업 요구 충족</li><li>고사양 장비 · 클라우드 없이 <b>강의자 노트북 1대</b>로 동작, 외부 API 비용 없음 · LAN으로 강의실 단위 도입</li><li>화면 공유 지연 <b>300~500ms → 50ms 이하</b>, 자막 · 슬라이드가 어긋나지 않음</li></ul></div></div>
       <article class="ai-item as">
         <div class="as-visual as-pipe" aria-label="온디바이스 번역 흐름">
-          <div class="pp-row">
-            <div class="pp-step"><small>음성 인식</small><b>Whisper</b><em>int8 양자화</em></div><i></i>
-            <div class="pp-step"><small>번역</small><b>NLLB-200</b><em>전문 용어 사전</em></div><i></i>
-            <div class="pp-step"><small>음성 합성</small><b>Piper TTS</b><em>WASM</em></div>
-          </div>
-          <div class="pp-row pp-row--sub"><div class="pp-step pp-step--sm"><small>자료 인식</small><b>Qwen3-VL + Surya OCR</b></div></div>
+          <div class="odf"><div class="odf-zone"><div class="odf-zt">강의자 노트북 <small>VRAM 6GB GPU</small></div><div class="odf-row"><span class="odf-in">강의 음성</span><i class="odf-a" aria-hidden="true">→</i><span class="odf-m"><small>음성 인식</small><b>Whisper</b><em>int8</em></span><i class="odf-a" aria-hidden="true">→</i><span class="odf-m"><small>번역</small><b>NLLB-200</b><em>용어 사전</em></span><i class="odf-a" aria-hidden="true">→</i><span class="odf-out">자막</span></div><div class="odf-row"><span class="odf-in">강의자료</span><i class="odf-a" aria-hidden="true">→</i><span class="odf-m"><small>자료 인식</small><b>Qwen3-VL · Surya</b></span><i class="odf-a" aria-hidden="true">→</i><span class="odf-m"><small>번역</small><b>NLLB-200</b></span><i class="odf-a" aria-hidden="true">→</i><span class="odf-out">슬라이드 번역</span></div></div><div class="odf-link"><span>LAN · 자막만 전송</span></div><div class="odf-zone odf-zone--cl"><div class="odf-zt">수강자 브라우저 <small>서버 없이</small></div><div class="odf-row"><span class="odf-in">자막</span><i class="odf-a" aria-hidden="true">→</i><span class="odf-m"><small>음성 합성</small><b>Piper TTS</b><em>웹 어셈블리</em></span><i class="odf-a" aria-hidden="true">→</i><span class="odf-out">번역 음성</span></div></div></div>
           <div class="od-ill"><img src="public/exp/shots/bunmin-ondevice.jpg" alt="강의자 노트북 안에서 모든 처리, 외부 클라우드 · 외부 API 서버 연결 없음" loading="lazy"></div>
         </div>
         <div class="as-text">
@@ -2514,9 +2527,9 @@ a.role-node { display:block; text-decoration:none; }
         <div class="as-text">
           <div class="as-top"><h3>모델 파인튜닝 · 양자화</h3></div>
           <ul class="as-points">
-            <li>SSAFY AI 챌린지: 파인튜닝 · 하이퍼파라미터 튜닝으로 <b>60점 → 83점</b></li>
-            <li>SSAFY AI 챌린지: PEFT로 <b>적은 GPU 메모리</b>에서 학습, Pandas 전처리 → LLM API 자동화</li>
-            <li>번역의 민족: Whisper를 <b>int8 양자화</b>해 VRAM 6GB 노트북 GPU에서 실시간 음성 인식</li>
+            <li>SSAFY AI 챌린지<br>: 파인튜닝 · 하이퍼파라미터 튜닝으로 <b>60점 → 83점</b></li>
+            <li>SSAFY AI 챌린지<br>: PEFT로 <b>적은 GPU 메모리</b>에서 학습, Pandas 전처리 → LLM API 자동화</li>
+            <li>번역의 민족<br>: Whisper를 <b>int8 양자화</b>해 VRAM 6GB 노트북 GPU에서 실시간 음성 인식</li>
           </ul>
         </div>
       </article>

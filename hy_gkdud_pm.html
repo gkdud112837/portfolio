@@ -1483,6 +1483,24 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 .pp-badges { display:flex; justify-content:center; gap:8px; }
 .pp-badges span { padding:5px 12px; border-radius:999px; background:#101522; color:#fff; font-size:12px; font-weight:900; }
 .od-ill{display:grid;gap:14px;margin-top:6px}
+.odf{display:grid;gap:0;width:100%}
+.odf-zone{border:2px solid #8b7dff;border-radius:16px;background:#fff;padding:12px 14px;display:grid;gap:10px}
+.odf-zone--cl{border-style:dashed;border-color:#b9b0ff;background:#faf9ff}
+.odf-zt{font-size:17px;font-weight:900;color:#4b3fd6}.odf-zt small{margin-left:6px;font-size:16px;font-weight:700;color:#667085}
+.odf-row{display:flex;align-items:center;gap:6px}
+.odf-zone:not(.odf-zone--cl) .odf-row{display:grid;grid-template-columns:84px auto 1fr auto 1fr auto 118px}
+.odf-zone--cl .odf-row{display:grid;grid-template-columns:84px auto 1fr auto 118px}
+.odf-in,.odf-out{text-align:center}
+.odf-a{font-style:normal;font-weight:900;color:#b9b0ff;flex:none}
+.odf-in{flex:none;padding:6px 10px;border-radius:10px;background:#f2f4f7;font-size:16px;font-weight:800;color:#475467;white-space:nowrap}
+.odf-m{flex:1;min-width:0;display:grid;justify-items:center;padding:6px 8px;border:1px solid #d9d3ff;border-radius:10px;text-align:center}
+.odf-m small{font-size:16px;font-weight:700;color:#98a2b3}.odf-m b{font-size:17px;font-weight:900;color:#101522;white-space:nowrap}.odf-m em{font-style:normal;font-size:16px;font-weight:800;color:#6b5cff}
+.odf-out{flex:none;padding:6px 10px;border-radius:10px;background:#6b5cff;font-size:16px;font-weight:800;color:#fff;white-space:nowrap}
+.odf-link{justify-self:center;display:flex;flex-direction:column;align-items:center;padding:4px 0}
+.odf-link::before,.odf-link::after{content:"";width:3px;height:10px;background:#8b7dff}
+.odf-link span{padding:3px 12px;border-radius:999px;background:#101522;color:#fff;font-size:16px;font-weight:900}
+.od-ill{margin-top:14px}
+
 .od-ill img{display:block;width:100%;height:auto;background:#fff;border:1px solid #e4e0ff;border-radius:16px;padding:10px 12px}
 
 /* 03 점수 막대 */
