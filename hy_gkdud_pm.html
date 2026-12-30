@@ -1700,6 +1700,18 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 .bm-tbl .bm-out{max-width:150px}
 #desk-ai .xs-flow--bm .bm-res li{font-size:17px !important}
 @media (max-width:720px){#desk-ai .xs-flow.xs-flow--bm{grid-template-columns:1fr}#desk-ai .xs-flow--bm > div + div::before{display:none}}
+.xs-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px;margin-top:16px;align-items:start}
+.xs-body--app{grid-template-columns:minmax(0,1fr) 220px}
+.xs-main{display:grid;gap:18px}
+.xs-cell--solve{padding:16px 18px;border-radius:16px;background:#f6f5ff}
+.xs-cell--solve .xs-ul li{font-size:19px !important;line-height:1.55;color:#344054}
+.xs-cell--solve .solve-k{display:inline-block;margin-bottom:4px;font-size:23px;font-weight:900;color:#101522;letter-spacing:-.03em}
+.xs-main .xs-ul b{color:#101522;font-weight:900}
+.xs-shot{margin:0;border-radius:16px;overflow:hidden;border:1px solid #e4eaf6;background:#fff;box-shadow:0 14px 30px rgba(58,76,160,.12)}
+.xs-shot img{display:block;width:100%;height:auto}
+.xs-shot--app{border-radius:22px;max-height:440px}
+.xs-shot--app img{object-fit:cover;object-position:top;max-height:440px}
+@media (max-width:720px){.xs-body,.xs-body--app{grid-template-columns:1fr}.xs-shot--app{max-width:240px}}
 .desk-panel .agx-runs b.is-key{background:rgba(255,255,255,.92);color:#4b3fd6;border:2.5px solid #6b5cff}
 #desk-ai .agp-row{grid-template-columns:330px minmax(0,.6fr) 22px minmax(0,1.4fr)}
 #desk-ai .agp-sub .agp-row{grid-template-columns:304px minmax(0,.6fr) 22px minmax(0,1.4fr)}
