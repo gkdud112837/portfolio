@@ -2197,6 +2197,21 @@ a.role-node { display:block; text-decoration:none; }
 .proj-meta-list>.proj-meta-item{display:grid;grid-template-columns:subgrid;grid-column:1/-1}
 .proj-meta-item .mk{min-width:0}
 .proj-meta-item .impl-list{padding-left:0 !important}
+/* 프로필 카드: 글씨 키우고 회색 대신 진하게 */
+#strength .profile .contact-item,#strength .profile .contact-item a{font-size:16.5px;color:#101522}
+#strength .stack-icon i{font-size:12.5px;color:#344054}
+#strength .pi-ul{font-size:18.5px}
+#strength .pi-ul .dt{color:#475467}
+#strength .pi-ul .dt-sub{font-size:16.5px;color:#475467}
+#strength .pi-quad .pi-cell:nth-child(2) .pi-ul .dt{font-size:16.5px;color:#475467}
+#strength .pi-sub{font-size:16.5px}
+#strength .pi-proj,#strength .pi-awards{font-size:17.5px}
+#strength .pi-awards .cert-link,#strength .pi-proj .nm{font-size:17.5px}
+#strength .pi-cur{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:5px 14px;align-items:baseline}
+@media (max-width:720px){#strength .pi-cur{grid-template-columns:1fr;gap:0}#strength .pi-cur b{margin-top:6px}}
+#strength .pi-ul .pi-cur li{display:contents;font-size:16.5px;line-height:1.6;color:#344054;word-break:keep-all}
+#strength .pi-ul .pi-cur li::before{content:none}
+#strength .pi-cur b{font-weight:800;color:#6b5cff;text-transform:none;letter-spacing:0;font-size:16px}
 @media (max-width:720px){.proj-meta-list{display:flex}.proj-meta-list>.proj-meta-item{display:flex}}
 /* 구현 내용: 제목만 보이고, 제목을 누르면 그 항목 상세만 아래 카드로 */
 .impl-titles{margin:0;padding:0;list-style:none;display:grid;gap:2px}
@@ -2343,7 +2358,7 @@ a.role-node { display:block; text-decoration:none; }
           <div class="profile-info-item"><b>학력</b><ul class="pi-ul"><li><span class="nm">금오공과대학교 신소재공학부 졸업</span> <span class="dt">- 2019.03 ~ 2023.08</span></li></ul></div>
           </div>
           <div class="pi-cell">
-          <div class="profile-info-item"><b>교육 경험</b><ul class="pi-ul"><li><span class="nm"><button type="button" class="cert-link" data-cert="cert">삼성청년 SW·AI 아카데미, SSAFY 14기 · 수료</button></span> <span class="dt">- 2025.07 ~ 2026.06 (1년)</span><span class="dt dt-sub cur">- 커리큘럼: Python 기초 코딩 · 웹 · 모바일 팀 프로젝트 3건 · 기업 연계 · AI 모델 파인튜닝 · 실전 서비스 연동</span></li><li><span class="nm">CJ 올리브네트웍스 AX 부트캠프 LLM 아카데미 1기 · 수료</span> <span class="dt">- 2026.10 ~ 2027.01 (3개월)</span><span class="dt dt-sub cur">- 커리큘럼: 로컬 리서치 · 산업 분석 · AX 서비스 기획 · 컨텍스트 엔지니어링 · 에이전틱 코딩 · AI 에이전트 자동화 · 프로젝트 2건 및 해커톤</span></li></ul></div>
+          <div class="profile-info-item"><b>교육 경험</b><ul class="pi-ul"><li><span class="nm"><button type="button" class="cert-link" data-cert="cert">삼성청년 SW·AI 아카데미, SSAFY 14기 · 수료</button></span> <span class="dt">- 2025.07 ~ 2026.06 (1년)</span><ul class="pi-cur"><li><b>코딩 기초</b>Python 기초 코딩 교육</li><li><b>팀 프로젝트 3건</b>싸브리타임 (Kotlin · 6주) · 오라카이 (Kotlin · 7주) · 번역의 민족 (React · TypeScript · 8주)</li><li><b>그 밖</b>기업 연계 · AI 모델 파인튜닝 · 실전 서비스 연동</li></ul></li><li><span class="nm">CJ 올리브네트웍스 AX 부트캠프 LLM 아카데미 1기 · 수료</span> <span class="dt">- 2026.10 ~ 2027.01 (3개월)</span><ul class="pi-cur"><li><b>Local (7일)</b>로컬 리서치 · 콘텐츠 아카이빙 · 페르소나 · 스토리보드</li><li><b>Lifestyle (10일)</b>산업 밸류체인 · 페인포인트 · AX 비즈니스 모델 · 서비스 시나리오 · 시장 검증</li><li><b>Modeling (12일)</b>컨텍스트 엔지니어링 · 멀티모달 · 에이전틱 코딩 · AI 데이터 분석 · AI 에이전트 자동화</li><li><b>프로젝트 2건</b>살피 (Python · FastAPI · 5주) · 숨길 (Python · FastAPI · 2주), AX 해커톤 · 성과공유회</li></ul></li></ul></div>
           </div>
           <div class="pi-cell">
           <div class="profile-info-item"><b>자격 및 경력</b><p class="pi-sub">자격증</p><ul class="pi-ul"><li><span class="nm">정보처리기사 필기 합격</span> <span class="dt">- 2026.09</span></li></ul><p class="pi-sub">사회 경험</p><ul class="pi-ul"><li><span class="nm">개인 카페</span> <span class="dt">- 1년 8개월</span></li><li><span class="nm">프랜차이즈 카페 1</span> <span class="dt">- 11개월</span></li><li><span class="nm">프랜차이즈 카페 2</span> <span class="dt">- 1년</span></li></ul></div>
@@ -2420,7 +2435,7 @@ a.role-node { display:block; text-decoration:none; }
           </div>
           <div class="dv-phone"><div class="dv-pscreen"><img src="public/strength/soomgil-phone.jpg" alt=""></div></div>
         </div>
-        <div class="sl-text"><h3><span class="sl-no">04</span>배포 후 운영 경험</h3><p>살피: 매일 새벽 재학습 · 아침 자동 채점 · 평일 자동 배포, 채점 기준을 넘는 모델만 교체<br>숨길: 배포 후 20시간 예보가 14~15시간에서 끊기고 채점도 일부만 됨<br>확인해 보니 Supabase 조회가 기본 1,000줄에서 잘린 게 원인<br>끝까지 나눠 받게 고치고, 매시 검증을 pg_cron으로 옮겨 자동 운영</p></div>
+        <div class="sl-text"><h3><span class="sl-no">04</span>배포 후 운영 경험</h3><p>살피: 매일 새벽 재학습 · 아침 자동 채점 · 평일 자동 배포, 채점 기준을 넘는 모델만 교체<br>숨길: 매일 06:30 재학습 → 최근 61일로 시험해 나을 때만 모델 교체, 재배포 없이 반영<br>매시 지난 예보를 센서 실측으로 채점 · 알림(pg_cron), 실패하면 30분 뒤 한 번 더<br>싸브리타임: 스토어 2곳 출시 · 5개월 실서비스 운영 · 누적 실사용자 150+</p></div>
       </article>
     </div>
 <!--/@pm:cards-->
