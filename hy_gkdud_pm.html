@@ -2184,6 +2184,26 @@ a.role-node { display:block; text-decoration:none; }
   .lightbox.is-phone .lightbox-inner { max-height:120vh; }
   .lb-board { width:120vw; height:calc(117.5vh - 88px); }
 }
+
+/* 테두리 없앰: 카드 · 칩은 그림자로 구분 */
+.role-node,.tech,.hero-card,.btn,.award,.board-card,.project,.proj-status,.tag,.proj-metric,.info-box,.role-card,.review-card,.lightbox-close,.skill-icon,.spec-grid,.summary-panel .award,.summary-text-block,.proj-section,.key-skill-item,.ai-item,.ai-fig,.ts-metric,.award-badge,.tf,.ts-compare table,.ts-lesson,.shot-grid .shot,.diag-tabs button,.diag-view,.api-rules li,.api-rules code,.fa-node,.fa-chips span,.board-shots .shot,.board-tall,.model-card,.loop span,.cover-scope,.pp-think li,.pp-card,.tam-a,.tam-b,details.more,.mgroup,.agent-tree ol,.profile,.closing,.fab-btn,.fab-item,.agx-main,.agx-subs span,.agx-runs b,.pp-step,.odf-zone,.odf-m,.od-ill img,.ft-box,.sc-tags span,.tl,.pb-toggle,.proj-close,.xp-close,.xs-stat,.xs-steps li,.xs-case,.bm-in,.bm-m,.bm-run,.xs-shot,.pf-lane,.pf-n,.pf-ai,.pf-calc,.pf-key,.pf-model,.pf-steps li,.ab-be,.agp-node,.board-embed,.desk-panel,#strength .profile,#strength .skill,.pb-point,.desk-panel .agp-row.is-key .agp-node,.desk-panel .agx-runs b.is-key{border:0 !important}
+.tech,.tag,.proj-metric,.skill-icon,.fa-node,.fa-chips span,.loop span,.api-rules li,.agx-main,.agx-subs span,.agx-runs b,.pp-step,.odf-m,.ft-box,.sc-tags span,.tl,.xs-stat,.xs-steps li,.bm-in,.bm-m,.bm-run,.pf-n,.pf-steps li,.ab-be,.agp-node,.model-card,.pp-think li,.pp-card,.ts-metric,.ts-lesson,.diag-view,.odf-zone,.od-ill img,.xs-shot,.mgroup,details.more,.board-embed,.spec-grid,.summary-text-block{box-shadow:0 1px 3px rgba(16,21,34,.06),0 6px 16px rgba(91,67,224,.10)}
+.xs-case{box-shadow:0 2px 6px rgba(16,21,34,.05),0 12px 30px rgba(91,67,224,.10)}
+.pf-lane{background:rgba(239,237,255,.6);box-shadow:none}
+.odf-zone--cl{background:#f6f5ff}
+.pf-in{box-shadow:none}
+/* 강조 카드: 테두리 대신 보라 그림자 */
+.pf-key,.desk-panel .agx-runs b.is-key,.desk-panel .agp-row.is-key .agp-node{box-shadow:0 0 0 0 transparent,0 8px 24px rgba(107,92,255,.38) !important;background:#f6f4ff}
+.pf-steps li.is-ai{background:#e6e2ff}
+/* 사장님 확인 사다리꼴: 외곽선 대신 그림자 */
+.pf-human{filter:drop-shadow(0 4px 10px rgba(16,21,34,.12));box-shadow:none !important;background:transparent !important}
+.pf-human::before{background:#fff}.pf-human::after{display:none}
+/* 까만 칸 → 보라 */
+.pf-model{background:linear-gradient(135deg,#6b5cff,#9284ff) !important;border-radius:14px;box-shadow:0 8px 20px rgba(107,92,255,.3)}
+.pf-model b{color:#fff}.pf-model span{color:#ece9ff}
+.pf-start{background:#e6e2ff;box-shadow:0 4px 12px rgba(107,92,255,.15)}
+.pf-start b{color:#3b2fc4}.pf-start span{color:#6b5cff}
+.pf-chip{background:linear-gradient(135deg,#6b5cff,#9284ff)}
 .sl-src { display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:18px; align-content:center; }
 .sl-src div { background:#fff; border-radius:14px; padding:12px 14px; box-shadow:0 4px 14px rgba(16,21,34,.06); }
 .sl-src b { display:block; font-size:22px; font-weight:950; color:var(--violet); letter-spacing:-.03em; }
