@@ -2197,6 +2197,19 @@ a.role-node { display:block; text-decoration:none; }
 .proj-meta-list>.proj-meta-item{display:grid;grid-template-columns:subgrid;grid-column:1/-1}
 .proj-meta-item .mk{min-width:0}
 .proj-meta-item .impl-list{padding-left:0 !important}
+/* 인트로 와우 포인트: 카드마다 근거 숫자를 크게, 카드가 나타날 때 숫자가 움직임 · 제목 형광펜이 그어짐 */
+.rn-big{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:4px 0 12px}
+.rn-num{font-size:60px;font-weight:900;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums;background:linear-gradient(120deg,#6b5cff 0%,#8b5cff 45%,#3d8bff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rn-unit{font-size:22px;font-weight:850;color:#6b5cff;letter-spacing:-.02em}
+.rn-from{font-size:19px;font-weight:750;color:#98a2b3;text-decoration:line-through;text-decoration-thickness:2px}
+.rn-from::after{content:" →";text-decoration:none;display:inline-block;margin-left:4px;color:#98a2b3}
+.intro-head mark{background-image:linear-gradient(transparent 58%,rgba(107,92,255,.30) 58%);background-repeat:no-repeat;background-size:0% 100%;animation:ih-mark .9s cubic-bezier(.4,0,.2,1) .35s forwards}
+@keyframes ih-mark{to{background-size:100% 100%}}
+.ih-kicker{word-break:keep-all}
+@media (min-width:1200px){.intro-head h1{font-size:clamp(34px,3.3vw,56px)}}
+@media (prefers-reduced-motion:reduce){.intro-head mark{animation:none;background-size:100% 100%}}
+@media (max-width:720px){.rn-num{font-size:44px}.rn-unit{font-size:18px}}
+
 .pj-link,#strength a.pj-link,#role-fit a.pj-link{color:inherit;font:inherit;text-decoration:none;cursor:pointer}
 .pj-link:hover{text-decoration:underline;text-underline-offset:3px}
 /* 프로필 카드: 글씨 키우고 회색 대신 진하게 */
@@ -4122,6 +4135,24 @@ window.addEventListener('message', (e) => {
     .observe(document.querySelector('main') || document.body, { childList: true, subtree: true });
   let t; let wide = innerWidth >= 1200;
   addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { if ((innerWidth >= 1200) !== wide) { wide = !wide; apply(); } }, 200); });
+})();
+</script>
+<script>
+/* 인트로 카드 숫자: 카드가 나타나는 때(선이 닿는 때)에 맞춰 from → to 로 움직인다 */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('#introWrap .rn-num').forEach((el) => {
+    const from = +el.dataset.from, to = +el.dataset.to, dec = +el.dataset.dec || 0;
+    const node = el.closest('.role-node');
+    const delay = (parseFloat(node && node.style.animationDelay) || 0.6) * 1000 + 150;
+    const fmt = (v) => v.toLocaleString('ko-KR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    el.textContent = fmt(from);
+    setTimeout(() => {
+      const t0 = performance.now(), D = 1300;
+      const step = (t) => { const k = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(from + (to - from) * e); if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    }, delay);
+  });
 })();
 </script>
 </body>
