@@ -2318,7 +2318,15 @@ a.role-node { display:block; text-decoration:none; }
 #strength .pi-cur b{font-weight:800;color:#6b5cff;text-transform:none;letter-spacing:0;font-size:16px}
 /* 교육 경험: 오른쪽 칸을 꽉 채우게 글씨를 키움 */
 #strength .profile-info-item:has(.pi-cur) .pi-ul{font-size:19px}
-@media (min-width:1400px){#strength .profile-info-item:has(.pi-cur) .pi-cur{row-gap:11px}}
+@media (min-width:1101px){
+/* 교육 경험: 칸 높이만큼 늘리고, 두 번째 과정은 띄운 뒤 남는 높이를 줄 사이에 고르게 나눔 */
+#strength .pi-cell:has(.pi-cur){display:flex !important;flex-direction:column}
+#strength .profile-info-item:has(.pi-cur){flex:1;display:flex !important;flex-direction:column}
+#strength .profile-info-item:has(.pi-cur)>.pi-ul{flex:1;display:flex;flex-direction:column;gap:0}
+#strength .profile-info-item:has(.pi-cur)>.pi-ul>li+li{flex:1;display:flex;flex-direction:column;margin-top:30px}
+#strength .profile-info-item:has(.pi-cur)>.pi-ul>li+li::before{top:.62em}
+#strength .profile-info-item:has(.pi-cur)>.pi-ul>li+li>.pi-cur{flex:1;align-content:space-between}
+}
 #strength .profile-info-item:has(.pi-cur) .pi-ul .dt{font-size:17px}
 #strength .profile-info-item:has(.pi-cur) .pi-cur b{font-size:17px}
 #strength .profile-info-item:has(.pi-cur) .pi-cur span{font-size:19px;letter-spacing:-.015em}
