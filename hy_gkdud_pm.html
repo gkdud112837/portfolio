@@ -1885,6 +1885,12 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 .role-fit .sl-text h3 { font-size:20px; margin-bottom:4px; }
 .role-fit .sl-no { font-size:13px; margin-right:8px; }
 .role-fit .sl-text p { font-size:15.5px; line-height:1.6; }
+.role-fit .sl-list { list-style:none; margin:0; padding:0; font-size:15.5px; line-height:1.6; word-break:keep-all; }
+.role-fit .sl-list li { position:relative; padding-left:16px; }
+.role-fit .sl-list li:not(.cont):not(.sub)::before { content:""; position:absolute; left:2px; top:.62em; width:6px; height:6px; border-radius:50%; background:var(--violet); }
+.role-fit .sl-list li:not(.cont):not(:first-child) { margin-top:6px; }
+.role-fit .sl-list li.sub { padding-left:34px; }
+.role-fit .sl-list li.sub::before { content:"ㄴ"; position:absolute; left:16px; top:0; color:#98a2b3; font-weight:700; }
 .role-fit .sl-find { gap:14px; padding:16px 26px; }
 .role-fit .rt-view { height:88px; }
 .role-fit .sl-chart { padding:14px 22px 10px; }
@@ -2561,21 +2567,21 @@ a.role-node { display:block; text-decoration:none; }
             <div class="pp"><div class="pp-pie" role="img" aria-label="신고해도 달라지는 게 없어서 54.5%, 신고하는 방법이 번거로워서 27.3%, 즉각 조치가 불가능할 것 같아서 18.2%"><b>54.5%</b></div>
               <ul class="pp-lg"><li class="is-top"><i></i><span>신고해도 달라지는 게 없어서</span><b>54.5%</b></li><li><i></i><span>신고 방법이 번거로워서</span><b>27.3%</b></li><li><i></i><span>즉각 조치가 안 될 것 같아서</span><b>18.2%</b></li></ul></div></div>
         </div>
-        <div class="sl-text"><h3><span class="sl-no">01</span>만들기 전에 문제부터 확인</h3><p>살피: 자영업자 글 497장을 분류해 1위 고민이 '원가 계산'임을 확인<br>숨길: 대구 서구 악취 민원이 2023년 9,876 → 2026년 580건으로 줄어듦<br>서구 악취가 사라졌는지, 대구 주민 102명에게 설문 조사를 진행<br>1위는 '신고해도 달라지는 게 없어서'(54.5%)→ 민원이 줄었다고 냄새가 줄어든 건 아님<br>→ 제보가 냄새가 지난 뒤에야 들어와 조치가 늦음</p></div>
+        <div class="sl-text"><h3><span class="sl-no">01</span>만들기 전에 문제부터 확인</h3><ul class="sl-list"><li>살피: 자영업자 글 497장을 분류해 1위 고민이 '원가 계산'임을 확인</li><li>숨길: 대구 서구 악취 민원이 2023년 9,876 → 2026년 580건으로 줄어듦</li><li class="cont">서구 악취가 사라졌는지, 대구 주민 102명에게 설문 조사를 진행</li><li class="cont">1위는 '신고해도 달라지는 게 없어서'(54.5%)→ 민원이 줄었다고 냄새가 줄어든 건 아님</li><li class="cont">→ 제보가 냄새가 지난 뒤에야 들어와 조치가 늦음</li></ul></div>
       </article>
       <article class="role-card sl" id="rf-2">
         <div class="sl-visual sl-sys" aria-hidden="true">
           <div class="sy-cmp"><div class="sy-box sy-old"><em>기업 명세</em><b>32코어 · 128GB 장비</b><span>별도 고사양 장비 필요</span></div><i>→</i><div class="sy-box sy-new"><em>범위 재조정 · 제안</em><b>강의장 노트북 1대</b><span>보안 · 외부 API 비용 없음 · LAN</span></div></div>
           <div class="sy-goal"><em>성공 기준</em><span>기업 요구 지연 2초</span><div class="sy-bar"><i style="--v:100"><b>4.8초</b></i><i class="ok" style="--v:41"><b>2초 이하</b></i></div></div>
         </div>
-        <div class="sl-text"><h3><span class="sl-no">02</span>기술 제약을 알고 범위 · 기준을 정함</h3><p>번역의 민족: 기업 명세는 32코어 · 128GB 장비 전제 → 강의장 노트북 1대 온디바이스로 범위를 다시 잡아 제안<br>노트북 1대로 정한 이유: 보안, 클라우드 · 외부 API 비용 없음, LAN으로 강의실 단위 도입<br>번역의 민족: 기업 요구 '지연 2초'를 성공 기준으로 두고 병목(GPU 경합 · 음성 전송)부터 개선 → 4.8초 → 2초 이하<br>숨길: 예측 모델을 '지금 값 그대로' 방식(83.9%)과 비교해 나은지 판단 → 1시간 뒤 냄새 적중 85.7%</p></div>
+        <div class="sl-text"><h3><span class="sl-no">02</span>기술 제약을 알고 범위 · 기준을 정함</h3><ul class="sl-list"><li>번역의 민족: 기업 명세는 32코어 · 128GB 장비 전제 → 강의장 노트북 1대 온디바이스로 범위를 다시 잡아 제안</li><li class="sub">노트북 1대로 정한 이유: 보안, 클라우드 · 외부 API 비용 없음, LAN으로 강의실 단위 도입</li><li>번역의 민족: 기업 요구 '지연 2초'를 성공 기준으로 두고 병목(GPU 경합 · 음성 전송)부터 개선 → 4.8초 → 2초 이하</li><li>숨길: 예측 모델을 '지금 값 그대로' 방식(83.9%)과 비교해 나은지 판단 → 1시간 뒤 냄새 적중 85.7%</li></ul></div>
       </article>
       <article class="role-card sl" id="rf-3">
         <div class="sl-visual sl-prio" aria-hidden="true">
           <div class="pr-col"><p>MVP 명세 · 번역의 민족 웹</p><div class="pr-card">실시간 번역 음성 TTS</div><div class="pr-card">실시간 자막</div><div class="pr-card">강의자료 업로드</div><div class="pr-card">원본 / 번역본 토글</div><div class="pr-card">화면 공유</div></div>
           <div class="pr-col pr-later"><p>추가 사항 명세</p><div class="pr-card">모바일 앱</div><div class="pr-card is-done">Canvas 필기 동기화</div><div class="pr-note">기간도 요구사항 → 웹 완성 후</div></div>
         </div>
-        <div class="sl-text"><h3><span class="sl-no">03</span>명세와 우선순위로 팀을 굴림</h3><p>숨길 팀장: 역할 · Git 규칙 · PR 양식 · AI 코딩 공통 지침(AGENTS.md)을 글로 정해 운영<br>데일리 스크럼으로 진행 공유, 할 일은 Jira로 잘게 나눔<br>번역의 민족: '기간도 요구사항' 기준으로 모바일은 미루고 웹부터 완성 → 수상<br>예측 모델 · 온디바이스 AI · 안드로이드 앱처럼 처음 다룬 영역도 서비스까지 연결</p></div>
+        <div class="sl-text"><h3><span class="sl-no">03</span>명세와 우선순위로 팀을 굴림</h3><ul class="sl-list"><li>숨길 팀장: 역할 · Git 규칙 · PR 양식 · AI 코딩 공통 지침(AGENTS.md)을 글로 정해 운영</li><li class="cont">데일리 스크럼으로 진행 공유, 할 일은 Jira로 잘게 나눔</li><li>번역의 민족: '기간도 요구사항' 기준으로 모바일은 미루고 웹부터 완성 → 수상</li><li class="cont">예측 모델 · 온디바이스 AI · 안드로이드 앱처럼 처음 다룬 영역도 서비스까지 연결</li></ul></div>
       </article>
       <article class="role-card sl" id="rf-4">
         <div class="sl-visual sl-devices" aria-hidden="true">
@@ -2585,7 +2591,7 @@ a.role-node { display:block; text-decoration:none; }
           </div>
           <div class="dv-phone"><div class="dv-pscreen"><img src="public/strength/soomgil-phone.jpg" alt=""></div></div>
         </div>
-        <div class="sl-text"><h3><span class="sl-no">04</span>배포 후 운영 경험</h3><p>살피: 매일 새벽 재학습 · 아침 자동 채점 · 평일 자동 배포, 채점 기준을 넘는 모델만 교체<br>숨길: 매일 06:30 재학습 → 최근 61일로 시험해 나을 때만 모델 교체, 재배포 없이 반영<br>매시 지난 예보를 센서 실측으로 채점 · 알림(pg_cron), 실패하면 30분 뒤 한 번 더<br>싸브리타임: 스토어 2곳 출시 · 5개월 실서비스 운영 · 누적 실사용자 150+</p></div>
+        <div class="sl-text"><h3><span class="sl-no">04</span>배포 후 운영 경험</h3><ul class="sl-list"><li>살피: 매일 새벽 재학습 · 아침 자동 채점 · 평일 자동 배포, 채점 기준을 넘는 모델만 교체</li><li>숨길: 매일 06:30 재학습 → 최근 61일로 시험해 나을 때만 모델 교체, 재배포 없이 반영</li><li class="cont">매시 지난 예보를 센서 실측으로 채점 · 알림(pg_cron), 실패하면 30분 뒤 한 번 더</li><li>싸브리타임: 스토어 2곳 출시 · 5개월 실서비스 운영 · 누적 실사용자 150+</li></ul></div>
       </article>
     </div>
     <div class="closing">
@@ -2610,7 +2616,7 @@ a.role-node { display:block; text-decoration:none; }
       </div>
       <div class="peer">
       <h4 class="peer-h">동료 평가 종합</h4>
-      <article class="review-card peer-sum"><ul><li><b>적응과 개방성</b><span>처음 하는 일도 빠르게 적응, 편견 없이 겪어본 뒤 판단</span></li><li><b>추진과 결단</b><span>추진력과 결단력, 말에 힘이 있음</span></li><li><b>사회성과 배려</b><span>사교성, 분위기를 살림, 예의 바름, 주변을 잘 챙김</span></li><li><b>성실과 일관성</b><span>꼼꼼하고 세밀함, 의견을 잘 정리, 일관된 업무 수행</span></li><li><b>뚜렷한 개성</b><span>확실한 취향, 수집과 식물 가꾸기 같은 꾸준한 관심</span></li></ul></article>
+      <article class="review-card peer-sum"><ul><li><b>적응과 개방성</b><span>처음 하는 일도 빠르게 적응, 편견 없이 겪어본 뒤 판단</span></li><li><b>추진과 결단</b><span>추진력과 결단력, 말에 힘이 있음</span></li><li><b>사회성과 배려</b><span>사교성, 분위기를 살림, 예의 바름, 주변을 잘 챙김</span></li><li><b>성실과 일관성</b><span>꼼꼼하고 세밀함, 의견을 잘 정리, 일관된 업무 수행</span></li></ul></article>
       </div>
     </div>
   </div>
