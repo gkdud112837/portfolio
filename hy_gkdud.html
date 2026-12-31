@@ -2089,11 +2089,8 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 .rv-quote cite { display:block; margin-top:2px; font-size:13.5px; font-style:normal; font-weight:600; color:#6b5cff; }
 .rv-list li::before { content:""; position:absolute; left:2px; top:.8em; width:6px; height:6px; border-radius:50%; background:var(--violet); }
 .peer-h { margin:34px 0 14px; font-size:19px; font-weight:900; letter-spacing:-.02em; color:#101522; }
-.peer-sum ul { list-style:none; margin:0; padding:0; display:grid; gap:10px; }
-.peer-sum li { display:grid; grid-template-columns:150px 1fr; gap:14px; align-items:baseline; }
-.peer-sum li b { font-size:16px; color:#5b4fe0 !important; }
-.peer-sum li span { font-size:15.5px; line-height:1.7; color:#475467; word-break:keep-all; }
-@media (max-width:720px) { .peer-sum li { grid-template-columns:1fr; gap:2px; } }
+.peer-sum ul { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:10px; }
+.peer-sum li { padding:8px 18px; border-radius:999px; background:#f1efff; color:#5b4fe0; font-size:16px; font-weight:800; }
 
 .review-no{background:#6b5cff;color:#fff}
 .review-chars .cm-lines path{stroke:rgba(107,92,255,.4)}
@@ -2477,7 +2474,7 @@ a.role-node { display:block; text-decoration:none; }
 
     <a class="role-node" data-pos="3l" href="#rf-3">
       <b><i class="rn-no">03</i>데이터 검증으로 신뢰도를 높임</b>
-      <p class="rn-claim">5년치 자료로 예측을 채점하며 고쳐 가격 방향 정답률 67.9% (그냥 찍기 52%)</p>
+      <p class="rn-claim">예측을 직접 채점해 검증<br>살피 시세 정답률 67.9% · 숨길 냄새 정답률 85.7%</p>
     </a>
 
     <a class="role-node" data-pos="4r" href="#rf-4">
@@ -2622,8 +2619,8 @@ a.role-node { display:block; text-decoration:none; }
         </article>
       </div>
       <div class="peer">
-      <h4 class="peer-h">동료 평가 종합</h4>
-      <article class="review-card peer-sum"><ul><li><b>적응과 개방성</b><span>처음 하는 일도 빠르게 적응, 편견 없이 겪어본 뒤 판단</span></li><li><b>추진과 결단</b><span>추진력과 결단력, 말에 힘이 있음</span></li><li><b>사회성과 배려</b><span>사교성, 분위기를 살림, 예의 바름, 주변을 잘 챙김</span></li><li><b>성실과 일관성</b><span>꼼꼼하고 세밀함, 의견을 잘 정리, 일관된 업무 수행</span></li></ul></article>
+      <h4 class="peer-h">동료 평가 종합 키워드</h4>
+      <article class="review-card peer-sum"><ul><li>적응</li><li>개방성</li><li>추진력</li><li>결단력</li><li>사회성</li><li>배려</li><li>성실</li><li>일관성</li></ul></article>
       </div>
     </div>
   </div>
