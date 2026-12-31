@@ -28,7 +28,7 @@ PM · Full-stack Developer<!--@block role2-->
 <article class="role-card sl" id="rf-3">
         <div class="sl-visual sl-prio" aria-hidden="true">
           <div class="pr-col"><p>MVP 명세 · 번역의 민족 웹</p><div class="pr-card">실시간 번역 음성 TTS</div><div class="pr-card">실시간 자막</div><div class="pr-card">강의자료 업로드</div><div class="pr-card">원본 / 번역본 토글</div><div class="pr-card">화면 공유</div></div>
-          <div class="pr-col pr-later"><p>추가 사항 명세</p><div class="pr-card">모바일 앱</div><div class="pr-card">Canvas 필기 동기화</div><div class="pr-note">기간도 요구사항 → 웹 완성 후</div></div>
+          <div class="pr-col pr-later"><p>추가 사항 명세</p><div class="pr-card">모바일 앱</div><div class="pr-card is-done">Canvas 필기 동기화</div><div class="pr-note">기간도 요구사항 → 웹 완성 후</div></div>
         </div>
         <div class="sl-text"><h3><span class="sl-no">03</span>명세와 우선순위로 팀을 굴림</h3><p>숨길 팀장: 역할 · Git 규칙 · PR 양식 · AI 코딩 공통 지침(AGENTS.md)을 글로 정해 운영<br>데일리 스크럼으로 진행 공유, 할 일은 Jira로 잘게 나눔<br>번역의 민족: '기간도 요구사항' 기준으로 모바일은 미루고 웹부터 완성 → 수상<br>예측 모델 · 온디바이스 AI · 안드로이드 앱처럼 처음 다룬 영역도 서비스까지 연결</p></div>
       </article>
@@ -59,6 +59,7 @@ PM · Full-stack Developer<!--@block role2-->
 .pr-card{padding:4px 11px;line-height:1.45;border-radius:10px;background:#fff;border:1px solid #e4e7f2;font-size:13.5px;white-space:nowrap;font-weight:800;color:#101522}
 .pr-col:not(.pr-later) .pr-card::before{content:"✓";margin-right:7px;color:#128553;font-weight:900}
 .pr-later .pr-card{color:#667085;border-style:dashed}
+.pr-later .pr-card.is-done{color:#101522;border-style:solid}.pr-later .pr-card.is-done::before{content:"✓";margin-right:7px;color:#128553;font-weight:900}
 .pr-note{margin-top:auto;font-size:12.5px;font-weight:800;color:#667085;word-break:keep-all}
 .pr-note::before{content:"기준 · ";color:#6b5cff}
 @media (max-width:720px){.role-fit .role-card .sl-visual.sl-sys,.role-fit .role-card .sl-visual.sl-prio{height:auto}.role-fit .sl-sys{padding:18px 16px;gap:12px}.sy-cmp{grid-template-columns:1fr;gap:6px}.sy-cmp>i{justify-self:center;transform:rotate(90deg)}.sy-goal{grid-template-columns:auto 1fr}.sy-bar{grid-column:1/-1}.role-fit .sl-prio{padding:14px 12px;gap:8px;grid-template-columns:1.1fr 1fr}.pr-col{padding:10px 8px}.pr-card{font-size:12px;padding:6px 7px}}
