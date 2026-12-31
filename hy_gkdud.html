@@ -2947,7 +2947,7 @@ a.role-node { display:block; text-decoration:none; }
       </details>
     </div>
             <div class="proj-section proj-figs">
-              <details class="more board-more"><summary><span>사용자 흐름 보드</span><em>화면이 이어지는 흐름 · 확대 · 축소</em></summary><div class="more-body"><div class="board-embed proj-board" data-board="bunmin" data-title="번역의 민족 · 사용자 흐름 보드"><iframe src="public/demo/board.html#bunmin+zoom" title="번역의 민족 · 사용자 흐름 보드" loading="lazy" tabindex="-1"></iframe></div></div></details>
+              <details class="more board-more"><summary><span>사용자 흐름 보드</span><em>화면이 이어지는 흐름 · 확대 · 축소</em></summary><div class="more-body"><div class="board-embed proj-board" data-board="bunmin" data-title="번역의 민족 · 사용자 흐름 보드"><iframe src="public/demo/board.html#bunmin+zoom+z57" title="번역의 민족 · 사용자 흐름 보드" loading="lazy" tabindex="-1"></iframe></div></div></details>
             </div>
     </article>
 
@@ -3019,7 +3019,7 @@ a.role-node { display:block; text-decoration:none; }
       </details>
     </div>
             <div class="proj-section proj-figs">
-              <details class="more board-more"><summary><span>사용자 흐름 보드</span><em>화면이 이어지는 흐름 · 확대 · 축소</em></summary><div class="more-body"><div class="board-embed proj-board" data-board="oracaree" data-title="오라카이 · 사용자 흐름 보드"><iframe src="public/demo/board.html#oracaree+zoom" title="오라카이 · 사용자 흐름 보드" loading="lazy" tabindex="-1"></iframe></div></div></details>
+              <details class="more board-more"><summary><span>사용자 흐름 보드</span><em>화면이 이어지는 흐름 · 확대 · 축소</em></summary><div class="more-body"><div class="board-embed proj-board" data-board="oracaree" data-title="오라카이 · 사용자 흐름 보드"><iframe src="public/demo/board.html#oracaree+zoom+z43" title="오라카이 · 사용자 흐름 보드" loading="lazy" tabindex="-1"></iframe></div></div></details>
             </div>
     </article>
 
@@ -3403,7 +3403,7 @@ a.role-node { display:block; text-decoration:none; }
       </details>
     </div>
             <div class="proj-section proj-figs">
-              <details class="more board-more"><summary><span>사용자 흐름 보드</span><em>화면이 이어지는 흐름 · 확대 · 축소</em></summary><div class="more-body"><div class="board-embed proj-board" data-board="ssabree" data-title="싸브리타임 · 사용자 흐름 보드"><iframe src="public/demo/board.html#ssabree+zoom" title="싸브리타임 · 사용자 흐름 보드" loading="lazy" tabindex="-1"></iframe></div></div></details>
+              <details class="more board-more"><summary><span>사용자 흐름 보드</span><em>화면이 이어지는 흐름 · 확대 · 축소</em></summary><div class="more-body"><div class="board-embed proj-board" data-board="ssabree" data-title="싸브리타임 · 사용자 흐름 보드"><iframe src="public/demo/board.html#ssabree+zoom+z69" title="싸브리타임 · 사용자 흐름 보드" loading="lazy" tabindex="-1"></iframe></div></div></details>
             </div>
     </article>
 
@@ -3453,7 +3453,7 @@ a.role-node { display:block; text-decoration:none; }
       </details>
     </div>
             <div class="proj-section proj-figs">
-              <details class="more board-more"><summary><span>사용자 흐름 보드</span><em>화면이 이어지는 흐름 · 확대 · 축소</em></summary><div class="more-body"><div class="board-embed proj-board" data-board="goldenfishery" data-title="황금어장 · 사용자 흐름 보드" style="height:340px"><iframe src="public/demo/board.html#goldenfishery+zoom" title="황금어장 · 사용자 흐름 보드" loading="lazy" tabindex="-1"></iframe></div></div></details>
+              <details class="more board-more"><summary><span>사용자 흐름 보드</span><em>화면이 이어지는 흐름 · 확대 · 축소</em></summary><div class="more-body"><div class="board-embed proj-board" data-board="goldenfishery" data-title="황금어장 · 사용자 흐름 보드" style="height:340px"><iframe src="public/demo/board.html#goldenfishery+zoom+z29" title="황금어장 · 사용자 흐름 보드" loading="lazy" tabindex="-1"></iframe></div></div></details>
             </div>
     </article>
   </div>
@@ -4228,12 +4228,13 @@ window.addEventListener('message', (e) => {
   let prevY = scrollY;
   addEventListener('scroll', () => {
     const y = scrollY, down = y > prevY; prevY = y;
+    if (desk.getBoundingClientRect().bottom < 0) opened = true;  // 한 번 책상 아래로 지나갔으면 다시 올라와도 안 막음
     if (opened || tries >= MAX || !down) return;
     const over = innerHeight * LINE - desk.getBoundingClientRect().bottom;
     if (over > 0 && over < innerHeight * 0.7) { scrollTo({ top: y - over, behavior: 'instant' }); prevY = y - over; nudge(); }
   }, { passive: true });
   const block = (e) => {
-    if (opened || tries >= MAX || !atGate()) return;
+    if (opened || tries >= MAX || !atGate() || (e.target.closest && e.target.closest('#lightbox,.xp-page'))) return;
     e.preventDefault();
     nudge();
   };
