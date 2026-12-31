@@ -2070,6 +2070,9 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 .review-card b{color:#101522;font-weight:700}
 .review-card p{color:#475467!important;font-weight:400}
 /* 동료 평가 — 후기 카드와 같은 모양 */
+.rv-list { list-style:none; margin:0; padding:0; display:grid; gap:4px; }
+.rv-list li { position:relative; padding-left:16px; font-size:15.5px; line-height:1.9; color:#475467; word-break:keep-all; }
+.rv-list li::before { content:""; position:absolute; left:2px; top:.8em; width:6px; height:6px; border-radius:50%; background:var(--violet); }
 .peer-h { margin:34px 0 14px; font-size:19px; font-weight:900; letter-spacing:-.02em; color:#101522; }
 .peer-sum ul { list-style:none; margin:0; padding:0; display:grid; gap:10px; }
 .peer-sum li { display:grid; grid-template-columns:150px 1fr; gap:14px; align-items:baseline; }
@@ -2613,19 +2616,19 @@ a.role-node { display:block; text-decoration:none; }
       <div class="review-grid">
         <article class="review-card">
           <div class="review-head"><span class="review-no">01</span><b>모르는 건 그 자리에서 물음</b></div>
-          <p>모르는 CS 용어는 아는 척하지 않고 바로 질문함<br>의견을 편하게 주고받는 분위기가 생겨 팀원들도 먼저 물어 옴</p>
+          <ul class="rv-list"><li>모르는 CS 용어는 아는 척하지 않고 바로 질문함</li><li>의견을 편하게 주고받는 분위기가 생겨 팀원들도 먼저 물어 옴</li></ul>
         </article>
         <article class="review-card">
           <div class="review-head"><span class="review-no">02</span><b>진행 상황을 먼저 공유함</b></div>
-          <p>데일리 스크럼으로 진행도와 당일 계획을 공유<br>할 일은 Jira로 잘게 나눔<br>숨길: 팀장으로 데일리 스크럼 · Git 커밋 컨벤션 · 슬랙 기록 방식을 정해 운영함</p>
+          <ul class="rv-list"><li>데일리 스크럼으로 진행도와 당일 계획을 공유</li><li>할 일은 Jira로 잘게 나눔</li><li>숨길: 팀장으로 데일리 스크럼 · Git 커밋 컨벤션 · 슬랙 기록 방식을 정해 운영함</li></ul>
         </article>
         <article class="review-card">
           <div class="review-head"><span class="review-no">03</span><b>의견을 정리해 결정으로 이끎</b></div>
-          <p>논의가 길어지면 양쪽 입장을 요약하고, 공동 목표를 기준으로 결정을 도움<br>오라카이: 주제로 팀장과 맞섰지만, 서로 팀을 위한 의견임을 존중해 투표를 제안함<br>번역의 민족: '기간도 요구사항'이라는 기준으로 모바일보다 웹부터 완성 → 수상</p>
+          <ul class="rv-list"><li>논의가 길어지면 양쪽 입장을 요약하고, 공동 목표를 기준으로 결정을 도움</li><li>오라카이: 주제로 팀장과 맞섰지만, 서로 팀을 위한 의견임을 존중해 투표를 제안함</li><li>번역의 민족: '기간도 요구사항'이라는 기준으로 모바일보다 웹부터 완성 → 수상</li></ul>
         </article>
         <article class="review-card">
           <div class="review-head"><span class="review-no">04</span><b>함께 일하기 편한 구조부터 만듦</b></div>
-          <p>싸브리타임: 공용 네비게이션 파일 충돌을 겪음<br>황금어장: 네비게이션 바 같은 공통 컴포넌트를 먼저 만들어 팀원이 각자 화면에 집중하게 함<br>맡은 일이 끝나면 팀원의 작업을 나눠 받음</p>
+          <ul class="rv-list"><li>싸브리타임: 공용 네비게이션 파일 충돌을 겪음</li><li>황금어장: 네비게이션 바 같은 공통 컴포넌트를 먼저 만들어 팀원이 각자 화면에 집중하게 함</li><li>맡은 일이 끝나면 팀원의 작업을 나눠 받음</li></ul>
         </article>
       </div>
       <div class="peer">
