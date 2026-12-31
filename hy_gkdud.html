@@ -1965,9 +1965,9 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 /* 아무것도 안 누르고 아래로 내리려 하면 물건이 흔들리고 안내가 뜸 (세 번 시도하면 그냥 통과) */
 @keyframes desk-shake{0%,100%{transform:none}20%{transform:rotate(-4deg) scale(1.06)}40%{transform:rotate(4deg) scale(1.06)}60%{transform:rotate(-3deg) scale(1.04)}80%{transform:rotate(2deg)}}
 .desk.desk--nudge .desk-item{animation:desk-shake .55s ease-in-out}
-.desk-gate-tip{position:absolute;left:50%;bottom:4%;transform:translate(-50%,8px);padding:10px 20px;border-radius:999px;background:#101522;color:#fff;font-size:17px;font-weight:800;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:5}
+.desk-gate-tip{position:absolute;left:50%;bottom:4%;transform:translate(-50%,8px);padding:14px 30px;border-radius:999px;background:#101522;color:#fff;font-size:24px;font-weight:800;box-shadow:0 10px 30px rgba(16,21,34,.25);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:5}
 .desk-gate-tip.on{opacity:1;transform:translate(-50%,0)}
-@media (max-width:720px){.desk-gate-tip{font-size:13px;padding:7px 14px}}
+@media (max-width:720px){.desk-gate-tip{font-size:16px;padding:9px 18px}}
 @media (prefers-reduced-motion:reduce){.desk.desk--hint .desk-item,.dk-screen img{animation:none}.dk-screen img:first-child{opacity:1}.desk-item{transition:none}}
 .desk-panel{margin:18px 0 8px;padding:8px clamp(20px,3vw,40px) 4px;border-radius:28px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.8);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);animation:deskIn .35s ease}
 .desk-panel[hidden]{display:none}
@@ -4206,23 +4206,25 @@ window.addEventListener('message', (e) => {
     const pn = on && panels.find((p) => p.dataset.page === b.dataset.track);
     if (pn) setTimeout(() => pn.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 30);
   }));
-  /* 하나도 안 눌러보고 책상을 지나치려 하면 붙잡음: 흔들고 안내, 다섯 번 시도하면 통과 (갇히지 않게) */
+  /* 하나도 안 눌러보고 책상을 지나치려 하면 붙잡음: 흔들고 안내, 물건을 하나 누르거나 메뉴로 이동하면 풀림 */
   let opened = false, tries = 0, last = 0, tipT = 0, ty = 0;
   hots.forEach((b) => b.addEventListener('click', () => { opened = true; }));
   const tip = document.createElement('div');
   tip.className = 'desk-gate-tip'; tip.setAttribute('aria-hidden', 'true');
   tip.textContent = '책상 위 물건을 하나 눌러보세요!';
   desk.appendChild(tip);
-  const LINE = 0.95, MAX = 5;  // 책상 아래끝이 화면 95% 높이를 넘으면 막음, 다섯 번 시도하면 통과
+  const LINE = 0.95, MAX = Infinity;  // 책상 아래끝이 화면 95% 높이를 넘으면 막음, 물건을 누를 때까지 계속
+  let jump = 0;  // 메뉴 · 링크로 이동할 때는 안 막음
+  document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('a[href^="#"]')) jump = Date.now(); }, true);
   const atGate = () => { const r = desk.getBoundingClientRect(); return r.bottom > 0 && r.bottom < innerHeight * LINE; };
   const nudge = () => {
     const now = Date.now();
     if (now - last > 700) {
       tries++;
       desk.classList.remove('desk--nudge'); void desk.offsetWidth; desk.classList.add('desk--nudge');
-      tip.classList.add('on'); clearTimeout(tipT); tipT = setTimeout(() => tip.classList.remove('on'), 1800);
     }
     last = now;
+    tip.classList.add('on'); clearTimeout(tipT); tipT = setTimeout(() => tip.classList.remove('on'), 1800);  // 막는 동안은 계속 보임
   };
   /* 부드러운 스크롤 · 스크롤바 · 터치 관성으로 이미 넘어간 경우: 책상 앞으로 되돌림 (메뉴로 멀리 점프한 경우는 그대로) */
   let prevY = scrollY;
@@ -4231,7 +4233,7 @@ window.addEventListener('message', (e) => {
     if (desk.getBoundingClientRect().bottom < 0) opened = true;  // 한 번 책상 아래로 지나갔으면 다시 올라와도 안 막음
     if (opened || tries >= MAX || !down) return;
     const over = innerHeight * LINE - desk.getBoundingClientRect().bottom;
-    if (over > 0 && over < innerHeight * 0.7) { scrollTo({ top: y - over, behavior: 'instant' }); prevY = y - over; nudge(); }
+    if (over > 0 && over < innerHeight * 2 && Date.now() - jump > 1500) { scrollTo({ top: y - over, behavior: 'instant' }); prevY = y - over; nudge(); }
   }, { passive: true });
   const block = (e) => {
     if (opened || tries >= MAX || !atGate() || (e.target.closest && e.target.closest('#lightbox,.xp-page'))) return;
