@@ -2320,6 +2320,12 @@ a.role-node { display:block; text-decoration:none; }
 #strength .pi-quad .pi-cell:nth-child(2){grid-column:2;grid-row:1/3;padding:0 0 0 32px !important}
 }
 #strength .pi-cur b{font-weight:800;color:#6b5cff;text-transform:none;letter-spacing:0;font-size:16px}
+/* 교육 경험: 오른쪽 칸을 꽉 채우게 글씨를 키움 */
+#strength .profile-info-item:has(.pi-cur) .pi-ul{font-size:19px}
+@media (min-width:1400px){#strength .profile-info-item:has(.pi-cur) .pi-cur{row-gap:11px}}
+#strength .profile-info-item:has(.pi-cur) .pi-ul .dt{font-size:17px}
+#strength .profile-info-item:has(.pi-cur) .pi-cur b{font-size:17px}
+#strength .profile-info-item:has(.pi-cur) .pi-cur span{font-size:19px;letter-spacing:-.015em}
 @media (max-width:720px){.proj-meta-list{display:flex}.proj-meta-list>.proj-meta-item{display:flex}}
 /* 구현 내용: 제목만 보이고, 제목을 누르면 그 항목 상세만 아래 카드로 */
 .impl-titles{margin:0;padding:0;list-style:none;display:grid;gap:2px}
@@ -2377,6 +2383,15 @@ a.role-node { display:block; text-decoration:none; }
 .pf-start{background:#e6e2ff;box-shadow:0 4px 12px rgba(107,92,255,.15)}
 .pf-start b{color:#3b2fc4}.pf-start span{color:#6b5cff}
 .pf-chip{background:linear-gradient(135deg,#6b5cff,#9284ff)}
+.pm-fit .pm-fit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.pm-fit-card{padding:24px 24px 22px;border-radius:22px;background:rgba(255,255,255,.78);border:1px solid #e4eaf6;box-shadow:0 10px 30px rgba(58,76,160,.08)}
+.pm-fit-g{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:900;color:#6b5cff;background:rgba(107,92,255,.1)}
+.pm-fit-core .pm-fit-g{color:#128553;background:rgba(18,133,83,.1)}
+.pm-fit-card b{display:block;margin:12px 0 10px;font-size:19px;font-weight:900;color:#101522}
+.pm-fit-card ul{margin:0;padding-left:18px;display:grid;gap:6px}
+.pm-fit-card li{font-size:15px;line-height:1.65;color:#475467;word-break:keep-all}
+@media (max-width:1100px){.pm-fit .pm-fit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:720px){.pm-fit .pm-fit-grid{grid-template-columns:1fr}}
 /* PM 버전 첫 화면: 왼쪽 이름 · 대표 문구 · 링크, 오른쪽 사진 (테마: 보라 #6b5cff · 남색 글씨 #101522) */
 #introWrap{display:block;width:100%;max-width:none;margin:0}
 #introWrap .intro-links{display:none}
@@ -2457,6 +2472,19 @@ a.role-node { display:block; text-decoration:none; }
     </div>
   </div>
 </section>
+<section class="pm-fit" id="pm-fit">
+  <div class="container">
+    <div class="kicker">Competency</div><h2>기획자로서의 역량</h2>
+    <div class="pm-fit-grid">
+      <article class="pm-fit-card"><span class="pm-fit-g">기술 · 데이터 감각</span><b>구조와 흐름 이해</b><ul><li>서버 · DB · 앱 · 배포까지 직접 만들어 봄 (살피: Supabase 표 설계 · FastAPI · 평일 자동 배포)</li><li>숨길 예보가 14~15시간에서 끊긴 문제 → 조회가 1,000줄에서 잘리는 것이 원인임을 찾아 해결</li></ul></article>
+      <article class="pm-fit-card"><span class="pm-fit-g">기술 · 데이터 감각</span><b>공수 감각</b><ul><li>번역의 민족: 32코어 · 128GB 장비 전제 명세를 강의장 노트북 1대 온디바이스 구현으로 기업에 제안</li><li>GPU 경합 · 음성 전송 구조를 짚어 지연 4.8초 → 2초 이하 (기업 요구 2초)</li></ul></article>
+      <article class="pm-fit-card"><span class="pm-fit-g">기술 · 데이터 감각</span><b>데이터로 가설 검증</b><ul><li>살피: 예측을 매일 아침 자동 채점해 정반대 예측 41.5 → 26.2%</li><li>숨길: 악취 센서 1년치 수집 · 매시 예측 검증, 1시간 뒤 냄새 적중 85.7%</li></ul></article>
+      <article class="pm-fit-card pm-fit-core"><span class="pm-fit-g">핵심 역량</span><b>커뮤니케이션과 명세화</b><ul><li>숨길 팀장: 역할 나눔 · Git 규칙 · PR 양식 · AI 코딩 공통 지침(AGENTS.md)을 글로 정해 운영</li><li>데일리 스크럼으로 진행 공유, 할 일은 Jira로 잘게 나눔</li></ul></article>
+      <article class="pm-fit-card pm-fit-core"><span class="pm-fit-g">핵심 역량</span><b>문제 정의와 우선순위</b><ul><li>번역의 민족: '기간도 요구사항'이라는 기준으로 모바일은 미루고 웹부터 완성 → 수상</li><li>숨길: 주민은 무료, 비용은 구청이 내는 B2G로 고객을 정함</li></ul></article>
+      <article class="pm-fit-card pm-fit-core"><span class="pm-fit-g">핵심 역량</span><b>빠른 러닝 커브</b><ul><li>동료 평가: "처음 하는 일도 빠르게 적응함"</li><li>예측 모델 · 온디바이스 AI · 안드로이드 앱처럼 처음 다룬 영역도 직접 익혀 서비스까지 연결</li></ul></article>
+    </div>
+  </div>
+</section>
 <!-- 프로필: 프로필 카드 -->
 <section class="hero" id="strength">
   <div class="container">
@@ -2483,7 +2511,7 @@ a.role-node { display:block; text-decoration:none; }
           <div class="profile-info-item"><b>학력</b><ul class="pi-ul"><li><span class="nm">금오공과대학교 신소재공학부 졸업</span> <span class="dt">- 2019.03 ~ 2023.08</span></li></ul></div>
           </div>
           <div class="pi-cell">
-          <div class="profile-info-item"><b>교육 경험</b><ul class="pi-ul"><li><span class="nm"><button type="button" class="cert-link" data-cert="cert">삼성청년 SW·AI 아카데미, SSAFY 14기 · 수료</button></span> <span class="dt">- 2025.07 ~ 2026.06 (1년 · 1,628시간)</span><ul class="pi-cur"><li><b>코딩 기초</b><span>Python 자료구조 · 함수 · OOP, 알고리즘 · SW 문제해결<br><span class="pi-hl">삼성 SW 역량 테스트 IM 취득</span></span></li><li><b>웹</b><span>HTML · CSS · Django · Vue.js · REST API<br>미니 프로젝트: 생성형 AI · Open API 영화 추천 SNS</span></li><li><b>AI 교육</b><span>머신러닝 · 파인튜닝 · 파운데이션 모델 · LangChain · Agent · RAG<br>SSAFY AI 챌린지 이미지 분류 모델 파인튜닝 (PEFT · Colab GPU, 정확도 60 → 83점)<br>Pandas 전처리 → LLM API 자동화 · 실전 서비스 연동</span></li><li><b class="pj-team">팀 프로젝트</b><span><em class="pj">싸브리타임</em> SSAFY 교육생 커뮤니티 앱 · 앱 프론트 · 디자인 <span class="pj-tech">(Kotlin · 배포 및 운영)</span> <span class="pj-wk">- 6주</span><br><em class="pj">오라카이</em> 자율주행 ROS 시뮬레이션 연동 앱 · 안드로이드 앱 단독 · 디자인 <span class="pj-tech">(Kotlin)</span> <span class="pj-wk">- 7주</span><br><em class="pj">번역의 민족</em> 유학생용 실시간 강의 번역 웹 · 웹 프론트 · 디자인 <span class="pj-tech">(React · TypeScript · 오니온AI 기업 연계)</span> <span class="pj-wk">- 8주</span></span></li></ul></li><li><span class="nm">CJ 올리브네트웍스 AX 부트캠프 LLM 아카데미 1기 · 수료</span> <span class="dt">- 2026.10 ~ 2027.01 (3개월)</span><ul class="pi-cur"><li><b>Local (7일)</b><span>로컬 리서치 · 콘텐츠 아카이빙 · 페르소나 · 스토리보드</span></li><li><b>Lifestyle (10일)</b><span>산업 밸류체인 · 페인포인트 · AX 비즈니스 모델 · 서비스 시나리오 · 시장 검증</span></li><li><b>Modeling (12일)</b><span>컨텍스트 엔지니어링 · 멀티모달 · 에이전틱 코딩 · AI 데이터 분석 · AI 에이전트 자동화</span></li><li><b class="pj-team">팀 프로젝트</b><span><em class="pj">살피</em> 외식업 메뉴 원가 관리 AI 에이전트 · 팀장 · 기획 · 풀스택 · AI <span class="pj-tech">(Python · FastAPI)</span> <span class="pj-wk">- 5주</span><br><em class="pj">숨길</em> 동네 악취 예보 AI 에이전트 · 팀장 · 기획 · 풀스택 · AI <span class="pj-tech">(Python · FastAPI)</span> <span class="pj-wk">- 2주</span><br>AX 해커톤</span></li></ul></li></ul></div>
+          <div class="profile-info-item"><b>교육 경험</b><ul class="pi-ul"><li><span class="nm"><button type="button" class="cert-link" data-cert="cert">삼성청년 SW·AI 아카데미, SSAFY 14기 · 수료</button></span> <span class="dt">- 2025.07 ~ 2026.06 (1년 · 1,628시간)</span><ul class="pi-cur"><li><b>코딩 기초</b><span>Python 자료구조 · 함수 · OOP, 알고리즘 · SW 문제해결<br><span class="pi-hl">삼성 SW 역량 테스트 IM 취득</span></span></li><li><b>웹</b><span>HTML · CSS · Django · Vue.js · REST API<br>미니 프로젝트: 생성형 AI · Open API 영화 추천 SNS</span></li><li><b>AI 교육</b><span>머신러닝 · 파인튜닝 · 파운데이션 모델 · LangChain · Agent · RAG<br>SSAFY AI 챌린지 이미지 분류 모델 파인튜닝 (PEFT · Colab GPU, 정확도 60 → 83점)<br>Pandas 전처리 → LLM API 자동화 · 실전 서비스 연동</span></li><li><b class="pj-team">팀 프로젝트</b><span><em class="pj">싸브리타임</em> SSAFY 교육생 커뮤니티 앱 · 앱 프론트 · 디자인 <span class="pj-tech">(Kotlin · 배포 및 운영)</span>&nbsp;<span class="pj-wk">- 6주</span><br><em class="pj">오라카이</em> 자율주행 ROS 시뮬레이션 연동 앱 · 안드로이드 앱 단독 · 디자인 <span class="pj-tech">(Kotlin)</span>&nbsp;<span class="pj-wk">- 7주</span><br><em class="pj">번역의 민족</em> 유학생용 실시간 강의 번역 웹 · 웹 프론트 · 디자인 <span class="pj-tech">(React · TypeScript · 오니온AI 기업 연계)</span>&nbsp;<span class="pj-wk">- 8주</span></span></li></ul></li><li><span class="nm">CJ 올리브네트웍스 AX 부트캠프 LLM 아카데미 1기 · 수료</span> <span class="dt">- 2026.10 ~ 2027.01 (3개월)</span><ul class="pi-cur"><li><b>Local (7일)</b><span>로컬 리서치 · 콘텐츠 아카이빙 · 페르소나 · 스토리보드</span></li><li><b>Lifestyle (10일)</b><span>산업 밸류체인 · 페인포인트 · AX 비즈니스 모델 · 서비스 시나리오 · 시장 검증</span></li><li><b>Modeling (12일)</b><span>컨텍스트 엔지니어링 · 멀티모달 · 에이전틱 코딩 · AI 데이터 분석 · AI 에이전트 자동화</span></li><li><b class="pj-team">팀 프로젝트</b><span><em class="pj">살피</em> 외식업 메뉴 원가 관리 AI 에이전트 · 팀장 · 기획 · 풀스택 · AI <span class="pj-tech">(Python · FastAPI)</span>&nbsp;<span class="pj-wk">- 5주</span><br><em class="pj">숨길</em> 동네 악취 예보 AI 에이전트 · 팀장 · 기획 · 풀스택 · AI <span class="pj-tech">(Python · FastAPI)</span>&nbsp;<span class="pj-wk">- 2주</span><br>AX 해커톤</span></li></ul></li></ul></div>
           </div>
           <div class="pi-cell">
           <div class="profile-info-item pi-qual"><b>자격 및 경력</b><p class="pi-sub">자격증</p><ul class="pi-ul"><li><span class="nm">정보처리기사 필기 합격</span> <span class="dt">- 2026.09</span></li></ul><p class="pi-sub">사회 경험</p><ul class="pi-ul"><li><span class="nm">개인 카페</span> <span class="dt">- 1년 8개월</span></li><li><span class="nm">프랜차이즈 카페 1</span> <span class="dt">- 11개월</span></li><li><span class="nm">프랜차이즈 카페 2</span> <span class="dt">- 1년</span></li></ul></div>
