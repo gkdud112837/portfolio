@@ -1927,7 +1927,7 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 .desk:has(.desk-hot[data-track="mobile"].is-on) .desk-item[data-item="mobile"],
 .desk:has(.desk-hot[data-track="ai"].is-on) .desk-item[data-item="ai"]{animation:none;transform:scale(1.06);filter:drop-shadow(0 12px 14px rgba(40,50,110,.26))}
 /* 책상이 보이면 물건이 차례로 통통 튐 (누르기 전까지 5초마다 반복) */
-@keyframes desk-hop{0%,14%,100%{transform:none}5%{transform:scale(1.12)}9%{transform:scale(.97)}}
+@keyframes desk-hop{0%,14%,100%{transform:none}5%{transform:scale(1.12)}}  /* 1보다 작아지면 지운 자리가 보이므로 축소 없이 */
 @keyframes desk-tag{0%,14%,100%{box-shadow:0 6px 16px rgba(40,50,110,.18)}5%{box-shadow:0 0 0 6px rgba(107,92,255,.25),0 6px 16px rgba(40,50,110,.18)}}
 .desk.desk--hint .desk-item{animation:desk-hop 5s ease-in-out infinite}
 .desk.desk--hint .desk-hot span{animation:desk-tag 5s ease-in-out infinite}
@@ -2554,7 +2554,7 @@ a.role-node { display:block; text-decoration:none; }
     <p class="proj-hint proj-hint--big" data-raw>책상 위 분야별 아이템을 눌러보면 관련 경험을 볼 수 있습니다.</p>
     <div class="exp-hub" id="expHub">
       <div class="desk">
-        <img src="public/exp/desk.webp" alt="기획서 · 컴퓨터 · 휴대폰 · 인형이 놓인 책상" width="1348" height="888">
+        <img src="public/exp/desk_base.webp" alt="기획서 · 컴퓨터 · 휴대폰 · 인형이 놓인 책상" width="1348" height="888">
         <img class="desk-item" data-item="pm" src="public/exp/items/pm.webp" alt="" aria-hidden="true" style="left:12.02%;top:45.61%;width:24.18%">
         <img class="desk-item" data-item="web" src="public/exp/items/web.webp" alt="" aria-hidden="true" style="left:31.31%;top:10.36%;width:30.64%">
         <img class="desk-item" data-item="mobile" src="public/exp/items/mobile.webp" alt="" aria-hidden="true" style="left:61.05%;top:25.45%;width:10.39%">
