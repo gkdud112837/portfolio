@@ -2197,18 +2197,39 @@ a.role-node { display:block; text-decoration:none; }
 .proj-meta-list>.proj-meta-item{display:grid;grid-template-columns:subgrid;grid-column:1/-1}
 .proj-meta-item .mk{min-width:0}
 .proj-meta-item .impl-list{padding-left:0 !important}
-/* 인트로 와우 포인트: 카드마다 근거 숫자를 크게, 카드가 나타날 때 숫자가 움직임 · 제목 형광펜이 그어짐 */
-.rn-big{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:4px 0 12px}
-.rn-num{font-size:60px;font-weight:900;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums;background:linear-gradient(120deg,#6b5cff 0%,#8b5cff 45%,#3d8bff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.rn-unit{font-size:22px;font-weight:850;color:#6b5cff;letter-spacing:-.02em}
-.rn-from{font-size:19px;font-weight:750;color:#98a2b3;text-decoration:line-through;text-decoration-thickness:2px}
-.rn-from::after{content:" →";text-decoration:none;display:inline-block;margin-left:4px;color:#98a2b3}
-.intro-head mark{background-image:linear-gradient(transparent 58%,rgba(107,92,255,.30) 58%);background-repeat:no-repeat;background-size:0% 100%;animation:ih-mark .9s cubic-bezier(.4,0,.2,1) .35s forwards}
-@keyframes ih-mark{to{background-size:100% 100%}}
+/* 인트로: 캐릭터 머리 뒤에 실제 만든 웹 · 앱 화면이 떠 있고 차례로 바뀜. 캐릭터는 배경을 뺀 움직이는 그림(webp) */
+.intro-media .im-char{position:absolute;left:17.66%;top:23.47%;width:62.19%;height:63.61%;object-fit:fill;z-index:2;-webkit-mask-image:none;mask-image:none}
+.im-work{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;animation:im-in .7s cubic-bezier(.2,.8,.2,1) var(--im-start,3s) forwards}
+@keyframes im-in{from{opacity:0;transform:translateY(24px) scale(.94)}to{opacity:1;transform:none}}
+.im-web{position:absolute;left:6%;top:1%;width:62%;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 24px 60px rgba(40,52,120,.22),0 0 0 1px rgba(107,92,255,.10);transform:perspective(1200px) rotateY(14deg) rotateZ(-3deg);animation:im-float 7s ease-in-out infinite}
+.im-bar{display:flex;align-items:center;gap:6px;height:26px;padding:0 12px;background:#f2f3fb;border-bottom:1px solid #e4e7ec}
+.im-bar i{width:9px;height:9px;border-radius:50%;background:#d0d5e6}.im-bar i:nth-child(1){background:#ff8a8a}.im-bar i:nth-child(2){background:#ffd36b}.im-bar i:nth-child(3){background:#7fd6a0}
+.im-bar span{margin-left:10px;font-size:11px;font-weight:700;color:#98a2b3;letter-spacing:.02em;white-space:nowrap}
+.im-slides{position:relative;aspect-ratio:16/10}
+.im-app .im-slides{aspect-ratio:300/632}
+.im-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;animation:im-fade 12s infinite}
+.im-web .im-slides img:nth-child(2){animation-delay:4s}.im-web .im-slides img:nth-child(3){animation-delay:8s}
+.im-app .im-slides img{animation-duration:12s}.im-app .im-slides img:nth-child(2){animation-delay:3s}.im-app .im-slides img:nth-child(3){animation-delay:6s}.im-app .im-slides img:nth-child(4){animation-delay:9s}
+.im-web .im-slides img:nth-child(1),.im-app .im-slides img:nth-child(1){opacity:1}
+.im-app{position:absolute;right:-2%;top:-3%;width:22%;padding:7px;border-radius:30px;background:linear-gradient(145deg,#2a2d3a,#0d0f16);box-shadow:0 22px 50px rgba(40,52,120,.30),inset 0 0 0 1.5px #474b5c;transform:perspective(1000px) rotateY(-14deg) rotateZ(5deg);animation:im-float 6s ease-in-out -2s infinite}
+.im-app::before{content:"";position:absolute;right:-3px;top:22%;width:3px;height:14%;border-radius:0 2px 2px 0;background:#3a3e4e}
+.im-app::after{content:"";position:absolute;left:-3px;top:18%;width:3px;height:8%;border-radius:2px 0 0 2px;background:#3a3e4e;box-shadow:0 34px 0 #3a3e4e}
+.im-app .im-slides{border-radius:24px;overflow:hidden;background:#000}
+.im-app .im-slides::after{content:"";position:absolute;left:50%;top:7px;width:30%;height:16px;transform:translateX(-50%);border-radius:10px;background:#0b0c10;z-index:3}
+@keyframes im-fade{0%{opacity:0}4%{opacity:1}38%{opacity:1}42%{opacity:0}100%{opacity:0}}
+.im-app .im-slides img{animation-name:im-fade4}
+@keyframes im-fade4{0%{opacity:0}4%{opacity:1}29%{opacity:1}33%{opacity:0}100%{opacity:0}}
+@keyframes im-float{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@media (prefers-reduced-motion:reduce){.im-web,.im-app,.im-slides img{animation:none}.im-work{animation:none;opacity:1}}
+@media (max-width:720px){.im-web{left:2%;width:66%;top:0}.im-app{right:-2%;top:-2%;width:25%;padding:4px;border-radius:16px}.im-app .im-slides{border-radius:12px}.im-app .im-slides::after{top:4px;height:7px;border-radius:4px}}
 .ih-kicker{word-break:keep-all}
-@media (min-width:1200px){.intro-head h1{font-size:clamp(34px,3.3vw,56px)}}
-@media (prefers-reduced-motion:reduce){.intro-head mark{animation:none;background-size:100% 100%}}
-@media (max-width:720px){.rn-num{font-size:44px}.rn-unit{font-size:18px}}
+@media (min-width:721px){.intro-head{margin-bottom:28px}}
+/* 제목 타이핑: 글자가 한 자씩 나오고, 끝에서 커서가 계속 깜빡임 */
+.intro-head h1 .tc{visibility:hidden}
+.intro-head h1 .tc.on{visibility:visible}
+.intro-head h1 .t-caret{display:inline-block;width:.08em;height:1.05em;margin-left:.06em;vertical-align:-.14em;background:#6b5cff;border-radius:2px;animation:t-blink 1s steps(1) infinite}
+@keyframes t-blink{50%{opacity:0}}
+
 
 .pj-link,#strength a.pj-link,#role-fit a.pj-link{color:inherit;font:inherit;text-decoration:none;cursor:pointer}
 .pj-link:hover{text-decoration:underline;text-underline-offset:3px}
@@ -2341,35 +2362,35 @@ a.role-node { display:block; text-decoration:none; }
 
 <!--@pm:intro-->
     <div class="intro-head">
-      <p class="ih-kicker">Full-stack Developer · 문제 정의</p>
+      <p class="ih-kicker">Full-stack&nbsp;Developer · 문제&nbsp;정의</p>
       <h1>무엇을 만들지보다, <mark>무엇이 진짜 문제</mark>인지 먼저 찾는 풀스택 개발자</h1>
     </div>
     <a class="role-node" data-pos="1l" href="#rf-1">
       <b><i class="rn-no">01</i>만들기 전에 문제부터 확인</b>
-      <div class="rn-big"><span class="rn-num" data-from="0" data-to="497" data-dec="0">497</span><span class="rn-unit">장 분류</span></div>
       <p class="rn-claim">자영업자 글 497장을 분류해 진짜 고민부터 찾음</p>
     </a>
 
     <a class="role-node" data-pos="2r" href="#rf-2">
       <b><i class="rn-no">02</i>원인을 찾을 때까지 파고듦</b>
-      <div class="rn-big"><span class="rn-from">300~500ms</span><span class="rn-num" data-from="500" data-to="50" data-dec="0">50</span><span class="rn-unit">ms</span></div>
       <p class="rn-claim">화질이 아닌 전송 방식이 원인임을 찾아 지연 50ms</p>
     </a>
 
     <div class="intro-media">
-      <video src="public/intro/hy_notebook_8x9.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+      <div class="im-work" aria-hidden="true">
+        <div class="im-web"><div class="im-bar"><i></i><i></i><i></i><span>살피 · 번역의 민족 · 숨길</span></div><div class="im-slides"><img src="public/intro/work/web-salpi.webp" alt=""><img src="public/intro/work/web-bunmin.webp" alt=""><img src="public/intro/work/web-soomgil.webp" alt=""></div></div>
+        <div class="im-app"><div class="im-slides"><img src="public/intro/work/app-oracaree.webp" alt=""><img src="public/intro/work/app-goldfish.webp" alt=""><img src="public/intro/work/app-ssabree.webp" alt=""><img src="public/intro/work/app-soomgil.webp" alt=""></div></div>
+      </div>
+      <img class="im-char" src="public/intro/hy_notebook_alpha.webp" alt="" aria-hidden="true">
     </div>
 
     <a class="role-node" data-pos="3l" href="#rf-3">
       <b><i class="rn-no">03</i>예측 모델 고치기 전 측정</b>
-      <div class="rn-big"><span class="rn-from">41.5%</span><span class="rn-num" data-from="41.5" data-to="26.2" data-dec="1">26.2</span><span class="rn-unit">%</span></div>
       <p class="rn-claim">고치기 전에 점수부터 매겨 오답 41.5% → 26.2%</p>
     </a>
 
     <a class="role-node" data-pos="4r" href="#rf-4">
       <b><i class="rn-no">04</i>배포 후 운영 경험</b>
-      <div class="rn-big"><span class="rn-num" data-from="0" data-to="150" data-dec="0">150</span><span class="rn-unit">+ 실사용자</span></div>
-      <p class="rn-claim">싸브리타임 출시 · 5개월 운영, 생긴 문제까지 고침</p>
+      <p class="rn-claim">직접 배포하고, 배포 후 생긴 문제까지 고침</p>
     </a>
 
 <!--/@pm:intro-->
@@ -3614,7 +3635,11 @@ document.querySelectorAll('img[data-src-from]').forEach((img) => {
   const media = wrap.querySelector('.intro-media');
   const nodes = Array.from(wrap.querySelectorAll('.role-node'));
   const NS = 'http://www.w3.org/2000/svg';
-  const START = 0.3, GAP = 0.45, LINE = 0.55;
+  /* 순서: 제목 타이핑이 끝난 뒤 말풍선 선이 뻗고, 같은 때 머리 위 작업 화면이 나타남 (타이핑 속도는 아래 타이핑 스크립트와 같음) */
+  const h1t = (wrap.querySelector('.intro-head h1') || {}).textContent || '';
+  const reduceMo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const START = reduceMo ? 0.3 : 0.4 + [...h1t].reduce((t, ch) => t + (ch === ' ' ? 0.04 : 0.075), 0) + 0.25, GAP = 0.45, LINE = 0.55;
+  wrap.style.setProperty('--im-start', START + 's');
   let played = false;
 
   /* 카드 등장 시점을 선 도착에 맞춘다 */
@@ -4143,21 +4168,32 @@ window.addEventListener('message', (e) => {
 })();
 </script>
 <script>
-/* 인트로 카드 숫자: 카드가 나타나는 때(선이 닿는 때)에 맞춰 from → to 로 움직인다 */
+/* 인트로 제목 타이핑: 글자 자리는 처음부터 잡아 두고(줄바꿈 흔들림 없음) 한 자씩 보이게, 커서는 끝에 남아 깜빡임 */
 (() => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  document.querySelectorAll('#introWrap .rn-num').forEach((el) => {
-    const from = +el.dataset.from, to = +el.dataset.to, dec = +el.dataset.dec || 0;
-    const node = el.closest('.role-node');
-    const delay = (parseFloat(node && node.style.animationDelay) || 0.6) * 1000 + 150;
-    const fmt = (v) => v.toLocaleString('ko-KR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
-    el.textContent = fmt(from);
-    setTimeout(() => {
-      const t0 = performance.now(), D = 1300;
-      const step = (t) => { const k = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(from + (to - from) * e); if (k < 1) requestAnimationFrame(step); };
-      requestAnimationFrame(step);
-    }, delay);
-  });
+  const h1 = document.querySelector('#introWrap .intro-head h1');
+  if (!h1) return;
+  const chars = [];
+  const wrap = (node) => {
+    [...node.childNodes].forEach((c) => {
+      if (c.nodeType === 3) {
+        const f = document.createDocumentFragment();
+        [...c.data].forEach((ch) => { const s = document.createElement('span'); s.className = 'tc'; s.textContent = ch; f.append(s); chars.push(s); });
+        c.replaceWith(f);
+      } else wrap(c);
+    });
+  };
+  wrap(h1);
+  const caret = document.createElement('span'); caret.className = 't-caret'; caret.setAttribute('aria-hidden', 'true');
+  h1.setAttribute('aria-label', h1.textContent);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { chars.forEach((c) => c.classList.add('on')); h1.append(caret); return; }
+  let i = 0;
+  chars[0].before(caret);
+  const tick = () => {
+    if (i >= chars.length) return;
+    chars[i].classList.add('on'); chars[i].after(caret); i++;
+    setTimeout(tick, chars[i - 1].textContent === ' ' ? 40 : 75);
+  };
+  setTimeout(tick, 400);
 })();
 </script>
 </body>
