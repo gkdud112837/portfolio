@@ -2200,9 +2200,9 @@ a.role-node { display:block; text-decoration:none; }
 /* 인트로: 캐릭터 머리 뒤에 실제 만든 웹 · 앱 화면이 떠 있고 차례로 바뀜. 캐릭터는 배경을 뺀 움직이는 그림(webp) */
 .intro-media .im-char{position:absolute;left:17.66%;top:23.47%;width:62.19%;height:63.61%;object-fit:fill;z-index:2;-webkit-mask-image:none;mask-image:none}
 .im-work{position:absolute;inset:0;z-index:1;pointer-events:none}
-@keyframes im-rise-web{0%{opacity:0;transform:perspective(1200px) translate(21%,133%) scale(.1)}25%{opacity:1}100%{opacity:1;transform:perspective(1200px) rotateY(14deg) rotateZ(-3deg)}}
-@keyframes im-rise-app{0%{opacity:0;transform:perspective(1000px) translate(-160%,100%) scale(.1)}25%{opacity:1}100%{opacity:1;transform:perspective(1000px) rotateY(-14deg) rotateZ(5deg)}}
-.im-web{position:absolute;left:6%;top:1%;width:62%;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 24px 60px rgba(40,52,120,.22),0 0 0 1px rgba(107,92,255,.10);transform:perspective(1200px) rotateY(14deg) rotateZ(-3deg);opacity:0;animation:im-rise-web 1.3s cubic-bezier(.22,1,.36,1) var(--im-start,3s) forwards,im-float 7s ease-in-out calc(var(--im-start,3s) + 1.3s) infinite}
+@keyframes im-rise-web{0%{opacity:0;transform:translate(26%,112%) scale(.1)}25%{opacity:1}100%{opacity:1;transform:rotate(-8deg)}}
+@keyframes im-rise-app{0%{opacity:0;transform:translate(-148%,104%) scale(.1)}25%{opacity:1}100%{opacity:1;transform:rotate(11deg)}}
+.im-web{position:absolute;left:1%;top:4%;width:64%;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 24px 60px rgba(40,52,120,.22),0 0 0 1px rgba(107,92,255,.10);transform:rotate(-8deg);opacity:0;animation:im-rise-web 1.3s cubic-bezier(.22,1,.36,1) var(--im-start,3s) forwards,im-float 7s ease-in-out calc(var(--im-start,3s) + 1.3s) infinite}
 .im-bar{display:flex;align-items:center;gap:6px;height:26px;padding:0 12px;background:#f2f3fb;border-bottom:1px solid #e4e7ec}
 .im-bar i{width:9px;height:9px;border-radius:50%;background:#d0d5e6}.im-bar i:nth-child(1){background:#ff8a8a}.im-bar i:nth-child(2){background:#ffd36b}.im-bar i:nth-child(3){background:#7fd6a0}
 .im-bar span{margin-left:10px;font-size:11px;font-weight:700;color:#98a2b3;letter-spacing:.02em;white-space:nowrap}
@@ -2212,7 +2212,7 @@ a.role-node { display:block; text-decoration:none; }
 .im-web .im-slides img:nth-child(2){animation-delay:4s}.im-web .im-slides img:nth-child(3){animation-delay:8s}
 .im-app .im-slides img{animation-duration:12s}.im-app .im-slides img:nth-child(2){animation-delay:3s}.im-app .im-slides img:nth-child(3){animation-delay:6s}.im-app .im-slides img:nth-child(4){animation-delay:9s}
 .im-web .im-slides img:nth-child(1),.im-app .im-slides img:nth-child(1){opacity:1}
-.im-app{position:absolute;right:-4%;top:-8%;width:25%;padding:5px;border-radius:28px;background:linear-gradient(145deg,#2a2d3a,#0d0f16);box-shadow:0 22px 50px rgba(40,52,120,.30),inset 0 0 0 1.5px #474b5c;transform:perspective(1000px) rotateY(-14deg) rotateZ(5deg);opacity:0;animation:im-rise-app 1.3s cubic-bezier(.22,1,.36,1) calc(var(--im-start,3s) + .15s) forwards,im-float 6s ease-in-out calc(var(--im-start,3s) + 1.45s) infinite}
+.im-app{position:absolute;right:2.5%;top:0;width:24%;padding:5px;border-radius:28px;background:linear-gradient(145deg,#2a2d3a,#0d0f16);box-shadow:0 22px 50px rgba(40,52,120,.30),inset 0 0 0 1.5px #474b5c;transform:rotate(11deg);opacity:0;animation:im-rise-app 1.3s cubic-bezier(.22,1,.36,1) calc(var(--im-start,3s) + .15s) forwards,im-float 6s ease-in-out calc(var(--im-start,3s) + 1.45s) infinite}
 .im-app::before{content:"";position:absolute;right:-3px;top:22%;width:3px;height:14%;border-radius:0 2px 2px 0;background:#3a3e4e}
 .im-app::after{content:"";position:absolute;left:-3px;top:18%;width:3px;height:8%;border-radius:2px 0 0 2px;background:#3a3e4e;box-shadow:0 34px 0 #3a3e4e}
 .im-app .im-slides{border-radius:23px;overflow:hidden;background:#000}
