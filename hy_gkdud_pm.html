@@ -2378,15 +2378,11 @@ a.role-node { display:block; text-decoration:none; }
 .pf-start{background:#e6e2ff;box-shadow:0 4px 12px rgba(107,92,255,.15)}
 .pf-start b{color:#3b2fc4}.pf-start span{color:#6b5cff}
 .pf-chip{background:linear-gradient(135deg,#6b5cff,#9284ff)}
-.pm-fit .pm-fit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
-.pm-fit-card{padding:24px 24px 22px;border-radius:22px;background:rgba(255,255,255,.78);border:1px solid #e4eaf6;box-shadow:0 10px 30px rgba(58,76,160,.08)}
-.pm-fit-g{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:900;color:#6b5cff;background:rgba(107,92,255,.1)}
-.pm-fit-core .pm-fit-g{color:#128553;background:rgba(18,133,83,.1)}
-.pm-fit-card b{display:block;margin:12px 0 10px;font-size:19px;font-weight:900;color:#101522}
-.pm-fit-card ul{margin:0;padding-left:18px;display:grid;gap:6px}
-.pm-fit-card li{font-size:15px;line-height:1.65;color:#475467;word-break:keep-all}
-@media (max-width:1100px){.pm-fit .pm-fit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:720px){.pm-fit .pm-fit-grid{grid-template-columns:1fr}}
+#role-fit .rf-add{margin-top:14px;padding-top:12px;border-top:1px dashed #d9def0}
+#role-fit .rf-add>b{display:inline-block;margin-bottom:6px;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:900;color:#6b5cff;background:rgba(107,92,255,.1)}
+#role-fit .rf-add ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+#role-fit .rf-add li{line-height:1.65;word-break:keep-all}
+#role-fit .rf-add em{font-style:normal;font-weight:800;color:#101522;margin-right:6px}
 /* PM 버전 첫 화면: 왼쪽 이름 · 대표 문구 · 링크, 오른쪽 사진 (테마: 보라 #6b5cff · 남색 글씨 #101522) */
 #introWrap{display:block;width:100%;max-width:none;margin:0}
 #introWrap .intro-links{display:none}
@@ -2467,19 +2463,6 @@ a.role-node { display:block; text-decoration:none; }
     </div>
   </div>
 </section>
-<section class="pm-fit" id="pm-fit">
-  <div class="container">
-    <div class="kicker">Competency</div><h2>기획자로서의 역량</h2>
-    <div class="pm-fit-grid">
-      <article class="pm-fit-card"><span class="pm-fit-g">기술 · 데이터 감각</span><b>구조와 흐름 이해</b><ul><li>서버 · DB · 앱 · 배포까지 직접 만들어 봄 (살피: Supabase 표 설계 · FastAPI · 평일 자동 배포)</li><li>숨길 예보가 14~15시간에서 끊긴 문제 → 조회가 1,000줄에서 잘리는 것이 원인임을 찾아 해결</li></ul></article>
-      <article class="pm-fit-card"><span class="pm-fit-g">기술 · 데이터 감각</span><b>공수 감각</b><ul><li>번역의 민족: 32코어 · 128GB 장비 전제 명세를 강의장 노트북 1대 온디바이스 구현으로 기업에 제안</li><li>GPU 경합 · 음성 전송 구조를 짚어 지연 4.8초 → 2초 이하 (기업 요구 2초)</li></ul></article>
-      <article class="pm-fit-card"><span class="pm-fit-g">기술 · 데이터 감각</span><b>데이터로 가설 검증</b><ul><li>살피: 예측을 매일 아침 자동 채점해 정반대 예측 41.5 → 26.2%</li><li>숨길: 악취 센서 1년치 수집 · 매시 예측 검증, 1시간 뒤 냄새 적중 85.7%</li></ul></article>
-      <article class="pm-fit-card pm-fit-core"><span class="pm-fit-g">핵심 역량</span><b>커뮤니케이션과 명세화</b><ul><li>숨길 팀장: 역할 나눔 · Git 규칙 · PR 양식 · AI 코딩 공통 지침(AGENTS.md)을 글로 정해 운영</li><li>데일리 스크럼으로 진행 공유, 할 일은 Jira로 잘게 나눔</li></ul></article>
-      <article class="pm-fit-card pm-fit-core"><span class="pm-fit-g">핵심 역량</span><b>문제 정의와 우선순위</b><ul><li>번역의 민족: '기간도 요구사항'이라는 기준으로 모바일은 미루고 웹부터 완성 → 수상</li><li>숨길: 주민은 무료, 비용은 구청이 내는 B2G로 고객을 정함</li></ul></article>
-      <article class="pm-fit-card pm-fit-core"><span class="pm-fit-g">핵심 역량</span><b>빠른 러닝 커브</b><ul><li>동료 평가: "처음 하는 일도 빠르게 적응함"</li><li>예측 모델 · 온디바이스 AI · 안드로이드 앱처럼 처음 다룬 영역도 직접 익혀 서비스까지 연결</li></ul></article>
-    </div>
-  </div>
-</section>
 <!-- 프로필: 프로필 카드 -->
 <section class="hero" id="strength">
   <div class="container">
@@ -2557,7 +2540,7 @@ a.role-node { display:block; text-decoration:none; }
             <div class="rt-foot">지연 50ms 이하</div>
           </div>
         </div>
-        <div class="sl-text"><h3><span class="sl-no">02</span>원인을 찾기 위해 구조까지 파고듦</h3><p>번역의 민족: 강의 화면 공유가 300~500ms 늦고 자주 멈춤<br>화질을 낮춰도 글씨만 깨져 다시 보니, JPEG 반복 전송과 Canvas 통째 다시 그리기가 원인<br>WebRTC 전송 + Canvas 3개 레이어로 바꿔 지연 50ms 이하</p></div>
+        <div class="sl-text"><h3><span class="sl-no">02</span>원인을 찾기 위해 구조까지 파고듦</h3><p>번역의 민족: 강의 화면 공유가 300~500ms 늦고 자주 멈춤<br>화질을 낮춰도 글씨만 깨져 다시 보니, JPEG 반복 전송과 Canvas 통째 다시 그리기가 원인<br>WebRTC 전송 + Canvas 3개 레이어로 바꿔 지연 50ms 이하</p><div class="rf-add"><b>기술 · 데이터 감각</b><ul><li><em>구조와 흐름</em>서버 · DB · 앱 · 배포까지 직접 만듦, 숨길 예보 끊김은 조회 1,000줄 제한이 원인임을 찾아 해결</li><li><em>공수 감각</em>번역의 민족: 고사양 장비 전제 명세 → 강의장 노트북 1대 온디바이스 구현을 기업에 제안</li><li><em>데이터 검증</em>숨길: 센서 1년치 수집 · 매시 예측 채점, 1시간 뒤 냄새 적중 85.7%</li></ul></div></div>
       </article>
       <article class="role-card sl" id="rf-3">
         <div class="sl-visual sl-chart">
@@ -2570,7 +2553,7 @@ a.role-node { display:block; text-decoration:none; }
           </div>
           <p class="ch-note">야채 15개 · 2025.01~2026.11(계수를 고를 때 안 쓴 기간) · 4,107건</p>
         </div>
-        <div class="sl-text"><h3><span class="sl-no">03</span>예측 모델 고치기 전 측정</h3><p>살피: 처음 시세 예측은 학습 모델이 아니라 사람이 계수를 정한 계산식<br>5년치 과거 자료로 채점 도구부터 만들어 재 보니 정반대 41.5%, '오르면 더 오른다' 가정이 원인<br>실제 도매가는 4주 평균으로 되돌아오는 경우가 많아, 이를 반영하니 정반대 26.2%<br>같은 채점 도구로 부스팅 모델을 학습시켜 정반대 17.2%까지 낮춤</p></div>
+        <div class="sl-text"><h3><span class="sl-no">03</span>예측 모델 고치기 전 측정</h3><p>살피: 처음 시세 예측은 학습 모델이 아니라 사람이 계수를 정한 계산식<br>5년치 과거 자료로 채점 도구부터 만들어 재 보니 정반대 41.5%, '오르면 더 오른다' 가정이 원인<br>실제 도매가는 4주 평균으로 되돌아오는 경우가 많아, 이를 반영하니 정반대 26.2%<br>같은 채점 도구로 부스팅 모델을 학습시켜 정반대 17.2%까지 낮춤</p><div class="rf-add"><b>핵심 역량</b><ul><li><em>명세화</em>숨길 팀장: 역할 · Git 규칙 · PR 양식 · AI 코딩 공통 지침을 글로 정해 운영</li><li><em>우선순위</em>번역의 민족: '기간도 요구사항' 기준으로 모바일은 미루고 웹부터 완성 → 수상</li><li><em>러닝 커브</em>예측 모델 · 온디바이스 AI · 안드로이드 앱처럼 처음 다룬 영역도 서비스까지 연결</li></ul></div></div>
       </article>
       <article class="role-card sl" id="rf-4">
         <div class="sl-visual sl-devices" aria-hidden="true">

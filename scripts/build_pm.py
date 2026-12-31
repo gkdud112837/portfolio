@@ -101,6 +101,10 @@ def build(src, b):
     assert k == 1
     if "css" in b:
         src = src.replace("</style>", b["css"] + "</style>", 1)
+    # 핵심 역량 02 · 03: 기획자 역량 근거를 글 아래에 덧붙임
+    for rf in ("rf2", "rf3"):
+        i = src.index(f'id="rf-{rf[-1]}"'); j = src.index("</p></div>", i) + 4
+        src = src[:j] + b[rf].strip() + src[j:]
     # 교육 경험: PM은 CJ 올리브네트웍스 과정을 위로
     i = src.index('<b>교육 경험</b><ul class="pi-ul">') + len('<b>교육 경험</b><ul class="pi-ul">')
     lis, j = [], i
