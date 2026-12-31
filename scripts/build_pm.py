@@ -1,4 +1,4 @@
-"""개발자 포트폴리오(hy_gkdud.html)에서 PM/PO 포트폴리오(hy_gkdud_pm.html)를 만든다.
+"""개발자 포트폴리오(hy_gkdud.html)에서 PM 포트폴리오(hy_gkdud_pm.html)를 만든다.
    - 내용은 같고, 인트로 · 제목 · 직무 표기만 다름
    - hy_gkdud.html 의 <!--@pm:이름-->…<!--/@pm:이름--> 자리를 scripts/pm_blocks.html 의 같은 이름 블록으로 바꿈 (블록이 없으면 원래 내용 그대로)
    - 'css' 블록은 </style> 앞에 붙임

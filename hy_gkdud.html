@@ -2199,29 +2199,30 @@ a.role-node { display:block; text-decoration:none; }
 .proj-meta-item .impl-list{padding-left:0 !important}
 /* 인트로: 캐릭터 머리 뒤에 실제 만든 웹 · 앱 화면이 떠 있고 차례로 바뀜. 캐릭터는 배경을 뺀 움직이는 그림(webp) */
 .intro-media .im-char{position:absolute;left:17.66%;top:23.47%;width:62.19%;height:63.61%;object-fit:fill;z-index:2;-webkit-mask-image:none;mask-image:none}
-.im-work{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;animation:im-in .7s cubic-bezier(.2,.8,.2,1) var(--im-start,3s) forwards}
-@keyframes im-in{from{opacity:0;transform:translateY(24px) scale(.94)}to{opacity:1;transform:none}}
-.im-web{position:absolute;left:6%;top:1%;width:62%;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 24px 60px rgba(40,52,120,.22),0 0 0 1px rgba(107,92,255,.10);transform:perspective(1200px) rotateY(14deg) rotateZ(-3deg);animation:im-float 7s ease-in-out infinite}
+.im-work{position:absolute;inset:0;z-index:1;pointer-events:none}
+@keyframes im-rise-web{0%{opacity:0;transform:perspective(1200px) translate(21%,133%) scale(.1)}25%{opacity:1}100%{opacity:1;transform:perspective(1200px) rotateY(14deg) rotateZ(-3deg)}}
+@keyframes im-rise-app{0%{opacity:0;transform:perspective(1000px) translate(-160%,100%) scale(.1)}25%{opacity:1}100%{opacity:1;transform:perspective(1000px) rotateY(-14deg) rotateZ(5deg)}}
+.im-web{position:absolute;left:6%;top:1%;width:62%;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 24px 60px rgba(40,52,120,.22),0 0 0 1px rgba(107,92,255,.10);transform:perspective(1200px) rotateY(14deg) rotateZ(-3deg);opacity:0;animation:im-rise-web 1.3s cubic-bezier(.22,1,.36,1) var(--im-start,3s) forwards,im-float 7s ease-in-out calc(var(--im-start,3s) + 1.3s) infinite}
 .im-bar{display:flex;align-items:center;gap:6px;height:26px;padding:0 12px;background:#f2f3fb;border-bottom:1px solid #e4e7ec}
 .im-bar i{width:9px;height:9px;border-radius:50%;background:#d0d5e6}.im-bar i:nth-child(1){background:#ff8a8a}.im-bar i:nth-child(2){background:#ffd36b}.im-bar i:nth-child(3){background:#7fd6a0}
 .im-bar span{margin-left:10px;font-size:11px;font-weight:700;color:#98a2b3;letter-spacing:.02em;white-space:nowrap}
 .im-slides{position:relative;aspect-ratio:16/10}
-.im-app .im-slides{aspect-ratio:300/632}
+.im-app .im-slides{aspect-ratio:9/20}
 .im-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;animation:im-fade 12s infinite}
 .im-web .im-slides img:nth-child(2){animation-delay:4s}.im-web .im-slides img:nth-child(3){animation-delay:8s}
 .im-app .im-slides img{animation-duration:12s}.im-app .im-slides img:nth-child(2){animation-delay:3s}.im-app .im-slides img:nth-child(3){animation-delay:6s}.im-app .im-slides img:nth-child(4){animation-delay:9s}
 .im-web .im-slides img:nth-child(1),.im-app .im-slides img:nth-child(1){opacity:1}
-.im-app{position:absolute;right:-2%;top:-3%;width:22%;padding:7px;border-radius:30px;background:linear-gradient(145deg,#2a2d3a,#0d0f16);box-shadow:0 22px 50px rgba(40,52,120,.30),inset 0 0 0 1.5px #474b5c;transform:perspective(1000px) rotateY(-14deg) rotateZ(5deg);animation:im-float 6s ease-in-out -2s infinite}
+.im-app{position:absolute;right:-4%;top:-8%;width:25%;padding:5px;border-radius:28px;background:linear-gradient(145deg,#2a2d3a,#0d0f16);box-shadow:0 22px 50px rgba(40,52,120,.30),inset 0 0 0 1.5px #474b5c;transform:perspective(1000px) rotateY(-14deg) rotateZ(5deg);opacity:0;animation:im-rise-app 1.3s cubic-bezier(.22,1,.36,1) calc(var(--im-start,3s) + .15s) forwards,im-float 6s ease-in-out calc(var(--im-start,3s) + 1.45s) infinite}
 .im-app::before{content:"";position:absolute;right:-3px;top:22%;width:3px;height:14%;border-radius:0 2px 2px 0;background:#3a3e4e}
 .im-app::after{content:"";position:absolute;left:-3px;top:18%;width:3px;height:8%;border-radius:2px 0 0 2px;background:#3a3e4e;box-shadow:0 34px 0 #3a3e4e}
-.im-app .im-slides{border-radius:24px;overflow:hidden;background:#000}
-.im-app .im-slides::after{content:"";position:absolute;left:50%;top:7px;width:30%;height:16px;transform:translateX(-50%);border-radius:10px;background:#0b0c10;z-index:3}
+.im-app .im-slides{border-radius:23px;overflow:hidden;background:#000}
+.im-app .im-slides::after{content:"";position:absolute;left:50%;top:6px;width:28%;height:13px;transform:translateX(-50%);border-radius:10px;background:#0b0c10;z-index:3}
 @keyframes im-fade{0%{opacity:0}4%{opacity:1}38%{opacity:1}42%{opacity:0}100%{opacity:0}}
 .im-app .im-slides img{animation-name:im-fade4}
 @keyframes im-fade4{0%{opacity:0}4%{opacity:1}29%{opacity:1}33%{opacity:0}100%{opacity:0}}
 @keyframes im-float{0%,100%{translate:0 0}50%{translate:0 -10px}}
-@media (prefers-reduced-motion:reduce){.im-web,.im-app,.im-slides img{animation:none}.im-work{animation:none;opacity:1}}
-@media (max-width:720px){.im-web{left:2%;width:66%;top:0}.im-app{right:-2%;top:-2%;width:25%;padding:4px;border-radius:16px}.im-app .im-slides{border-radius:12px}.im-app .im-slides::after{top:4px;height:7px;border-radius:4px}}
+@media (prefers-reduced-motion:reduce){.im-web,.im-app,.im-slides img{animation:none;opacity:1}.im-slides img:not(:first-child){opacity:0}}
+@media (max-width:720px){.im-web{left:2%;width:66%;top:0}.im-app{right:-3%;top:-4%;width:27%;padding:3px;border-radius:15px}.im-app .im-slides{border-radius:12px}.im-app .im-slides::after{top:4px;height:7px;border-radius:4px}}
 .ih-kicker{word-break:keep-all}
 @media (min-width:721px){.intro-head{margin-bottom:28px}}
 /* 제목 타이핑: 글자가 한 자씩 나오고, 끝에서 커서가 계속 깜빡임 */
@@ -2532,11 +2533,11 @@ a.role-node { display:block; text-decoration:none; }
     <p class="proj-hint proj-hint--big" data-raw>책상 위 분야별 아이템을 눌러보면 관련 경험을 볼 수 있습니다.</p>
     <div class="exp-hub" id="expHub">
       <div class="desk">
-        <img src="public/exp/desk.webp" alt="기획 자료 · 컴퓨터 · 휴대폰 · 미어캣 인형이 놓인 책상" width="1348" height="868">
-        <button type="button" class="desk-hot" aria-expanded="false" data-track="pm" style="left:8.6%;top:40.4%;width:27.3%;height:31.9%" aria-label="기획 자료: 기획 경험 보기"><span>기획</span></button>
-        <button type="button" class="desk-hot" aria-expanded="false" data-track="web" style="left:30.3%;top:0.3%;width:34.2%;height:42.5%" aria-label="컴퓨터: 웹 경험 보기"><span>웹</span></button>
-        <button type="button" class="desk-hot" aria-expanded="false" data-track="mobile" style="left:63.3%;top:16.8%;width:11.4%;height:34.2%" aria-label="휴대폰: 모바일 경험 보기"><span>모바일</span></button>
-        <button type="button" class="desk-hot" aria-expanded="false" data-track="ai" style="left:75.3%;top:7.4%;width:21.6%;height:48.4%" aria-label="미어캣: AI 경험 보기"><span>AI</span></button>
+        <img src="public/exp/desk.webp" alt="기획서 · 컴퓨터 · 휴대폰 · 인형이 놓인 책상" width="1348" height="888">
+        <button type="button" class="desk-hot" aria-expanded="false" data-track="pm" style="left:12.2%;top:46.2%;width:24.3%;height:26.4%" aria-label="기획서: 기획 경험 보기"><span>기획</span></button>
+        <button type="button" class="desk-hot" aria-expanded="false" data-track="web" style="left:31.4%;top:10.2%;width:30.5%;height:42.5%" aria-label="컴퓨터: 웹 경험 보기"><span>웹</span></button>
+        <button type="button" class="desk-hot" aria-expanded="false" data-track="mobile" style="left:61.5%;top:25.7%;width:9.5%;height:28.8%" aria-label="휴대폰: 모바일 경험 보기"><span>모바일</span></button>
+        <button type="button" class="desk-hot" aria-expanded="false" data-track="ai" style="left:71.3%;top:17.1%;width:19.6%;height:41.8%" aria-label="인형: AI 경험 보기"><span>AI</span></button>
       </div>
     </div>
     <div class="desk-panels">
