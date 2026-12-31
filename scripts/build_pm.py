@@ -48,9 +48,9 @@ def plan_card(card, pid, b):
     # 사용자 흐름 보드 · AI 처리 흐름 그림을 꺼내 기획 블록으로
     i = card.find('<div class="board-embed')
     board = card[i:div_end(card, i)]
-    card, figs = cut(card, '<div class="proj-section proj-figs">\n              <div class="proj-label">사용자 흐름 보드')
-    if not figs:
-        card = card.replace(board, "", 1)
+    card, figs = cut(card, '<div class="proj-section proj-figs">\n              <details class="more board-more">')
+    if not figs:  # 숨길: 프론트 파트 안에 접힌 보드
+        card = re.sub(r'<details class="more board-more">.*?</details>', "", card, count=1, flags=re.S)
     card, aifig = cut(card, '<div class="proj-section proj-figs">\n              <div class="proj-label">AI 처리 흐름')
     aifig = re.search(r"<figure.*?</figure>", aifig, re.S).group(0) if aifig else ""
     # 트러블슈팅: 문제 · 결과만
@@ -62,7 +62,7 @@ def plan_card(card, pid, b):
         last = lis[-1] if lis else ""
         mt = re.search(r'<div class="ts-metrics">.*?</div></div>(?=</div>)', last, re.S)
         if mt:
-            res = mt.group(0)
+            res = f'<ol class="ts-flow pm-res"><li class="tf tf--result"><span class="tf-k"><span>결과</span></span><div>{mt.group(0)}</div></li></ol>'
         else:
             bm = re.search(r"<div><b>(.*?)</b><p>(.*?)</p>", last, re.S)
             res = f'<p class="pm-why"><b>{bm.group(1)}</b> — {bm.group(2)}</p>' if bm else ""
@@ -112,7 +112,10 @@ def build(src, b):
     assert set(cards) == set(PM_ORDER) - set(PM_SKIP), cards.keys()
     for pid in PM_PLAN:
         cards[pid] = plan_card(cards[pid], pid, b)
-    src = src[:starts[0]] + "".join(cards[p] for p in PM_ORDER if p in cards) + src[end:]
+    # 나머지 프로젝트도 PM에서는 보드 펼침 · 아키텍처 접힘
+    rest = "".join(cards[p] for p in PM_ORDER if p in cards and p not in PM_PLAN)
+    rest = rest.replace('<details class="more" open>', '<details class="more">').replace('<details class="more board-more">', '<details class="more board-more" open>')
+    src = src[:starts[0]] + "".join(cards[p] for p in PM_PLAN if p in cards) + rest + src[end:]
     assert "<!--@pm" not in src and 'id="project-salpi"' in src and "{{" not in src
     return src
 
