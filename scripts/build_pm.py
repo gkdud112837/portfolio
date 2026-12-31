@@ -101,6 +101,22 @@ def build(src, b):
     assert k == 1
     if "css" in b:
         src = src.replace("</style>", b["css"] + "</style>", 1)
+    # 교육 경험: PM은 CJ 올리브네트웍스 과정을 위로
+    i = src.index('<b>교육 경험</b><ul class="pi-ul">') + len('<b>교육 경험</b><ul class="pi-ul">')
+    lis, j = [], i
+    while src.startswith("<li>", j):
+        d, k = 0, j
+        while True:  # 안쪽 li까지 짝 맞춰 끝 찾기
+            a, z = src.find("<li", k), src.find("</li>", k)
+            if a != -1 and a < z:
+                d, k = d + 1, a + 3
+            else:
+                d, k = d - 1, z + 5
+                if d == 0:
+                    break
+        lis.append(src[j:k]); j = k
+    assert len(lis) == 2 and "CJ 올리브네트웍스" in lis[1], len(lis)
+    src = src[:i] + lis[1] + lis[0] + src[j:]
     for pid in PM_SKIP:
         # 프로젝트 카드는 다음 카드 또는 섹션 끝까지
         src, k = re.subn(rf'\n    <article class="project {pid}" id="project-{pid}">.*?(?=\n    <article class="project |\n  </div>\n</section>)', "", src, flags=re.S)
