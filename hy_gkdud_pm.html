@@ -3637,7 +3637,7 @@ document.querySelectorAll('img[data-src-from]').forEach((img) => {
   /* 순서: 제목 타이핑이 끝난 뒤 말풍선 선이 뻗고, 같은 때 머리 위 작업 화면이 나타남 (타이핑 속도는 아래 타이핑 스크립트와 같음) */
   const h1t = (wrap.querySelector('.intro-head h1') || {}).textContent || '';
   const reduceMo = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const START = reduceMo ? 0.3 : 0.4 + [...h1t].reduce((t, ch) => t + (ch === ' ' ? 0.04 : 0.075), 0) + 0.1 - (document.timeline.currentTime || 0) / 1000, GAP = 0.18, LINE = 0.32; /* 이 스크립트가 늦게 실행돼도 타이핑(페이지 시계 기준)과 맞춤 */
+  const START = reduceMo ? 0.3 : 0.4 + [...h1t].reduce((t, ch) => t + (ch === ' ' ? 0.04 : 0.075), 0) + 0.1 - (document.timeline.currentTime || 0) / 1000, GAP = 0, LINE = 0.32; /* 말풍선 4개 동시에 */ /* 이 스크립트가 늦게 실행돼도 타이핑(페이지 시계 기준)과 맞춤 */
   wrap.style.setProperty('--im-start', START + 's');
   let played = false;
 
