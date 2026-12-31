@@ -60,7 +60,7 @@ header {
   border-radius:20px; background:rgba(255,255,255,.9); border:1px solid rgba(255,255,255,.9);
   box-shadow:0 12px 30px rgba(32,56,120,.14); backdrop-filter:blur(6px);
   color:inherit; cursor:pointer;
-  opacity:0; transform:scale(.94); animation:role-pop .5s ease-out forwards;
+  opacity:0; transform:scale(.94); animation:role-pop .3s ease-out forwards;
   transition:box-shadow .22s ease, transform .22s ease;
 }
 .role-node[data-pos="tl"] { animation-delay:.35s; }
@@ -2203,7 +2203,7 @@ a.role-node { display:block; text-decoration:none; }
 .im-work{position:absolute;inset:0;z-index:1;pointer-events:none}
 @keyframes im-rise-web{0%{opacity:0;transform:perspective(900px) translate(26%,112%) scale(.1)}25%{opacity:1}100%{opacity:1;transform:perspective(900px) rotate(-8deg) rotateY(20deg)}}
 @keyframes im-rise-app{0%{opacity:0;transform:perspective(700px) translate(-148%,104%) scale(.1)}25%{opacity:1}100%{opacity:1;transform:perspective(700px) rotate(11deg) rotateY(-22deg)}}
-.im-web{position:absolute;left:1%;top:4%;width:64%;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 24px 60px rgba(40,52,120,.22),0 0 0 1px rgba(107,92,255,.10);transform:perspective(900px) rotate(-8deg) rotateY(20deg);opacity:0;animation:im-rise-web 1.3s cubic-bezier(.22,1,.36,1) var(--im-start,3s) forwards,im-float 7s ease-in-out calc(var(--im-start,3s) + 1.3s) infinite}
+.im-web{position:absolute;left:1%;top:4%;width:64%;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 24px 60px rgba(40,52,120,.22),0 0 0 1px rgba(107,92,255,.10);transform:perspective(900px) rotate(-8deg) rotateY(20deg);opacity:0;animation:im-rise-web .75s cubic-bezier(.22,1,.36,1) var(--im-start,3s) forwards,im-float 7s ease-in-out calc(var(--im-start,3s) + .75s) infinite}
 .im-bar{display:flex;align-items:center;gap:6px;height:26px;padding:0 12px;background:#f2f3fb;border-bottom:1px solid #e4e7ec}
 .im-bar i{width:9px;height:9px;border-radius:50%;background:#d0d5e6}.im-bar i:nth-child(1){background:#ff8a8a}.im-bar i:nth-child(2){background:#ffd36b}.im-bar i:nth-child(3){background:#7fd6a0}
 .im-bar span{margin-left:10px;font-size:11px;font-weight:700;color:#98a2b3;letter-spacing:.02em;white-space:nowrap}
@@ -2213,7 +2213,7 @@ a.role-node { display:block; text-decoration:none; }
 .im-web .im-slides img:nth-child(2){animation-delay:4s}.im-web .im-slides img:nth-child(3){animation-delay:8s}
 .im-app .im-slides img{animation-duration:12s}.im-app .im-slides img:nth-child(2){animation-delay:3s}.im-app .im-slides img:nth-child(3){animation-delay:6s}.im-app .im-slides img:nth-child(4){animation-delay:9s}
 .im-web .im-slides img:nth-child(1),.im-app .im-slides img:nth-child(1){opacity:1}
-.im-app{position:absolute;right:2.5%;top:0;width:24%;padding:5px;border-radius:28px;background:linear-gradient(145deg,#2a2d3a,#0d0f16);box-shadow:0 22px 50px rgba(40,52,120,.30),inset 0 0 0 1.5px #474b5c;transform:perspective(700px) rotate(11deg) rotateY(-22deg);opacity:0;animation:im-rise-app 1.3s cubic-bezier(.22,1,.36,1) calc(var(--im-start,3s) + .15s) forwards,im-float 6s ease-in-out calc(var(--im-start,3s) + 1.45s) infinite}
+.im-app{position:absolute;right:2.5%;top:0;width:24%;padding:5px;border-radius:28px;background:linear-gradient(145deg,#2a2d3a,#0d0f16);box-shadow:0 22px 50px rgba(40,52,120,.30),inset 0 0 0 1.5px #474b5c;transform:perspective(700px) rotate(11deg) rotateY(-22deg);opacity:0;animation:im-rise-app .75s cubic-bezier(.22,1,.36,1) calc(var(--im-start,3s) + .08s) forwards,im-float 6s ease-in-out calc(var(--im-start,3s) + .83s) infinite}
 .im-app::before{content:"";position:absolute;right:-3px;top:22%;width:3px;height:14%;border-radius:0 2px 2px 0;background:#3a3e4e}
 .im-app::after{content:"";position:absolute;left:-3px;top:18%;width:3px;height:8%;border-radius:2px 0 0 2px;background:#3a3e4e;box-shadow:0 34px 0 #3a3e4e}
 .im-app .im-slides{border-radius:23px;overflow:hidden;background:#000}
@@ -3637,7 +3637,7 @@ document.querySelectorAll('img[data-src-from]').forEach((img) => {
   /* 순서: 제목 타이핑이 끝난 뒤 말풍선 선이 뻗고, 같은 때 머리 위 작업 화면이 나타남 (타이핑 속도는 아래 타이핑 스크립트와 같음) */
   const h1t = (wrap.querySelector('.intro-head h1') || {}).textContent || '';
   const reduceMo = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const START = reduceMo ? 0.3 : 0.4 + [...h1t].reduce((t, ch) => t + (ch === ' ' ? 0.04 : 0.075), 0) + 0.25, GAP = 0.45, LINE = 0.55;
+  const START = reduceMo ? 0.3 : 0.4 + [...h1t].reduce((t, ch) => t + (ch === ' ' ? 0.04 : 0.075), 0) + 0.1 - (document.timeline.currentTime || 0) / 1000, GAP = 0.18, LINE = 0.32; /* 이 스크립트가 늦게 실행돼도 타이핑(페이지 시계 기준)과 맞춤 */
   wrap.style.setProperty('--im-start', START + 's');
   let played = false;
 
@@ -4185,14 +4185,17 @@ window.addEventListener('message', (e) => {
   const caret = document.createElement('span'); caret.className = 't-caret'; caret.setAttribute('aria-hidden', 'true');
   h1.setAttribute('aria-label', h1.textContent);
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { chars.forEach((c) => c.classList.add('on')); h1.append(caret); h1.classList.add('typed'); return; }
-  let i = 0;
+  let i = 0, at = 400;
   chars[0].before(caret);
+  /* 글자마다 표시 시각을 페이지 시계 기준으로 정해 둠: 로딩이 느려도 말풍선 · 화면 등장 시점(마인드맵 START)과 어긋나지 않게 */
+  const due = chars.map((c) => (at += c.textContent === ' ' ? 40 : 75));
   const tick = () => {
+    const now = document.timeline.currentTime;
+    while (i < chars.length && due[i] - (chars[i].textContent === ' ' ? 40 : 75) <= now) { chars[i].classList.add('on'); chars[i].after(caret); i++; }
     if (i >= chars.length) { h1.classList.add('typed'); return; }
-    chars[i].classList.add('on'); chars[i].after(caret); i++;
-    setTimeout(tick, chars[i - 1].textContent === ' ' ? 40 : 75);
+    requestAnimationFrame(tick);
   };
-  setTimeout(tick, 400);
+  requestAnimationFrame(tick);
 })();
 </script>
 </body>
