@@ -1965,7 +1965,7 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 .desk.desk--hint:has(.desk-hot:is(:hover,:focus-visible)) .desk-item{animation-play-state:paused}
 /* 아무것도 안 누르고 아래로 내리려 하면 물건이 흔들리고 안내가 뜸 (세 번 시도하면 그냥 통과) */
 @keyframes desk-shake{0%,100%{transform:none}20%{transform:rotate(-4deg) scale(1.06)}40%{transform:rotate(4deg) scale(1.06)}60%{transform:rotate(-3deg) scale(1.04)}80%{transform:rotate(2deg)}}
-.desk.desk--nudge .desk-item{animation:desk-shake .55s ease-in-out}
+.desk.desk--nudge .desk-item[data-item]{animation:desk-shake .55s ease-in-out}  /* [data-item]: 통통 힌트의 물건별 지연을 덮어 넷이 같이 흔들림 (지연 때문에 AI가 흔들리기 전에 끝나던 문제) */
 .desk-gate{position:absolute;left:125%;bottom:2%;width:15%;opacity:0;transform:translateY(24px) scale(.6);transform-origin:50% 100%;transition:opacity .2s ease,transform .45s cubic-bezier(.34,1.56,.64,1);pointer-events:none;z-index:5}
 .desk-gate.on{opacity:1;transform:none}
 .desk-gate img{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 14px rgba(40,50,110,.22))}
