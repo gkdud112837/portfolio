@@ -2341,10 +2341,9 @@ a.role-node { display:block; text-decoration:none; }
 #strength .profile-card{padding:34px 44px;grid-template-columns:268px 1fr;column-gap:0}
 #strength .contact-item,#strength .contact-item a{white-space:nowrap}
 #strength .profile-card{zoom:.83}  /* 카드 글씨 한 단계 작게: 노트북 한 화면(1536×730)에 들어가게 */
-/* 프로필 글씨 키우기: 카드를 넓히고, 칸마다 줄이 바뀌지 않는 가장 큰 배율 (화면 폭별로 재서 정함) */
-@media (min-width:1200px){#strength .container{width:min(1820px,calc(100% - 100px))}#strength .pi-side .profile-info-item{zoom:1.17}#strength .pi-cell .profile-info-item{zoom:1.03}}
-@media (min-width:1440px){#strength .pi-cell .profile-info-item{zoom:1.14}}
-@media (min-width:1536px){#strength .pi-cell .profile-info-item{zoom:1.24}}
+/* 프로필 글씨: 카드 크기(한 화면)는 그대로 두고 줄이 안 바뀌는 만큼만 키움. 연락처 · 스택 칸은 아래가 비어 1.17,
+   교육 경험은 팀 프로젝트 줄이 칸 끝까지 차서 1.04가 한계라 줄 간격을 그만큼 줄여 카드 높이를 지킴. 가운데 칸은 위아래가 꽉 차 그대로 */
+@media (min-width:1200px){#strength .pi-side .profile-info-item{zoom:1.17}#strength .profile-info-item:has(.pi-cur){zoom:1.04}#strength .profile-info-item:has(.pi-cur) .pi-cur li>span{line-height:1.66}}
 #strength .profile-card{word-break:keep-all;overflow-wrap:normal}
 #strength .profile-info-list.pi-quad{padding-left:30px;padding-right:0}
 #strength .pi-awards .nm,#strength .pi-awards .cert-link{white-space:normal}
