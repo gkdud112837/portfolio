@@ -1078,6 +1078,10 @@ footer { padding:34px 0 60px; text-align:center; color:var(--muted); font-size:1
 .role-node[data-pos="3l"] { grid-row:3; animation-delay:.85s; }
 .role-node[data-pos="4r"] { grid-row:3; animation-delay:1.1s; }
 @media (min-width:721px){ .role-node[data-pos="3l"], .role-node[data-pos="4r"] { position:relative; top:-68px; } }
+/* 05 협업 말풍선: 캐릭터 아래 가운데 */
+.intro-wrap { grid-template-rows:auto 1fr 1fr auto; }
+.role-node[data-pos="5c"] { grid-column:1 / -1; grid-row:4; justify-self:center; animation-delay:1.1s; }
+@media (min-width:721px){ .role-node[data-pos="5c"] { position:relative; top:-118px; z-index:3; } }
 .intro-wrap { width:min(1660px, calc(100% - 48px)); column-gap:clamp(18px, 3vw, 48px); }
 .role-node[data-pos] { width:min(500px, 100%); padding:28px 32px; border-radius:24px; }
 .role-node b { font-size:25px; margin-bottom:12px; }
@@ -1957,6 +1961,12 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 .desk.desk--hint .desk-item[data-item="mobile"]{animation-delay:.36s}
 .desk.desk--hint .desk-item[data-item="ai"]{animation-delay:.54s}
 .desk.desk--hint:has(.desk-hot:is(:hover,:focus-visible)) .desk-item{animation-play-state:paused}
+/* 아무것도 안 누르고 아래로 내리려 하면 물건이 흔들리고 안내가 뜸 (세 번 시도하면 그냥 통과) */
+@keyframes desk-shake{0%,100%{transform:none}20%{transform:rotate(-4deg) scale(1.06)}40%{transform:rotate(4deg) scale(1.06)}60%{transform:rotate(-3deg) scale(1.04)}80%{transform:rotate(2deg)}}
+.desk.desk--nudge .desk-item{animation:desk-shake .55s ease-in-out}
+.desk-gate-tip{position:absolute;left:50%;bottom:4%;transform:translate(-50%,8px);padding:10px 20px;border-radius:999px;background:#101522;color:#fff;font-size:17px;font-weight:800;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:5}
+.desk-gate-tip.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:720px){.desk-gate-tip{font-size:13px;padding:7px 14px}}
 @media (prefers-reduced-motion:reduce){.desk.desk--hint .desk-item,.dk-screen img{animation:none}.dk-screen img:first-child{opacity:1}.desk-item{transition:none}}
 .desk-panel{margin:18px 0 8px;padding:8px clamp(20px,3vw,40px) 4px;border-radius:28px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.8);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);animation:deskIn .35s ease}
 .desk-panel[hidden]{display:none}
@@ -2072,6 +2082,8 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 /* 동료 평가 — 후기 카드와 같은 모양 */
 .rv-list { list-style:none; margin:0; padding:0; display:grid; gap:4px; }
 .rv-list li { position:relative; padding-left:16px; font-size:15.5px; line-height:1.9; color:#475467; word-break:keep-all; }
+.rv-quote { position:relative; margin:16px 0 0; padding:12px 16px; border-radius:16px 16px 16px 4px; background:#f1efff; color:#2c3a56; font-size:15.5px; font-weight:700; line-height:1.7; word-break:keep-all; }
+.rv-quote cite { display:block; margin-top:2px; font-size:13.5px; font-style:normal; font-weight:600; color:#6b5cff; }
 .rv-list li::before { content:""; position:absolute; left:2px; top:.8em; width:6px; height:6px; border-radius:50%; background:var(--violet); }
 .peer-h { margin:34px 0 14px; font-size:19px; font-weight:900; letter-spacing:-.02em; color:#101522; }
 .peer-sum ul { list-style:none; margin:0; padding:0; display:grid; gap:10px; }
@@ -2280,7 +2292,7 @@ a.role-node { display:block; text-decoration:none; }
 @media (prefers-reduced-motion:reduce){.im-web,.im-app,.im-slides img{animation:none;opacity:1}.im-slides img:not(:first-child){opacity:0}}
 @media (max-width:720px){.im-web{left:2%;width:66%;top:0}.im-app{right:-3%;top:-4%;width:27%;padding:3px;border-radius:12px}.im-app .im-slides{border-radius:10px}.im-app .im-slides::after{top:4px;width:6px;height:6px}}
 .ih-kicker{word-break:keep-all}
-@media (min-width:721px){.intro-head{margin-bottom:28px}}
+@media (min-width:721px){.intro-head{margin-top:-14px;margin-bottom:10px}}
 /* 제목 타이핑: 글자가 한 자씩 나오고, 끝에서 커서가 계속 깜빡임 */
 .intro-head h1 .tc{visibility:hidden}
 .intro-head h1 .tc.on{visibility:visible}
@@ -2461,13 +2473,18 @@ a.role-node { display:block; text-decoration:none; }
     </div>
 
     <a class="role-node" data-pos="3l" href="#rf-3">
-      <b><i class="rn-no">03</i>예측 모델 고치기 전 측정</b>
-      <p class="rn-claim">고치기 전에 점수부터 매겨 오답 41.5% → 26.2%</p>
+      <b><i class="rn-no">03</i>데이터 검증으로 신뢰도를 높임</b>
+      <p class="rn-claim">5년치 자료로 예측을 채점해 정반대 41.5% → 26.2%</p>
     </a>
 
     <a class="role-node" data-pos="4r" href="#rf-4">
       <b><i class="rn-no">04</i>배포 후 운영 경험</b>
       <p class="rn-claim">직접 배포하고, 배포 후 생긴 문제까지 고침</p>
+    </a>
+
+    <a class="role-node" data-pos="5c" href="#collab">
+      <b><i class="rn-no">05</i>막히면 묻고, 먼저 공유함</b>
+      <p class="rn-claim">팀장으로 스크럼 · Git 규칙을 세우고 결정을 이끎</p>
     </a>
 
 <!--/@pm:intro-->
@@ -2502,9 +2519,9 @@ a.role-node { display:block; text-decoration:none; }
           <div class="profile-info-item"><b>교육 경험</b><ul class="pi-ul"><li><span class="nm"><button type="button" class="cert-link" data-cert="cert">삼성청년 SW·AI 아카데미, SSAFY 14기 · 수료</button></span> <span class="dt">- 2025.07 ~ 2026.06 (1년 · 1,628시간)</span><ul class="pi-cur"><li><b>코딩 기초</b><span>Python 자료구조 · 함수 · OOP, 알고리즘 · SW 문제해결<br><span class="pi-hl">삼성 SW 역량 테스트 IM 취득</span></span></li><li><b>웹</b><span>HTML · CSS · Django · Vue.js · REST API<br>미니 프로젝트: 생성형 AI · Open API 영화 추천 SNS</span></li><li><b>AI 교육</b><span>머신러닝 · 파인튜닝 · 파운데이션 모델 · LangChain · Agent · RAG<br>SSAFY AI 챌린지 이미지 분류 모델 파인튜닝 (PEFT · Colab GPU, 정확도 60 → 83점)<br>Pandas 전처리 → LLM API 자동화 · 실전 서비스 연동</span></li><li><b class="pj-team">팀 프로젝트</b><span><em class="pj">싸브리타임</em> SSAFY 교육생 커뮤니티 앱 · <b class="pj-plan">기획</b> · <b class="pj-dev">앱 프론트 · 디자인</b> <span class="pj-tech">(Kotlin · 배포 및 운영)</span>&nbsp;<span class="pj-wk">- 6주</span><br><em class="pj">오라카이</em> 자율주행 ROS 시뮬레이션 연동 앱 · <b class="pj-plan">기획</b> · <b class="pj-dev">안드로이드 앱 단독 · 디자인</b> <span class="pj-tech">(Kotlin)</span>&nbsp;<span class="pj-wk">- 7주</span><br><em class="pj">번역의 민족</em> 유학생용 실시간 강의 번역 웹 · <b class="pj-dev">웹 프론트 · 디자인</b> <span class="pj-tech">(React · TypeScript · 오니온AI 기업 연계)</span>&nbsp;<span class="pj-wk">- 8주</span></span></li></ul></li><li><span class="nm">CJ 올리브네트웍스 AX 부트캠프 LLM 아카데미 1기 · 수료</span> <span class="dt">- 2026.10 ~ 2027.01 (3개월)</span><ul class="pi-cur"><li><b>Local (7일)</b><span>로컬 리서치 · 콘텐츠 아카이빙 · 페르소나 · 스토리보드</span></li><li><b>Lifestyle (10일)</b><span>산업 밸류체인 · 페인포인트 · AX 비즈니스 모델 · 서비스 시나리오 · 시장 검증</span></li><li><b>Modeling (12일)</b><span>컨텍스트 엔지니어링 · 멀티모달 · 에이전틱 코딩 · AI 데이터 분석 · AI 에이전트 자동화</span></li><li><b class="pj-team">팀 프로젝트</b><span><em class="pj">살피</em> 외식업 메뉴 원가 관리 AI 에이전트 · 팀장 · <b class="pj-plan">기획</b> · <b class="pj-dev">풀스택 · AI</b> <span class="pj-tech">(Python · FastAPI)</span>&nbsp;<span class="pj-wk">- 5주</span><br><em class="pj">숨길</em> 동네 악취 예보 AI 에이전트 · 팀장 · <b class="pj-plan">기획</b> · <b class="pj-dev">풀스택 · AI</b> <span class="pj-tech">(Python · FastAPI)</span>&nbsp;<span class="pj-wk">- 2주</span><br>AX 해커톤</span></li></ul></li></ul></div>
           </div>
           <div class="pi-cell">
-          <div class="profile-info-item pi-qual"><b>자격 및 경력</b><p class="pi-sub">자격증</p><ul class="pi-ul"><li><span class="nm">정보처리기사 필기 합격</span> <span class="dt">- 2026.09</span></li></ul><p class="pi-sub">사회 경험</p><ul class="pi-ul"><li><span class="nm">개인 카페</span> <span class="dt">- 1년 8개월</span></li><li><span class="nm">프랜차이즈 카페 1</span> <span class="dt">- 11개월</span></li><li><span class="nm">프랜차이즈 카페 2</span> <span class="dt">- 1년</span></li></ul></div>
-          <div class="profile-info-item"><b>특허</b><ul class="pi-ul"><li><span class="nm"><button type="button" class="cert-link" data-cert="patent1">특허 제10-1986269호 스탠드-업 보행 보조기</button></span><span class="dt dt-sub">2017.12 출원 · 2019.05 등록 · 고등학교&nbsp;재학&nbsp;중</span></li><li><span class="nm"><button type="button" class="cert-link" data-cert="patent2">특허 제10-1834501호 손수레</button></span><span class="dt dt-sub">2016.12 출원 · 2018.02 등록 · 고등학교&nbsp;재학&nbsp;중</span></li></ul></div>
           <div class="profile-info-item"><b>수상</b><ul class="pi-ul pi-awards"><li><span class="nm"><button type="button" class="cert-link" data-cert="award1">SSAFY 자율 프로젝트 우수상 · 구미 지역 11개 팀 중 1위</button></span><span class="dt dt-sub">번역의 민족 : 외국인 유학생용 실시간 강의 AI 번역 플랫폼</span><span class="dt dt-sub">역할 : UI 설계 · 화면 공유 지연 해결 · AI 번역 실시간 화면 구성</span></li><li><span class="nm"><button type="button" class="cert-link" data-cert="award3">SSAFY 프로젝트 전시 발표회 전시부문 · 전국 117개 팀 중 3위</button></span><span class="dt dt-sub">번역의 민족 · 같은 플랫폼으로 전국 전시 참가 · 2026.06</span></li><li><span class="nm"><button type="button" class="cert-link" data-cert="patent1">제7기 IP Meister Program 우수상</button></span><span class="dt dt-sub">스탠드-업 보행 보조기 · 중소기업진흥공단 이사장상 · 2017.12</span></li></ul></div>
+          <div class="profile-info-item"><b>특허</b><ul class="pi-ul"><li><span class="nm"><button type="button" class="cert-link" data-cert="patent1">특허 제10-1986269호 스탠드-업 보행 보조기</button></span><span class="dt dt-sub">2017.12 출원 · 2019.05 등록 · 고등학교&nbsp;재학&nbsp;중</span></li><li><span class="nm"><button type="button" class="cert-link" data-cert="patent2">특허 제10-1834501호 손수레</button></span><span class="dt dt-sub">2016.12 출원 · 2018.02 등록 · 고등학교&nbsp;재학&nbsp;중</span></li></ul></div>
+          <div class="profile-info-item pi-qual"><b>자격 및 경력</b><p class="pi-sub">자격증</p><ul class="pi-ul"><li><span class="nm">정보처리기사 필기 합격</span> <span class="dt">- 2026.09</span></li></ul><p class="pi-sub">사회 경험</p><ul class="pi-ul"><li><span class="nm">개인 카페</span> <span class="dt">- 1년 8개월</span></li><li><span class="nm">프랜차이즈 카페 1</span> <span class="dt">- 11개월</span></li><li><span class="nm">프랜차이즈 카페 2</span> <span class="dt">- 1년</span></li></ul></div>
           </div>
         </div>
       </div>
@@ -2563,7 +2580,7 @@ a.role-node { display:block; text-decoration:none; }
           </div>
           <p class="ch-note">야채 15개 · 2025.01~2026.11(계수를 고를 때 안 쓴 기간) · 4,107건</p>
         </div>
-        <div class="sl-text"><h3><span class="sl-no">03</span>예측 모델 고치기 전 측정</h3><ul class="sl-list"><li>살피: 처음 시세 예측은 학습 모델이 아니라 사람이 계수를 정한 계산식</li><li class="cont">5년치 과거 자료로 채점 도구부터 만들어 재 보니 정반대 41.5%, '오르면 더 오른다' 가정이 원인</li><li class="cont">실제 도매가는 4주 평균으로 되돌아오는 경우가 많아, 이를 반영하니 정반대 26.2%</li><li class="cont">같은 채점 도구로 부스팅 모델을 학습시켜 정반대 17.2%까지 낮춤</li></ul></div>
+        <div class="sl-text"><h3><span class="sl-no">03</span>데이터 검증으로 신뢰도를 높임</h3><ul class="sl-list"><li>살피: 처음 시세 예측은 학습 모델이 아니라 사람이 계수를 정한 계산식</li><li class="cont">5년치 과거 자료로 채점 도구부터 만들어 재 보니 정반대 41.5%, '오르면 더 오른다' 가정이 원인</li><li class="cont">실제 도매가는 4주 평균으로 되돌아오는 경우가 많아, 이를 반영하니 정반대 26.2%</li><li class="cont">같은 채점 도구로 부스팅 모델을 학습시켜 정반대 17.2%까지 낮춤</li></ul></div>
       </article>
       <article class="role-card sl" id="rf-4">
         <div class="sl-visual sl-devices" aria-hidden="true">
@@ -2577,24 +2594,28 @@ a.role-node { display:block; text-decoration:none; }
       </article>
     </div>
 <!--/@pm:cards-->
-    <div class="closing">
-      <div class="kicker">Communication</div><h3 class="closing-h">협업 및 소통 역량</h3>
+    <div class="closing" id="collab">
+      <div class="kicker">Strength 05 · Communication</div><h3 class="closing-h">협업 및 소통 역량</h3>
       <div class="review-grid">
         <article class="review-card">
           <div class="review-head"><span class="review-no">01</span><b>모르는 건 그 자리에서 물음</b></div>
           <ul class="rv-list"><li>모르는 CS 용어는 아는 척하지 않고 바로 질문함</li><li>의견을 편하게 주고받는 분위기가 생겨 팀원들도 먼저 물어 옴</li></ul>
+          <blockquote class="rv-quote">“처음 하는 일도 빠르게 적응함”<cite>— 동료 평가</cite></blockquote>
         </article>
         <article class="review-card">
           <div class="review-head"><span class="review-no">02</span><b>진행 상황을 먼저 공유함</b></div>
           <ul class="rv-list"><li>데일리 스크럼으로 진행도와 당일 계획을 공유</li><li>할 일은 Jira로 잘게 나눔</li><li>숨길: 팀장으로 데일리 스크럼 · Git 커밋 컨벤션 · 슬랙 기록 방식을 정해 운영함</li></ul>
+          <blockquote class="rv-quote">“평소 커뮤니케이션 능력이 좋아 개발 중에도 진행 상황을 꾸준히 공유합니다.”<cite>— 팀원 설문</cite></blockquote>
         </article>
         <article class="review-card">
           <div class="review-head"><span class="review-no">03</span><b>의견을 정리해 결정으로 이끎</b></div>
           <ul class="rv-list"><li>논의가 길어지면 양쪽 입장을 요약하고, 공동 목표를 기준으로 결정을 도움</li><li>오라카이: 주제로 팀장과 맞섰지만, 서로 팀을 위한 의견임을 존중해 투표를 제안함</li><li>번역의 민족: '기간도 요구사항'이라는 기준으로 모바일보다 웹부터 완성 → 수상</li></ul>
+          <blockquote class="rv-quote">“주제나 컨셉이 이상한 방향으로 가면 솔직하게 이야기해 줍니다.”<cite>— 팀원 설문</cite></blockquote>
         </article>
         <article class="review-card">
           <div class="review-head"><span class="review-no">04</span><b>함께 일하기 편한 구조부터 만듦</b></div>
           <ul class="rv-list"><li>싸브리타임: 공용 네비게이션 파일 충돌을 겪음</li><li>황금어장: 네비게이션 바 같은 공통 컴포넌트를 먼저 만들어 팀원이 각자 화면에 집중하게 함</li><li>맡은 일이 끝나면 팀원의 작업을 나눠 받음</li></ul>
+          <blockquote class="rv-quote">“그 날 일은 집중해서 그날 처리하고, 일을 미루지 않습니다.”<cite>— 팀원 설문</cite></blockquote>
         </article>
       </div>
       <div class="peer">
@@ -3731,11 +3752,18 @@ document.querySelectorAll('img[data-src-from]').forEach((img) => {
     const animate = !played;
 
     nodes.forEach((node, i) => {
-      const isLeft = node.dataset.pos[1] === 'l';
-      const x = node.offsetLeft + (isLeft ? node.offsetWidth : 0);
-      const y = node.offsetTop + node.offsetHeight / 2;
-      const cx = (x + ox) / 2;
-      const d = `M ${ox} ${oy} C ${cx} ${oy}, ${cx} ${y}, ${x} ${y}`;
+      const side = node.dataset.pos[1], isLeft = side === 'l';
+      let x, y, d;
+      if (side === 'c') {  /* 05 협업: 캐릭터 바로 아래로 내려 잇는다 */
+        x = node.offsetLeft + node.offsetWidth / 2; y = node.offsetTop;
+        const my = (oy + y) / 2;
+        d = `M ${ox} ${oy} C ${ox} ${my}, ${x} ${my}, ${x} ${y}`;
+      } else {
+        x = node.offsetLeft + (isLeft ? node.offsetWidth : 0);
+        y = node.offsetTop + node.offsetHeight / 2;
+        const cx = (x + ox) / 2;
+        d = `M ${ox} ${oy} C ${cx} ${oy}, ${cx} ${y}, ${x} ${y}`;
+      }
 
       const g = document.createElementNS(NS, 'g');
       const path = document.createElementNS(NS, 'path');
@@ -4176,6 +4204,30 @@ window.addEventListener('message', (e) => {
     const pn = on && panels.find((p) => p.dataset.page === b.dataset.track);
     if (pn) setTimeout(() => pn.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 30);
   }));
+  /* 하나도 안 눌러보고 책상을 지나치려 하면 붙잡음: 흔들고 안내, 세 번 시도하면 통과 (갇히지 않게) */
+  let opened = false, tries = 0, last = 0, tipT = 0, ty = 0;
+  hots.forEach((b) => b.addEventListener('click', () => { opened = true; }));
+  const tip = document.createElement('div');
+  tip.className = 'desk-gate-tip'; tip.setAttribute('aria-hidden', 'true');
+  tip.textContent = '책상 위 물건을 하나 눌러보세요!';
+  desk.appendChild(tip);
+  const atGate = () => { const r = desk.getBoundingClientRect(); return r.bottom > 0 && r.bottom < innerHeight * 0.95; };
+  const block = (e) => {
+    if (opened || tries >= 3 || !atGate()) return;
+    e.preventDefault();
+    const now = Date.now();
+    if (now - last > 700) {
+      tries++;
+      desk.classList.remove('desk--nudge'); void desk.offsetWidth; desk.classList.add('desk--nudge');
+      tip.classList.add('on'); clearTimeout(tipT); tipT = setTimeout(() => tip.classList.remove('on'), 1800);
+    }
+    last = now;
+  };
+  desk.addEventListener('animationend', (e) => { if (e.animationName === 'desk-shake') desk.classList.remove('desk--nudge'); });
+  addEventListener('wheel', (e) => { if (e.deltaY > 0) block(e); }, { passive: false });
+  addEventListener('touchstart', (e) => { ty = e.touches[0].clientY; }, { passive: true });
+  addEventListener('touchmove', (e) => { if (ty - e.touches[0].clientY > 0) block(e); }, { passive: false });
+  addEventListener('keydown', (e) => { if (['ArrowDown', 'PageDown', 'End', ' '].includes(e.key) && !e.target.closest('input,textarea,button,a')) block(e); });
 })();
 </script>
 <script>
