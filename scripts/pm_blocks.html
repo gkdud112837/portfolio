@@ -17,15 +17,51 @@ PM · Full-stack Developer<!--@block role2-->
       <div class="pmh-photo"><img src="public/intro/pm_photo.webp" alt="이하영 프로필 사진"></div>
     </div>
 <!--@block rf2-->
-<div class="rf-add"><b>기술 · 데이터 감각</b><ul><li><em>구조와 흐름</em>서버 · DB · 앱 · 배포까지 직접 만듦, 숨길 예보 끊김은 조회 1,000줄 제한이 원인임을 찾아 해결</li><li><em>공수 감각</em>번역의 민족: 고사양 장비 전제 명세 → 강의장 노트북 1대 온디바이스 구현을 기업에 제안</li><li><em>데이터 검증</em>숨길: 센서 1년치 수집 · 매시 예측 채점, 1시간 뒤 냄새 적중 85.7%</li></ul></div>
+<article class="role-card sl" id="rf-2">
+        <div class="sl-visual sl-sys" aria-hidden="true">
+          <div class="sy-flow"><span>화면</span><i></i><span>API</span><i></i><span>DB</span><i></i><span>배포</span><b class="sy-dot"></b></div>
+          <div class="sy-diag"><div class="sy-bug"><em>증상</em>예보가 14~15시간에서 끊김</div><div class="sy-fix"><em>원인</em>조회가 1,000줄에서 잘림</div></div>
+          <div class="sy-spec"><s>32코어 · 128GB 장비 전제</s><b>→</b><span>노트북 1대 온디바이스</span></div>
+        </div>
+        <div class="sl-text"><h3><span class="sl-no">02</span>구조를 알고 공수 · 원인을 가늠함</h3><p>서버 · DB · 앱 · 배포까지 직접 만들어 각 단계의 역할과 흐름을 이해<br>숨길: 예보가 14~15시간에서 끊김 → 조회가 1,000줄에서 잘리는 것이 원인, 끝까지 나눠 받도록 고침<br>번역의 민족: 고사양 장비 전제 명세를 강의장 노트북 1대 온디바이스 구현으로 기업에 제안<br>숨길: 센서 1년치 수집 · 매시 예측 채점으로 1시간 뒤 냄새 적중 85.7% 확인</p></div>
+      </article>
 <!--@block rf3-->
-<div class="rf-add"><b>핵심 역량</b><ul><li><em>명세화</em>숨길 팀장: 역할 · Git 규칙 · PR 양식 · AI 코딩 공통 지침을 글로 정해 운영</li><li><em>우선순위</em>번역의 민족: '기간도 요구사항' 기준으로 모바일은 미루고 웹부터 완성 → 수상</li><li><em>러닝 커브</em>예측 모델 · 온디바이스 AI · 안드로이드 앱처럼 처음 다룬 영역도 서비스까지 연결</li></ul></div>
+<article class="role-card sl" id="rf-3">
+        <div class="sl-visual sl-prio" aria-hidden="true">
+          <div class="pr-col"><p>지금 할 것</p><div class="pr-card is-key">웹 화면부터 완성</div><div class="pr-card">Git 규칙 · PR 양식</div><div class="pr-card">AGENTS.md 공통 지침</div></div>
+          <div class="pr-col pr-later"><p>지금 안 할 것</p><div class="pr-card pr-move">모바일 앱</div><div class="pr-note">기간도 요구사항</div></div>
+        </div>
+        <div class="sl-text"><h3><span class="sl-no">03</span>명세와 우선순위로 팀을 굴림</h3><p>숨길 팀장: 역할 · Git 규칙 · PR 양식 · AI 코딩 공통 지침(AGENTS.md)을 글로 정해 운영<br>데일리 스크럼으로 진행 공유, 할 일은 Jira로 잘게 나눔<br>번역의 민족: '기간도 요구사항' 기준으로 모바일은 미루고 웹부터 완성 → 수상<br>예측 모델 · 온디바이스 AI · 안드로이드 앱처럼 처음 다룬 영역도 서비스까지 연결</p></div>
+      </article>
 <!--@block css-->
-#role-fit .rf-add{margin-top:14px;padding-top:12px;border-top:1px dashed #d9def0}
-#role-fit .rf-add>b{display:inline-block;margin-bottom:6px;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:900;color:#6b5cff;background:rgba(107,92,255,.1)}
-#role-fit .rf-add ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
-#role-fit .rf-add li{line-height:1.65;word-break:keep-all}
-#role-fit .rf-add em{font-style:normal;font-weight:800;color:#101522;margin-right:6px}
+/* 핵심 역량 02: 구조 흐름 · 원인 찾기 · 공수 */
+.role-fit .sl-sys{display:flex;flex-direction:column;justify-content:center;gap:14px;padding:18px 26px}
+.sy-flow{position:relative;display:flex;align-items:center;gap:8px}
+.sy-flow span{flex:none;padding:8px 14px;border-radius:12px;background:#fff;border:1px solid #e1e4f3;font-size:14px;font-weight:900;color:#101522;box-shadow:0 6px 14px rgba(58,76,160,.08)}
+.sy-flow i{flex:1;height:2px;background:repeating-linear-gradient(90deg,#b9b2ff 0 6px,transparent 6px 11px)}
+.sy-dot{position:absolute;top:50%;left:0;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#6b5cff;box-shadow:0 0 0 5px rgba(107,92,255,.18);animation:sy-run 3.2s ease-in-out infinite}
+@keyframes sy-run{0%{left:4%}100%{left:94%}}
+.sy-diag{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sy-diag div{padding:9px 12px;border-radius:12px;font-size:14px;font-weight:700;line-height:1.45;color:#101522;word-break:keep-all}
+.sy-diag em{display:block;font-style:normal;font-size:12px;font-weight:900;letter-spacing:.04em}
+.sy-bug{background:#fff1f0;border:1px solid #ffd2cc}.sy-bug em{color:#d92d20}
+.sy-fix{background:#ecfdf3;border:1px solid #b7ebcd;animation:sy-pop 3.2s ease-in-out infinite}.sy-fix em{color:#128553}
+@keyframes sy-pop{0%,35%{opacity:.25;transform:translateY(4px)}50%,100%{opacity:1;transform:none}}
+.sy-spec{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:800;color:#475467}
+.sy-spec s{color:#98a2b3}.sy-spec b{color:#6b5cff}.sy-spec span{padding:4px 10px;border-radius:999px;background:rgba(107,92,255,.12);color:#4b3fd6}
+/* 핵심 역량 03: 지금 할 것 / 지금 안 할 것 */
+.role-fit .sl-prio{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;padding:18px 24px;align-items:start}
+.pr-col{display:grid;gap:8px;padding:12px;border-radius:16px;background:rgba(255,255,255,.6);border:1px solid #e1e4f3}
+.pr-col p{margin:0 0 2px;font-size:13px;font-weight:900;letter-spacing:.02em;color:#6b5cff}
+.pr-later{background:rgba(240,242,248,.7);border-style:dashed}.pr-later p{color:#667085}
+.pr-card{padding:9px 12px;border-radius:11px;background:#fff;border:1px solid #e4e7f2;font-size:14.5px;font-weight:800;color:#101522;box-shadow:0 4px 10px rgba(58,76,160,.06)}
+.pr-card.is-key{border-color:#6b5cff;box-shadow:0 0 0 3px rgba(107,92,255,.15)}
+.pr-move{color:#98a2b3;text-decoration:line-through;animation:pr-out 4.5s ease-in-out infinite}
+@keyframes pr-out{0%,15%{transform:translateX(-118%);opacity:.0;text-decoration-color:transparent}35%{opacity:1}55%,100%{transform:none;opacity:1;text-decoration-color:#98a2b3}}
+.pr-note{font-size:13px;font-weight:800;color:#667085}
+.pr-note::before{content:"기준 · ";color:#6b5cff}
+@media (prefers-reduced-motion:reduce){.sy-dot,.sy-fix,.pr-move{animation:none}}
+@media (max-width:720px){.role-fit .sl-sys{padding:14px 16px;gap:10px}.sy-flow span{padding:6px 9px;font-size:12.5px}.role-fit .sl-prio{padding:14px 16px;gap:10px}.pr-card{font-size:13px;padding:7px 9px}.sy-spec{flex-wrap:wrap;gap:4px 8px;font-size:12.5px}.sy-spec s,.sy-spec span{white-space:nowrap}.pr-note{font-size:12px}}
 /* PM 버전 첫 화면: 왼쪽 이름 · 대표 문구 · 링크, 오른쪽 사진 (테마: 보라 #6b5cff · 남색 글씨 #101522) */
 #introWrap{display:block;width:100%;max-width:none;margin:0}
 #introWrap .intro-links{display:none}
