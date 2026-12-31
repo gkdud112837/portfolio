@@ -1926,16 +1926,23 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 .desk:has(.desk-hot[data-track="web"].is-on) .desk-item[data-item="web"],
 .desk:has(.desk-hot[data-track="mobile"].is-on) .desk-item[data-item="mobile"],
 .desk:has(.desk-hot[data-track="ai"].is-on) .desk-item[data-item="ai"]{animation:none;transform:scale(1.06);filter:drop-shadow(0 12px 14px rgba(40,50,110,.26))}
+/* 모니터 · 폰 화면에 실제 작업물이 인트로처럼 돌아감 (물건과 함께 커짐) */
+.dk-screen{position:absolute;overflow:hidden;background:#fff}
+.desk .dk-screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;animation:im-fade 12s infinite}
+.desk .dk-screen img:nth-child(2){animation-delay:4s}.desk .dk-screen img:nth-child(3){animation-delay:8s}
+.desk [data-item="mobile"] .dk-screen img{animation-name:im-fade4}
+.desk [data-item="mobile"] .dk-screen img:nth-child(2){animation-delay:3s}.desk [data-item="mobile"] .dk-screen img:nth-child(3){animation-delay:6s}.desk [data-item="mobile"] .dk-screen img:nth-child(4){animation-delay:9s}
+/* 물건이 움직이니 이름표는 평소엔 숨기고, 마우스를 올리거나 골랐을 때만 */
+.desk-hot span{opacity:0;transition:opacity .2s ease,transform .2s ease}
+.desk-hot:is(:hover,:focus-visible,.is-on) span{opacity:1}
 /* 책상이 보이면 물건이 차례로 통통 튐 (누르기 전까지 5초마다 반복) */
 @keyframes desk-hop{0%,14%,100%{transform:none}5%{transform:scale(1.12)}}  /* 1보다 작아지면 지운 자리가 보이므로 축소 없이 */
-@keyframes desk-tag{0%,14%,100%{box-shadow:0 6px 16px rgba(40,50,110,.18)}5%{box-shadow:0 0 0 6px rgba(107,92,255,.25),0 6px 16px rgba(40,50,110,.18)}}
 .desk.desk--hint .desk-item{animation:desk-hop 5s ease-in-out infinite}
-.desk.desk--hint .desk-hot span{animation:desk-tag 5s ease-in-out infinite}
-.desk.desk--hint .desk-item[data-item="web"],.desk.desk--hint .desk-hot[data-track="web"] span{animation-delay:.18s}
-.desk.desk--hint .desk-item[data-item="mobile"],.desk.desk--hint .desk-hot[data-track="mobile"] span{animation-delay:.36s}
-.desk.desk--hint .desk-item[data-item="ai"],.desk.desk--hint .desk-hot[data-track="ai"] span{animation-delay:.54s}
-.desk.desk--hint:has(.desk-hot:is(:hover,:focus-visible)) .desk-item,.desk.desk--hint:has(.desk-hot:is(:hover,:focus-visible)) .desk-hot span{animation-play-state:paused}
-@media (prefers-reduced-motion:reduce){.desk.desk--hint .desk-item,.desk.desk--hint .desk-hot span{animation:none}.desk-item{transition:none}}
+.desk.desk--hint .desk-item[data-item="web"]{animation-delay:.18s}
+.desk.desk--hint .desk-item[data-item="mobile"]{animation-delay:.36s}
+.desk.desk--hint .desk-item[data-item="ai"]{animation-delay:.54s}
+.desk.desk--hint:has(.desk-hot:is(:hover,:focus-visible)) .desk-item{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.desk.desk--hint .desk-item,.dk-screen img{animation:none}.dk-screen img:first-child{opacity:1}.desk-item{transition:none}}
 .desk-panel{margin:18px 0 8px;padding:8px clamp(20px,3vw,40px) 4px;border-radius:28px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.8);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);animation:deskIn .35s ease}
 .desk-panel[hidden]{display:none}
 .xs-stat b{word-break:keep-all}
@@ -2560,8 +2567,8 @@ a.role-node { display:block; text-decoration:none; }
       <div class="desk">
         <img src="public/exp/desk_base.webp" alt="기획서 · 컴퓨터 · 휴대폰 · 인형이 놓인 책상" width="1348" height="888">
         <img class="desk-item" data-item="pm" src="public/exp/items/pm.webp" alt="" aria-hidden="true" style="left:12.02%;top:45.61%;width:24.18%">
-        <img class="desk-item" data-item="web" src="public/exp/items/web.webp" alt="" aria-hidden="true" style="left:31.31%;top:10.36%;width:30.64%">
-        <img class="desk-item" data-item="mobile" src="public/exp/items/mobile.webp" alt="" aria-hidden="true" style="left:61.05%;top:25.45%;width:10.39%">
+        <div class="desk-item" data-item="web" aria-hidden="true" style="left:31.31%;top:10.36%;width:30.64%"><img src="public/exp/items/web.webp" alt=""><div class="dk-screen" style="left:7.26%;top:9.4%;width:87.17%;height:62.14%"><img src="public/intro/work/web-salpi.webp" alt=""><img src="public/intro/work/web-bunmin.webp" alt=""><img src="public/intro/work/web-soomgil.webp" alt=""></div></div>
+        <div class="desk-item" data-item="mobile" aria-hidden="true" style="left:61.05%;top:25.45%;width:10.39%"><img src="public/exp/items/mobile.webp" alt=""><div class="dk-screen" style="left:16.9%;top:7.4%;width:65%;height:77.6%;border-radius:12%/5%;transform:skewX(-6.7deg)"><img src="public/intro/work/app-oracaree.webp" alt=""><img src="public/intro/work/app-goldfish.webp" alt=""><img src="public/intro/work/app-ssabree.webp" alt=""><img src="public/intro/work/app-soomgil.webp" alt=""></div></div>
         <img class="desk-item" data-item="ai" src="public/exp/items/ai.webp" alt="" aria-hidden="true" style="left:71.59%;top:17.34%;width:19.29%">
         <button type="button" class="desk-hot" aria-expanded="false" data-track="pm" style="left:12.2%;top:46.2%;width:24.3%;height:26.4%" aria-label="기획서: 기획 경험 보기"><span>기획</span></button>
         <button type="button" class="desk-hot" aria-expanded="false" data-track="web" style="left:31.4%;top:10.2%;width:30.5%;height:42.5%" aria-label="컴퓨터: 웹 경험 보기"><span>웹</span></button>
