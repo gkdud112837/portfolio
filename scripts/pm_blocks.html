@@ -14,8 +14,7 @@ PM / PO · Full-stack Developer<!--@block intro-->
           <a class="pmh-link" href="mailto:gkdud112837@gmail.com"><span class="pmh-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><small>EMAIL</small>gkdud112837@gmail.com</span><svg class="pmh-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
         </div>
       </div>
-      <!-- 사진 자리: 사진을 받으면 아래 div 안에 <img src="…" alt="이하영"> 를 넣는다 -->
-      <div class="pmh-photo" aria-hidden="true"></div>
+      <div class="pmh-photo"><img src="public/intro/pm_photo.webp" alt="이하영 프로필 사진"></div>
     </div>
 <!--@block css-->
 /* PM 버전 첫 화면: 왼쪽 이름 · 대표 문구 · 링크, 오른쪽 사진 (테마: 보라 #6b5cff · 남색 글씨 #101522) */
@@ -36,5 +35,5 @@ PM / PO · Full-stack Developer<!--@block intro-->
 .pmh-ic svg{width:20px;height:20px}
 .pmh-ext{width:16px;height:16px;color:#98a2b3;align-self:flex-start}
 .pmh-photo{position:relative;align-self:stretch;min-height:520px}
-.pmh-photo img{position:absolute;right:4%;bottom:0;height:92%;width:auto;max-width:100%;object-fit:contain;object-position:bottom}
-@media (max-width:900px){.pmh{grid-template-columns:1fr;min-height:0;padding:0 22px}.pmh-photo{order:-1;min-height:300px}.pmh-text{padding:20px 0 50px}.pmh-kicker{letter-spacing:.18em;font-size:13px;white-space:normal}.pmh-en{font-size:40px;white-space:normal}.pmh-photo:empty{display:none}}
+.pmh-photo img{position:absolute;right:8%;bottom:0;height:96%;width:auto;max-width:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 20px 40px rgba(60,72,140,.18))}
+@media (max-width:900px){.pmh{grid-template-columns:1fr;min-height:0;padding:0 22px}.pmh-photo{order:-1;min-height:300px}.pmh-text{padding:20px 0 50px}.pmh-kicker{letter-spacing:.18em;font-size:13px;white-space:normal}.pmh-en{font-size:40px;white-space:normal}.pmh-photo:empty{display:none}.pmh-photo{min-height:340px}.pmh-photo img{right:50%;transform:translateX(50%)}}
