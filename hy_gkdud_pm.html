@@ -2405,22 +2405,23 @@ a.role-node { display:block; text-decoration:none; }
 .pf-chip{background:linear-gradient(135deg,#6b5cff,#9284ff)}
 #strength .pi-cur .pj-dev{font-weight:inherit;color:inherit;background:none;padding:0}
 #strength .pi-cur .pj-plan{font-weight:900;color:#6b5cff;background:linear-gradient(transparent 58%,rgba(107,92,255,.2) 0);padding:0 2px}
-/* 핵심 역량 02: 기업 명세 → 범위 재조정, 성공 기준 */
-.role-fit .sl-sys{display:flex;flex-direction:column;justify-content:center;gap:16px;padding:18px 26px}
-.sy-cmp{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center}
-.sy-cmp>i{font-style:normal;font-size:20px;font-weight:900;color:#6b5cff}
-.sy-box{padding:12px 14px;border-radius:14px;background:#fff;border:1px solid #e1e4f3;box-shadow:0 6px 14px rgba(58,76,160,.07)}
-.sy-box em{display:block;font-style:normal;font-size:12px;font-weight:900;letter-spacing:.03em;color:#667085}
-.sy-box b{display:block;margin:3px 0 2px;font-size:16px;font-weight:900;color:#101522}
-.sy-box span{font-size:13px;font-weight:700;color:#667085;word-break:keep-all}
-.sy-old b{color:#98a2b3;text-decoration:line-through}
-.sy-new{border-color:#6b5cff;box-shadow:0 0 0 3px rgba(107,92,255,.13)}.sy-new em{color:#6b5cff}
-.sy-goal{display:grid;grid-template-columns:auto auto 1fr;gap:10px;align-items:center;font-size:13.5px;font-weight:800;color:#101522}
-.sy-goal em{font-style:normal;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:900;color:#128553;background:rgba(18,133,83,.1)}
-.sy-bar{display:grid;gap:5px}
-.sy-bar i{display:block;width:calc(var(--v)*1%);padding:3px 8px;border-radius:7px;background:#d0d5e2;font-style:normal;box-sizing:border-box}
-.sy-bar i.ok{background:#6b5cff}
-.sy-bar b{font-size:12px;font-weight:900;color:#475467;white-space:nowrap}.sy-bar i.ok b{color:#fff}
+/* 핵심 역량 02: 경쟁 비교 · 수익 구조 */
+.role-fit .sl-sys{display:flex;flex-direction:column;justify-content:center;padding:16px 22px}
+.st-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;align-items:center}
+.st-cmp{width:100%;border-collapse:separate;border-spacing:0 5px;font-size:13px}
+.st-cmp th{font-size:12px;font-weight:900;color:#667085;text-align:center;padding:0 4px}
+.st-cmp td{background:#fff;padding:7px 10px;font-weight:800;color:#101522;text-align:center;border-top:1px solid #e4e7f2;border-bottom:1px solid #e4e7f2}
+.st-cmp td:first-child{text-align:left;border-left:1px solid #e4e7f2;border-radius:10px 0 0 10px}
+.st-cmp td:last-child{border-right:1px solid #e4e7f2;border-radius:0 10px 10px 0}
+.st-cmp small{display:block;font-size:11px;font-weight:700;color:#98a2b3}
+.st-cmp .y{color:#128553;font-weight:900}.st-cmp .n{color:#d0d5dd;font-weight:900}
+.st-cmp .me td{border-color:#6b5cff;background:#f4f2ff;color:#4b3fd6}
+.st-bm{padding:12px;border-radius:14px;background:rgba(255,255,255,.75);border:1px solid #e1e4f3}
+.st-bm em{display:block;margin-bottom:8px;font-style:normal;font-size:12px;font-weight:900;color:#6b5cff}
+.st-row{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:center;margin-top:6px;font-size:12.5px;font-weight:800;color:#475467}
+.st-row i{display:block;width:calc(var(--v)*1%);padding:3px 7px;border-radius:7px;background:#d0d5e2;box-sizing:border-box;font-style:normal}
+.st-row i.ok{background:#6b5cff}.st-row b{font-size:12px;font-weight:900;color:#475467;white-space:nowrap}.st-row i.ok b{color:#fff}
+.st-bm p{margin:8px 0 0;font-size:11.5px;font-weight:700;color:#667085;word-break:keep-all}
 /* 핵심 역량 03: MVP 명세 / 추가 사항 명세 */
 .role-fit .sl-prio{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;padding:12px 22px;align-items:stretch}
 .pr-col{display:flex;flex-direction:column;gap:4px;padding:9px 12px;border-radius:16px;background:rgba(255,255,255,.7);border:1px solid #e1e4f3}
@@ -2432,7 +2433,7 @@ a.role-node { display:block; text-decoration:none; }
 .pr-later .pr-card.is-done{color:#101522;border-style:solid}.pr-later .pr-card.is-done::before{content:"✓";margin-right:7px;color:#128553;font-weight:900}
 .pr-note{margin-top:auto;font-size:12.5px;font-weight:800;color:#667085;word-break:keep-all}
 .pr-note::before{content:"기준 · ";color:#6b5cff}
-@media (max-width:720px){.role-fit .role-card .sl-visual.sl-sys,.role-fit .role-card .sl-visual.sl-prio{height:auto}.role-fit .sl-sys{padding:18px 16px;gap:12px}.sy-cmp{grid-template-columns:1fr;gap:6px}.sy-cmp>i{justify-self:center;transform:rotate(90deg)}.sy-goal{grid-template-columns:auto 1fr}.sy-bar{grid-column:1/-1}.role-fit .sl-prio{padding:14px 12px;gap:8px;grid-template-columns:1.1fr 1fr}.pr-col{padding:10px 8px}.pr-card{font-size:12px;padding:6px 7px}}
+@media (max-width:720px){.role-fit .role-card .sl-visual.sl-sys,.role-fit .role-card .sl-visual.sl-prio{height:auto}.role-fit .sl-sys{padding:18px 16px;gap:12px}.st-grid{grid-template-columns:1fr}.role-fit .sl-prio{padding:14px 12px;gap:8px;grid-template-columns:1.1fr 1fr}.pr-col{padding:10px 8px}.pr-card{font-size:12px;padding:6px 7px}}
 /* PM 버전 첫 화면: 왼쪽 이름 · 대표 문구 · 링크, 오른쪽 사진 (테마: 보라 #6b5cff · 남색 글씨 #101522) */
 #introWrap{display:block;width:100%;max-width:none;margin:0}
 #introWrap .intro-links{display:none}
@@ -2578,10 +2579,16 @@ a.role-node { display:block; text-decoration:none; }
       </article>
       <article class="role-card sl" id="rf-2">
         <div class="sl-visual sl-sys" aria-hidden="true">
-          <div class="sy-cmp"><div class="sy-box sy-old"><em>기업 명세</em><b>32코어 · 128GB 장비</b><span>별도 고사양 장비 필요</span></div><i>→</i><div class="sy-box sy-new"><em>범위 재조정 · 제안</em><b>강의장 노트북 1대</b><span>보안 · 외부 API 비용 없음 · LAN</span></div></div>
-          <div class="sy-goal"><em>성공 기준</em><span>기업 요구 지연 2초</span><div class="sy-bar"><i style="--v:100"><b>4.8초</b></i><i class="ok" style="--v:41"><b>2초 이하</b></i></div></div>
+          <div class="st-grid">
+            <table class="st-cmp"><thead><tr><th></th><th>시세</th><th>원가 계산</th></tr></thead><tbody>
+              <tr><td>시세 도구 <small>KAMIS · 가락시세</small></td><td class="y">✓</td><td class="n">✕</td></tr>
+              <tr><td>원가 계산기 <small>키친코스트 · 엑셀</small></td><td class="n">✕</td><td class="y">✓</td></tr>
+              <tr class="me"><td>살피</td><td class="y">✓</td><td class="y">✓</td></tr>
+            </tbody></table>
+            <div class="st-bm"><em>수익 구조 · LTV ÷ CAC</em><div class="st-row"><span>구독료만</span><i style="--v:35"><b>1.04배</b></i></div><div class="st-row"><span>+ 상인 홍보비</span><i class="ok" style="--v:70"><b>2.1배</b></i></div><p>기준 3배를 향해 두 번째 고객을 더함</p></div>
+          </div>
         </div>
-        <div class="sl-text"><h3><span class="sl-no">02</span>기술 제약을 알고 범위 · 기준을 정함</h3><ul class="sl-list"><li>번역의 민족: 기업 명세는 32코어 · 128GB 장비 전제 → 강의장 노트북 1대 온디바이스로 범위를 다시 잡아 제안</li><li class="sub">노트북 1대로 정한 이유: 보안, 클라우드 · 외부 API 비용 없음, LAN으로 강의실 단위 도입</li><li>번역의 민족: 기업 요구 '지연 2초'를 성공 기준으로 두고 병목(GPU 경합 · 음성 전송)부터 개선 → 4.8초 → 2초 이하</li><li>숨길: 예측 모델을 '지금 값 그대로' 방식(83.9%)과 비교해 나은지 판단 → 1시간 뒤 냄새 적중 85.7%</li></ul></div>
+        <div class="sl-text"><h3><span class="sl-no">02</span>시장을 읽고 제품 전략을 스스로 세움</h3><ul class="sl-list"><li>살피: 경쟁 도구 10개 × 기능 12개를 비교해, 시세와 원가 계산을 함께 하는 곳이 없는 빈칸을 포지셔닝으로 잡음</li><li>살피: 대구 음식점 약 3만 곳을 k-평균으로 묶어 첫 고객을 '독립 한식'(45%)으로 좁힘</li><li>살피: 구독료만으로는 LTV ÷ CAC 1.04배 → 전통시장 상인 홍보비를 두 번째 고객으로 더해 2.1배로 수익 구조를 다시 짬</li><li>숨길: 주민은 무료, 비용은 구청이 내는 B2G로 고객을 정하고 시장 규모(TAM · SAM · SOM)를 산정</li></ul></div>
       </article>
       <article class="role-card sl" id="rf-3">
         <div class="sl-visual sl-prio" aria-hidden="true">
