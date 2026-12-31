@@ -1966,9 +1966,14 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 /* 아무것도 안 누르고 아래로 내리려 하면 물건이 흔들리고 안내가 뜸 (세 번 시도하면 그냥 통과) */
 @keyframes desk-shake{0%,100%{transform:none}20%{transform:rotate(-4deg) scale(1.06)}40%{transform:rotate(4deg) scale(1.06)}60%{transform:rotate(-3deg) scale(1.04)}80%{transform:rotate(2deg)}}
 .desk.desk--nudge .desk-item{animation:desk-shake .55s ease-in-out}
-.desk-gate-tip{position:absolute;left:0;right:0;bottom:1%;transform:translateY(8px);padding:22px 0;border-radius:999px;background:#101522;color:#fff;font-size:32px;font-weight:800;text-align:center;box-shadow:0 12px 34px rgba(16,21,34,.28);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:5}
-.desk-gate-tip.on{opacity:1;transform:none}
-@media (max-width:720px){.desk-gate-tip{font-size:17px;padding:12px 0}}
+.desk-gate{position:absolute;left:125%;bottom:2%;width:15%;opacity:0;transform:translateY(24px) scale(.6);transform-origin:50% 100%;transition:opacity .2s ease,transform .45s cubic-bezier(.34,1.56,.64,1);pointer-events:none;z-index:5}
+.desk-gate.on{opacity:1;transform:none}
+.desk-gate img{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 14px rgba(40,50,110,.22))}
+.desk-gate b{position:absolute;right:-20%;bottom:calc(100% + 16px);padding:14px 20px;border-radius:18px;background:#fff;color:#101522;font-size:18px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;box-shadow:0 10px 26px rgba(40,50,110,.18);opacity:0;transform:scale(.7);transform-origin:80% 100%;transition:opacity .2s ease .12s,transform .4s cubic-bezier(.34,1.56,.64,1) .12s}
+.desk-gate b::after{content:"";position:absolute;right:28%;top:100%;border:9px solid transparent;border-top-color:#fff;border-bottom:0}
+.desk-gate.on b{opacity:1;transform:none}
+@media (max-width:1199px){.desk-gate{left:auto;right:0;width:11%}.desk-gate b{font-size:15px;padding:10px 14px}}
+@media (max-width:720px){.desk-gate{width:13%}.desk-gate b{font-size:12.5px;padding:8px 11px;right:-6%}}
 @media (prefers-reduced-motion:reduce){.desk.desk--hint .desk-item,.dk-screen img{animation:none}.dk-screen img:first-child{opacity:1}.desk-item{transition:none}}
 .desk-panel{margin:18px 0 8px;padding:8px clamp(20px,3vw,40px) 4px;border-radius:28px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.8);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);animation:deskIn .35s ease}
 .desk-panel[hidden]{display:none}
@@ -4161,8 +4166,8 @@ window.addEventListener('message', (e) => {
   let opened = false, tries = 0, last = 0, tipT = 0, ty = 0;
   hots.forEach((b) => b.addEventListener('click', () => { opened = true; }));
   const tip = document.createElement('div');
-  tip.className = 'desk-gate-tip'; tip.setAttribute('aria-hidden', 'true');
-  tip.textContent = '책상 위 물건을 하나 눌러보세요!';
+  tip.className = 'desk-gate'; tip.setAttribute('aria-hidden', 'true');
+  tip.innerHTML = '<b>책상 위 물건을 눌러서 경험을 봐주세요!</b><img src="public/exp/gate_char.webp" alt="">';
   desk.appendChild(tip);
   const LINE = 0.95, MAX = Infinity;  // 책상 아래끝이 화면 95% 높이를 넘으면 막음, 물건을 누를 때까지 계속
   let jump = 0;  // 메뉴 · 링크로 이동할 때는 안 막음
