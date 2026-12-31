@@ -1605,7 +1605,8 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 
 /* ===== 프로젝트 경험: 책상 위 물건을 눌러 분야 선택 ===== */
 .exp-hub { margin-top:22px; }
-.desk { position:relative; max-width:900px; margin:0 auto; }
+.desk { position:relative; max-width:900px; margin:-50px auto 0; }
+@media (max-width:720px){ .desk { margin-top:-16px; } }
 .desk img { display:block; width:100%; height:auto; }
 .desk-hot { position:absolute; padding:0; border:0; border-radius:22px; background:transparent; cursor:pointer; transition:background .2s ease, box-shadow .2s ease; }
 .desk-hot:hover, .desk-hot:focus-visible { background:radial-gradient(closest-side, rgba(255,255,255,.45), rgba(255,255,255,0)); outline:none; }
@@ -1965,9 +1966,9 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 /* 아무것도 안 누르고 아래로 내리려 하면 물건이 흔들리고 안내가 뜸 (세 번 시도하면 그냥 통과) */
 @keyframes desk-shake{0%,100%{transform:none}20%{transform:rotate(-4deg) scale(1.06)}40%{transform:rotate(4deg) scale(1.06)}60%{transform:rotate(-3deg) scale(1.04)}80%{transform:rotate(2deg)}}
 .desk.desk--nudge .desk-item{animation:desk-shake .55s ease-in-out}
-.desk-gate-tip{position:absolute;left:50%;bottom:4%;transform:translate(-50%,8px);padding:14px 30px;border-radius:999px;background:#101522;color:#fff;font-size:24px;font-weight:800;box-shadow:0 10px 30px rgba(16,21,34,.25);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:5}
-.desk-gate-tip.on{opacity:1;transform:translate(-50%,0)}
-@media (max-width:720px){.desk-gate-tip{font-size:16px;padding:9px 18px}}
+.desk-gate-tip{position:absolute;left:0;right:0;bottom:1%;transform:translateY(8px);padding:22px 0;border-radius:999px;background:#101522;color:#fff;font-size:32px;font-weight:800;text-align:center;box-shadow:0 12px 34px rgba(16,21,34,.28);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:5}
+.desk-gate-tip.on{opacity:1;transform:none}
+@media (max-width:720px){.desk-gate-tip{font-size:17px;padding:12px 0}}
 @media (prefers-reduced-motion:reduce){.desk.desk--hint .desk-item,.dk-screen img{animation:none}.dk-screen img:first-child{opacity:1}.desk-item{transition:none}}
 .desk-panel{margin:18px 0 8px;padding:8px clamp(20px,3vw,40px) 4px;border-radius:28px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.8);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);animation:deskIn .35s ease}
 .desk-panel[hidden]{display:none}
