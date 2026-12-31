@@ -4206,17 +4206,16 @@ window.addEventListener('message', (e) => {
     const pn = on && panels.find((p) => p.dataset.page === b.dataset.track);
     if (pn) setTimeout(() => pn.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 30);
   }));
-  /* 하나도 안 눌러보고 책상을 지나치려 하면 붙잡음: 흔들고 안내, 세 번 시도하면 통과 (갇히지 않게) */
+  /* 하나도 안 눌러보고 책상을 지나치려 하면 붙잡음: 흔들고 안내, 다섯 번 시도하면 통과 (갇히지 않게) */
   let opened = false, tries = 0, last = 0, tipT = 0, ty = 0;
   hots.forEach((b) => b.addEventListener('click', () => { opened = true; }));
   const tip = document.createElement('div');
   tip.className = 'desk-gate-tip'; tip.setAttribute('aria-hidden', 'true');
   tip.textContent = '책상 위 물건을 하나 눌러보세요!';
   desk.appendChild(tip);
-  const atGate = () => { const r = desk.getBoundingClientRect(); return r.bottom > 0 && r.bottom < innerHeight * 0.95; };
-  const block = (e) => {
-    if (opened || tries >= 3 || !atGate()) return;
-    e.preventDefault();
+  const LINE = 0.95, MAX = 5;  // 책상 아래끝이 화면 95% 높이를 넘으면 막음, 다섯 번 시도하면 통과
+  const atGate = () => { const r = desk.getBoundingClientRect(); return r.bottom > 0 && r.bottom < innerHeight * LINE; };
+  const nudge = () => {
     const now = Date.now();
     if (now - last > 700) {
       tries++;
@@ -4224,6 +4223,19 @@ window.addEventListener('message', (e) => {
       tip.classList.add('on'); clearTimeout(tipT); tipT = setTimeout(() => tip.classList.remove('on'), 1800);
     }
     last = now;
+  };
+  /* 부드러운 스크롤 · 스크롤바 · 터치 관성으로 이미 넘어간 경우: 책상 앞으로 되돌림 (메뉴로 멀리 점프한 경우는 그대로) */
+  let prevY = scrollY;
+  addEventListener('scroll', () => {
+    const y = scrollY, down = y > prevY; prevY = y;
+    if (opened || tries >= MAX || !down) return;
+    const over = innerHeight * LINE - desk.getBoundingClientRect().bottom;
+    if (over > 0 && over < innerHeight * 0.7) { scrollTo({ top: y - over, behavior: 'instant' }); prevY = y - over; nudge(); }
+  }, { passive: true });
+  const block = (e) => {
+    if (opened || tries >= MAX || !atGate()) return;
+    e.preventDefault();
+    nudge();
   };
   desk.addEventListener('animationend', (e) => { if (e.animationName === 'desk-shake') desk.classList.remove('desk--nudge'); });
   addEventListener('wheel', (e) => { if (e.deltaY > 0) block(e); }, { passive: false });
