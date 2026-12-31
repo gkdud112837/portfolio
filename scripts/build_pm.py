@@ -3,11 +3,81 @@
    - hy_gkdud.html 의 <!--@pm:이름-->…<!--/@pm:이름--> 자리를 scripts/pm_blocks.html 의 같은 이름 블록으로 바꿈 (블록이 없으면 원래 내용 그대로)
    - 'css' 블록은 </style> 앞에 붙임
    - 기획을 하지 않은 프로젝트(PM_SKIP)는 뺌
+   - 주요 4개 프로젝트(PM_ORDER 앞 4개)는 기획 중심으로 재구성: 문제 정의 → 시장 · 경쟁 → 해결 · 전략 → AI 도입 → 사용자 흐름
+     (블록 pm_<id>), 역할은 직무 · 기여도 · 담당 범위 · 사용 기술만, 트러블슈팅은 문제 · 결과만, 설계는 접고 다이어그램만
    사용: python -X utf8 scripts/build_pm.py  (hy_gkdud.html 을 고친 뒤마다 다시 실행)"""
 import re, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PM_SKIP = []  # PM 버전에서 뺄 프로젝트 (지금은 모두 보임)
+PM_ORDER = ["salpi", "soomgil", "bunmin", "oracaree", "ssabree", "goldfish"]  # 카드 순서
+PM_PLAN = ["salpi", "soomgil", "bunmin", "oracaree"]  # 기획 중심으로 재구성할 카드
+KEEP_ROLE = ("직무", "기여도", "담당 범위", "사용 기술")
+
+
+def div_end(s, i):
+    """s[i] 에서 시작하는 <div …> 의 짝 </div> 끝 위치"""
+    depth = 0
+    for m in re.finditer(r"<div\b|</div>", s[i:]):
+        depth += 1 if m.group(0) == "<div" else -1
+        if depth == 0:
+            return i + m.end()
+    raise ValueError("unbalanced div")
+
+
+def cut(s, start_pat):
+    """start_pat 로 시작하는 div 하나를 잘라 (남은 글, 잘린 div) 반환. 없으면 (s, '')"""
+    i = s.find(start_pat)
+    if i < 0:
+        return s, ""
+    j = div_end(s, i)
+    return s[:i] + s[j:], s[i:j]
+
+
+def plan_card(card, pid, b):
+    card, _ = cut(card, '<div class="proj-plan">')
+    card = re.sub(r'\s*<details class="more"><summary><span>기획 자세히.*?</details>', "", card, count=1, flags=re.S)
+    card, _ = cut(card, '<div class="proj-section">\n              <div class="proj-label">AI 에이전트')
+    # 역할: 기술 상세 줄은 빼고 요약만
+    card = re.sub(r'\n\s*<div><span class="rk">([^<]+)</span>.*?</div>(?=\n)',
+                  lambda m: m.group(0) if m.group(1).strip() in KEEP_ROLE else "", card)
+    while True:  # 여러 줄짜리 '구현 내용' 줄
+        card, row = cut(card, '<div class="impl-row">')
+        if not row:
+            break
+    # 사용자 흐름 보드 · AI 처리 흐름 그림을 꺼내 기획 블록으로
+    i = card.find('<div class="board-embed')
+    board = card[i:div_end(card, i)]
+    card, figs = cut(card, '<div class="proj-section proj-figs">\n              <div class="proj-label">사용자 흐름 보드')
+    if not figs:
+        card = card.replace(board, "", 1)
+    card, aifig = cut(card, '<div class="proj-section proj-figs">\n              <div class="proj-label">AI 처리 흐름')
+    aifig = re.search(r"<figure.*?</figure>", aifig, re.S).group(0) if aifig else ""
+    # 트러블슈팅: 문제 · 결과만
+    i = card.find('<div class="trouble-card">')
+    if i >= 0:
+        tc = card[i:div_end(card, i)]
+        prob = tc[tc.find('<div class="ts-problem-box">'):div_end(tc, tc.find('<div class="ts-problem-box">'))]
+        lis = re.findall(r'<li class="tf [^"]*">.*?</li>(?=\s*(?:<li class="tf|</ol>))', tc, re.S)
+        last = lis[-1] if lis else ""
+        mt = re.search(r'<div class="ts-metrics">.*?</div></div>(?=</div>)', last, re.S)
+        if mt:
+            res = mt.group(0)
+        else:
+            bm = re.search(r"<div><b>(.*?)</b><p>(.*?)</p>", last, re.S)
+            res = f'<p class="pm-why"><b>{bm.group(1)}</b> — {bm.group(2)}</p>' if bm else ""
+        card = card[:i] + f'<div class="trouble-card"><div class="ts-badge">트러블 슈팅</div>{prob}{res}</div>' + card[i + len(tc):]
+    # 설계 · 아키텍처: 접고, 다이어그램만
+    card = card.replace('<details class="more" open>', '<details class="more">', 1)
+    card, _ = cut(card, '<div class="board-card api-sum"')
+    while True:
+        card, fe = cut(card, '<div class="pa-part"><div class="pa-h"><i class="pa-tag fe">')
+        if not fe:
+            break
+    card = re.sub(r'<ul class="pa-why">.*?</ul>', "", card, flags=re.S)
+    plan = b[f"pm_{pid}"].replace("{{BOARD}}", board).replace("{{AIFIG}}", aifig)
+    i = card.find('<div class="trouble-card">')
+    return card[:i] + plan + "\n        " + card[i:]
 
 
 def blocks():
@@ -35,7 +105,15 @@ def build(src, b):
         # 프로젝트 카드는 다음 카드 또는 섹션 끝까지
         src, k = re.subn(rf'\n    <article class="project {pid}" id="project-{pid}">.*?(?=\n    <article class="project |\n  </div>\n</section>)', "", src, flags=re.S)
         assert k == 1, pid
-    assert "<!--@pm" not in src and 'id="project-salpi"' in src
+    # 프로젝트 카드 순서 · 기획 중심 재구성
+    starts = [m.start() for m in re.finditer(r'\n    <article class="project ', src)]
+    end = src.find("\n  </div>\n</section>", starts[-1])
+    cards = {re.search(r'id="project-(\w+)"', src[a:z]).group(1): src[a:z] for a, z in zip(starts, starts[1:] + [end])}
+    assert set(cards) == set(PM_ORDER) - set(PM_SKIP), cards.keys()
+    for pid in PM_PLAN:
+        cards[pid] = plan_card(cards[pid], pid, b)
+    src = src[:starts[0]] + "".join(cards[p] for p in PM_ORDER if p in cards) + src[end:]
+    assert "<!--@pm" not in src and 'id="project-salpi"' in src and "{{" not in src
     return src
 
 
