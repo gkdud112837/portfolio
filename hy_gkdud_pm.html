@@ -2228,6 +2228,8 @@ a.role-node { display:block; text-decoration:none; }
 /* 제목 타이핑: 글자가 한 자씩 나오고, 끝에서 커서가 계속 깜빡임 */
 .intro-head h1 .tc{visibility:hidden}
 .intro-head h1 .tc.on{visibility:visible}
+.intro-head h1 mark{background-repeat:no-repeat;background-size:0 100%;transition:background-size .7s cubic-bezier(.65,0,.35,1)}
+.intro-head h1.typed mark{background-size:100% 100%}
 .intro-head h1 .t-caret{display:inline-block;width:.08em;height:1.05em;margin-left:.06em;vertical-align:-.14em;background:#6b5cff;border-radius:2px;animation:t-blink 1s steps(1) infinite}
 @keyframes t-blink{50%{opacity:0}}
 
@@ -4181,11 +4183,11 @@ window.addEventListener('message', (e) => {
   wrap(h1);
   const caret = document.createElement('span'); caret.className = 't-caret'; caret.setAttribute('aria-hidden', 'true');
   h1.setAttribute('aria-label', h1.textContent);
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { chars.forEach((c) => c.classList.add('on')); h1.append(caret); return; }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { chars.forEach((c) => c.classList.add('on')); h1.append(caret); h1.classList.add('typed'); return; }
   let i = 0;
   chars[0].before(caret);
   const tick = () => {
-    if (i >= chars.length) return;
+    if (i >= chars.length) { h1.classList.add('typed'); return; }
     chars[i].classList.add('on'); chars[i].after(caret); i++;
     setTimeout(tick, chars[i - 1].textContent === ' ' ? 40 : 75);
   };
