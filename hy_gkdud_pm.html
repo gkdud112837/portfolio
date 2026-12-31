@@ -1896,6 +1896,7 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 .role-fit .sl-text p { font-size:15.5px; line-height:1.6; }
 .role-fit .sl-list { list-style:none; margin:0; padding:0; font-size:15.5px; line-height:1.6; word-break:keep-all; }
 .role-fit .sl-list li { position:relative; padding-left:16px; }
+.role-fit .sl-list mark.hl { background:linear-gradient(transparent 55%, rgba(107,92,255,.32) 55%); color:inherit; padding:0 1px; }
 .role-fit .sl-list li:not(.cont):not(.sub)::before { content:""; position:absolute; left:2px; top:.62em; width:6px; height:6px; border-radius:50%; background:var(--violet); }
 .role-fit .sl-list li:not(.cont):not(:first-child) { margin-top:6px; }
 .role-fit .sl-list li.sub { padding-left:34px; }
@@ -2588,7 +2589,7 @@ a.role-node { display:block; text-decoration:none; }
             <div class="pp"><div class="pp-pie" role="img" aria-label="신고해도 달라지는 게 없어서 54.5%, 신고하는 방법이 번거로워서 27.3%, 즉각 조치가 불가능할 것 같아서 18.2%"><b>54.5%</b></div>
               <ul class="pp-lg"><li class="is-top"><i></i><span>신고해도 달라지는 게 없어서</span><b>54.5%</b></li><li><i></i><span>신고 방법이 번거로워서</span><b>27.3%</b></li><li><i></i><span>즉각 조치가 안 될 것 같아서</span><b>18.2%</b></li></ul></div></div>
         </div>
-        <div class="sl-text"><h3><span class="sl-no">01</span>만들기 전에 문제부터 확인</h3><ul class="sl-list"><li>살피: 자영업자 글 497장을 분류해 1위 고민이 '원가 계산'임을 확인</li><li>숨길: 대구 서구 악취 민원이 2023년 9,876 → 2026년 580건으로 줄어듦</li><li class="cont">서구 악취가 사라졌는지, 대구 주민 102명에게 설문 조사를 진행</li><li class="cont">1위는 '신고해도 달라지는 게 없어서'(54.5%)→ 민원이 줄었다고 냄새가 줄어든 건 아님</li><li class="cont">→ 제보가 냄새가 지난 뒤에야 들어와 조치가 늦음</li></ul></div>
+        <div class="sl-text"><h3><span class="sl-no">01</span>만들기 전에 문제부터 확인</h3><ul class="sl-list"><li>살피: <mark class="hl">자영업자 글 497장을 분류</mark>해 1위 고민이 '원가 계산'임을 확인</li><li>숨길: <mark class="hl">대구 서구 악취 민원</mark>이 2023년 9,876 → 2026년 580건으로 줄어듦</li><li class="cont">서구 악취가 사라졌는지, <mark class="hl">대구 주민 102명에게 설문 조사를 진행</mark></li><li class="cont">1위는 '신고해도 달라지는 게 없어서'(54.5%)→ 민원이 줄었다고 냄새가 줄어든 건 아님</li><li class="cont">→ 제보가 냄새가 지난 뒤에야 들어와 조치가 늦음</li></ul></div>
       </article>
       <article class="role-card sl" id="rf-2">
         <div class="sl-visual sl-sys" aria-hidden="true">
@@ -2618,7 +2619,7 @@ a.role-node { display:block; text-decoration:none; }
           </div>
           <div class="dv-phone"><div class="dv-pscreen"><img src="public/strength/soomgil-phone.jpg" alt=""></div></div>
         </div>
-        <div class="sl-text"><h3><span class="sl-no">04</span>배포 후 운영 경험</h3><ul class="sl-list"><li>살피: 매일 새벽 재학습 · 아침 자동 채점 · 평일 자동 배포, 채점 기준을 넘는 모델만 교체</li><li>숨길: 매일 06:30 재학습 → 최근 61일로 시험해 나을 때만 모델 교체, 재배포 없이 반영</li><li class="cont">매시 지난 예보를 센서 실측으로 채점 · 알림(pg_cron), 실패하면 30분 뒤 한 번 더</li><li>싸브리타임: 스토어 2곳 출시 · 5개월 실서비스 운영 · 누적 실사용자 150+</li></ul></div>
+        <div class="sl-text"><h3><span class="sl-no">04</span>배포 후 운영 경험</h3><ul class="sl-list"><li>살피: 매일 새벽 재학습 · 아침 자동 채점, 채점 기준을 넘는 모델만 교체</li><li>숨길: 매일 06:30 재학습 → 최근 61일로 시험해 나을 때만 모델 교체, 재배포 없이 반영</li><li class="cont">매시 지난 예보를 센서 실측으로 채점 · 알림(pg_cron), 실패하면 30분 뒤 한 번 더</li><li>싸브리타임: <mark class="hl">스토어 2곳 출시</mark> · <mark class="hl">5개월 실서비스 운영</mark> · <mark class="hl">누적 실사용자 150+</mark></li></ul></div>
       </article>
     </div>
     <div class="closing" id="collab">
