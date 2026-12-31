@@ -170,117 +170,112 @@
     setTimeout(() => { stepEl.innerHTML = `<i>${n}</i><span>${text}</span>`; stepEl.classList.remove("hide"); }, 220);
     window.parent !== window && window.parent.postMessage({ type: "demo-phase", text }, "*");
   }
-  const S = { $, D, W, go, clickNav, click, point, pointerTap, type, slide, scrollBy, sleep, waitFor, moveTo, caption, visible };
+  const S = { $, D, W, reveal, go, clickNav, click, point, pointerTap, type, slide, scrollBy, sleep, waitFor, moveTo, caption, visible };
 
   // ── 시나리오 ──
+  // 고르기 칸: 커서로 누른 뒤 값을 바꾼다
+  async function choose(sel, value) {
+    const el = await click(sel);
+    el.value = typeof value === "function" ? value() : value; el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true }));
+    await sleep(500);
+  }
   const mapReady = () => { const b = $("#boot"); return $("#play") && $(".cur") && (!b || !visible(b) || +getComputedStyle(b).opacity < .1); };
+  const canvas = () => D().querySelector("#stage canvas, canvas");
   const RESIDENT = [
-    { n: 1, t: "우리 동네 악취 예보 · 생활 안내", run: async () => {
+    { n: 1, t: "3D 지도에서 동을 누르면 킁이가 나와 설명", run: async () => {
       await go("index.html");
-      await waitFor(mapReady, 40000); await sleep(1800);
-      await point("#sNum"); await sleep(1600);
-      if (APP) await scrollBy(420);
-      await point("#todo, .guide"); await sleep(2600);
+      await waitFor(mapReady, 40000); await sleep(3200);  // 처음 날아 들어가기가 끝날 때까지
+      await pointerTap(canvas, .5, APP ? .5 : .58);
+      await sleep(7000);  // 킁이가 그 동 위에 나와 냄새가 오는 쪽을 말하고 들어갈 때까지
     } },
-    { n: 2, t: "앞으로 시간별 냄새 흐름 재생", run: async () => {
-      await click("#play"); await sleep(8000);
-      if (/❚/.test($("#play").textContent)) await click("#play");  // 멈춰 두고 다음 단계로
-      if (APP) await scrollBy(-2000);
+    { n: 2, t: "3D 지도 전체 보기", run: async () => {
+      await click("#homeView"); await sleep(4200);
+      await click("#homeView"); await sleep(1500);
     } },
-    { n: 3, t: "색 단계 · 법 기준 OU", run: async () => {
-      await click("#lgBtn"); await sleep(1200);
-      await point("#lgCard", .5, .6); await sleep(2800);
-      await click("#lgBtn"); await sleep(400);
-    } },
-    { n: 4, t: "지도에서 냄새 난 곳 제보", run: async () => {
+    { n: 3, t: "냄새 난 자리를 지도에서 골라 악취 제보", run: async () => {
       await clickNav("#tabReport, a[data-view=report]");
       await waitFor("#rp [data-k]");
       const mapDoc = () => { const f = $("#map"); return f && f.contentDocument; };
       await waitFor(() => { const d = mapDoc(); const b = d && d.querySelector("#boot"); return d && d.querySelector("canvas") && (!b || !visible(b)); }, 40000);
       await sleep(1500);
-      const canvas = () => mapDoc().querySelector("canvas");
-      await pointerTap(canvas, .56, .55); await sleep(1600);
+      await pointerTap(() => mapDoc().querySelector("canvas"), .56, .55); await sleep(1400);
       await click('#rp [data-t="0"]');
       await click('#rp [data-k="화학약품 냄새"]');
-      await click('#rp [data-p="4"]'); await sleep(900);
+      await click('#rp [data-p="4"]'); await sleep(800);
       await click('#rp [data-r="submit"]');
-      await waitFor(".rpask-go"); await sleep(1400);
+      await waitFor(".rpask-go"); await sleep(1200);
       await click(".rpask-go");
-      await sleep(4200);
     } },
-    { n: 5, t: "22개 동 단계 비교", run: async () => {
-      await clickNav("#tabCompare, a[data-view=compare]");
-      await sleep(2600);
-      await scrollBy(APP ? 500 : 300); await sleep(2200);
-      await scrollBy(-2000); await sleep(600);
-    } },
-    { n: 6, t: "지난 예보 · 실제 센서와 채점", run: async () => {
-      await clickNav("#tabHistory, a[data-view=history]");
-      await sleep(2400);
-      await waitFor("[data-day]", 10000);
-      await opt(click("[data-wk='1']")); await sleep(1600);
-      await opt(click("[data-day='3']")); await sleep(2000);
-      await opt(click("[data-hour='22']")); await sleep(2600);
-      await sleep(1500);
+    { n: 4, t: "제보가 지도에 반영되고 킁이가 튀어나옴", run: async () => {
+      await sleep(1200);
+      const m = $("#map"); if (m) await reveal(m);
+      await sleep(5000);  // 킁이가 튀어나와 후~ 불며 냄새 색이 퍼질 때까지
     } },
   ];
   const OFFICER = [
-    { n: 1, t: "실시간 악취 현황 · 동별 단계", run: async () => {
-      await go("public.html");
-      await waitFor(".kpi"); await sleep(1500);
-      await point(() => [...D().querySelectorAll(".kpi[data-k]")].pop()); await sleep(1600);  // 지금 있는 가장 높은 단계 칸
-      await click("[data-gu='서구']"); await sleep(1400);
-      if (!$("tr .rowbtn") && $("#more")) { await click("#more"); await sleep(1400); }  // 바람이 잔잔해 주의할 동이 없으면 전체 동을 펼쳐서
-      await opt(point("tr .rowbtn")); await sleep(1400);
-      await click("[data-acc='1']"); await sleep(1600);
-      await click("[data-acc='0']"); await sleep(1600);
+    { n: 1, t: "배출 변경 시뮬레이션 · 전후 비교", run: async () => {
+      await go("public-sim.html");
+      await waitFor("#saveBtn"); await sleep(2800);
+      await click("button[data-v='315']"); await sleep(1400);
+      await click("button[data-v='1']"); await sleep(1600);
+      await slide("input[type=range][data-j='0']", 20); await sleep(1400);
+      await opt(point("#map_after", .5, .4)); await sleep(2800);
     } },
-    { n: 2, t: "배출 변경 시뮬레이션 · 전후 비교", run: async () => {
-      await click('.tabnav a[aria-label="시뮬레이션"]'); await sleep(700);
-      await clickNav('#ssubnav a[href="public-sim.html"]');
-      await waitFor("#saveBtn"); await sleep(3500);
-      await click("button[data-v='315']"); await sleep(1500);
-      await click("button[data-v='1']"); await sleep(1800);
-      await slide("input[type=range][data-j='0']", 20); await sleep(1500);
-      await opt(point("#map_after", .5, .4)); await sleep(3000);
-    } },
-    { n: 3, t: "리포트 작성 · 기간 · 범위 선택", run: async () => {
-      if (!$("#rsubnav")) await go("public-sim.html");
+    { n: 2, t: "리포트 작성 · 일주일(12/17~12/23) · 서구", run: async () => {
       await click('.tabnav a[aria-label="리포트"]'); await sleep(700);
       await clickNav('#rsubnav a[href*="rsub=make"]');
       await waitFor("[data-act='make']"); await sleep(1200);  // 달력이 다 그려지기 전에 누르면 시작일이 빠짐
-      for (let i = 0; i < 2; i++) {  // 달력은 누를 때마다 시작일 · 종료일을 번갈아 받음: 12/14 ~ 12/17이 안 잡혔으면 한 번 더
-        await click("[data-day='2026-12-14']"); await sleep(600);
-        await click("[data-day='2026-12-17']"); await sleep(1000);
-        if ($("[data-day='2026-12-15']")?.getAttribute("aria-pressed") === "true") break;
+      for (let i = 0; i < 2; i++) {  // 달력은 누를 때마다 시작일 · 종료일을 번갈아 받음: 안 잡혔으면 한 번 더
+        await click("[data-day='2026-12-17']"); await sleep(600);
+        await click("[data-day='2026-12-23']"); await sleep(900);
+        if ($("[data-day='2026-12-20']")?.getAttribute("aria-pressed") === "true") break;
       }
-      await click("[data-rgu='서구']"); await sleep(1200);
-      await type("#rTitle", "서구 주간 악취 현황"); await sleep(800);
+      await click("[data-rgu='서구']"); await sleep(1000);
+      await type("#rTitle", "서구 주간 악취 현황"); await sleep(700);
       await click("[data-act='make']");
-      await sleep(9000);
-      await scrollBy(500); await sleep(2500);
+    } },
+    { n: 3, t: "완성된 일주일 리포트 확인", run: async () => {
+      await waitFor("#doc .sec", 60000);  // 집계 · 글 작성이 끝나 리포트가 뜰 때까지
+      // 리포트 글이 한 줄씩 써지는 동안 쓰는 줄을 따라 내려간다
+      for (let t = 0; t < 40 && ($("#doc li.typing") || $("#doc .sec.pend")); t++) {
+        const li = $("#doc li.typing"); if (li) await reveal(li);
+        await sleep(700);
+      }
+      await sleep(1800);
+      await scrollBy(450); await sleep(2600);
+      await opt(reveal($("#doc"))); $("#doc") && $("#doc").scrollIntoView({ block: "start", behavior: "smooth" }); await sleep(2200);  // 리포트 맨 위(제목 · 기간)로 돌아와 마침
     } },
   ];
   const ADMIN = [
-    { n: 1, t: "AI가 판단하지 못한 제보 목록", run: async () => {
+    { n: 1, t: "AI가 알아서 반영한 제보 · 판단 근거", run: async () => {
+      sessionStorage.removeItem("sg-demo-admin");
       await go("admin.html");
-      await waitFor("tr.pick"); await sleep(1800);
-      await click("[data-rf='held']"); await sleep(2400);
+      await waitFor("tr.pick"); await sleep(1600);
+      await click("[data-rf='applied']"); await sleep(1400);
+      await clickNav("tr.pick[data-go='9001']");
+      await sleep(2200); await scrollBy(300); await sleep(2400);
     } },
-    { n: 2, t: "제보 상세 · AI 판단 · 처리 단계", run: async () => {
-      await clickNav("tr.pick[data-go]");
-      await sleep(2500);
-      await scrollBy(320); await sleep(2600);
-      await scrollBy(-2000); await sleep(800);
+    { n: 2, t: "AI가 보류한 제보를 관리자가 직접 반영", run: async () => {
+      await go("admin.html"); await waitFor("tr.pick"); await sleep(900);
+      await click("[data-rf='held']"); await sleep(1400);
+      await clickNav("tr.pick[data-go='9004']");
+      await sleep(1800);
+      await point(".act, [data-do='apply']"); await sleep(1200);
+      await click("[data-do='apply']"); await sleep(2400);
     } },
-    { n: 3, t: "리포트 이용 현황", run: async () => {
-      await clickNav('#nav a[href="admin-usage.html"], a[href="admin-usage.html"]');
-      await sleep(3600);
+    { n: 3, t: "근거가 맞지 않는 제보 거절", run: async () => {
+      await go("admin.html"); await waitFor("tr.pick"); await sleep(900);
+      await click("[data-rf='held']"); await sleep(1400);
+      await clickNav("tr.pick[data-go='9007']");
+      await sleep(1600);
+      await click("[data-tab='dismiss']"); await sleep(900);
+      await choose("#reason", () => [...$("#reason").options].find(o => o.value).value);
+      await click("[data-do='dismiss']"); await sleep(2400);
     } },
-    { n: 4, t: "구청 계정 · 서비스 상태", run: async () => {
-      await clickNav('#nav a[href="admin-service.html"], a[href="admin-service.html"]');
-      await sleep(4200);
-      await scrollBy(400); await sleep(2400);
+    { n: 4, t: "처리 결과가 목록에 반영됨", run: async () => {
+      await go("admin.html"); await waitFor("tr.pick"); await sleep(1500);
+      await click("[data-rf='dismissed']"); await sleep(1800);
+      await click("[data-rf='applied']"); await sleep(2200);
     } },
   ];
   const STEPS = { web: RESIDENT, app: RESIDENT, officer: OFFICER, admin: ADMIN }[ROLE];
@@ -298,14 +293,14 @@
       }
       await sleep(1500, g);
       // 처음부터: 시계·가짜 자료를 새로
-      sessionStorage.removeItem("sg-demo-clock");
+      sessionStorage.removeItem("sg-demo-clock"); sessionStorage.removeItem("sg-demo-admin");
       veil.classList.remove("off"); cur.classList.remove("on"); await sleep(500, g);
       run(0);
     } catch (e) { if (!(e instanceof Stop)) console.error(e); }
   }
 
   // +from3: 3단계부터 재생(확인용)
-  const start = () => { sessionStorage.removeItem("sg-demo-clock"); if (has("autoplay")) run(Math.max(0, (+(tokens.find(t => /^from\d$/.test(t)) || "from1").slice(4)) - 1)); else { go(HOME).then(() => veil.classList.add("off")); } };
+  const start = () => { sessionStorage.removeItem("sg-demo-clock"); sessionStorage.removeItem("sg-demo-admin"); if (has("autoplay")) run(Math.max(0, (+(tokens.find(t => /^from\d$/.test(t)) || "from1").slice(4)) - 1)); else { go(HOME).then(() => veil.classList.add("off")); } };
   if (has("sync") && window.parent !== window) {
     window.addEventListener("message", e => { if (e.data && e.data.type === "demo-start" && !playing) start(); });
     window.parent.postMessage({ type: "demo-ready" }, "*");

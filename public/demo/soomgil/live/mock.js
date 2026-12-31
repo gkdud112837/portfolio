@@ -72,7 +72,7 @@
 
   function report(body) {
     const t = now(), zid = body.zone_id;
-    const people = (reportCount[zid] || 0) + 1; reportCount[zid] = people;
+    const people = Math.max(3, (reportCount[zid] || 0) + 1); reportCount[zid] = people;  // 시연: 제보가 바로 반영되는 장면(킁이가 후~ 부는 장면)을 보여 준다
     const r = { id: 9100 + myReports.length, zone_id: zid, smell: body.smell, strength: body.strength, forecast_risk: 2,
       occurred_at: iso(t - (body.minutes_ago || 0) * 60e3), created_at: iso(t), updated_at: iso(t), status: people >= 3 ? "applied" : "pending",
       handled_by: people >= 3 ? "auto" : null, handled_at: people >= 3 ? iso(t) : null, handle_note: null, reason_code: null, wind: null,
@@ -114,6 +114,7 @@
     return { id: "demo-rep-" + Date.now(), kind: "current", mine: true, created_at: at, period_start: b.start + "T00:00:00+09:00", period_end: b.end + "T23:59:59+09:00", stats, content: null, has_virtual: false };
   }
 
+  const handled = () => { try { return JSON.parse(sessionStorage.getItem("sg-demo-admin") || "{}"); } catch { return {}; } };
   const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { "Content-Type": "application/json" } });
   const body = init => { try { return init && init.body ? JSON.parse(init.body) : {}; } catch { return {}; } };
 
@@ -148,11 +149,13 @@
     if (k === "POST /api/officer/reports") { await wait(2500); return json(await officerReport(body(init))); }
     if (path.startsWith("/api/officer/reports/")) return json({ ok: true });
     if (path === "/api/admin/me") return json({ ok: true });
-    if (k === "GET /api/admin/reports") return json(await fixture("admin_reports.json"));
+    if (k === "GET /api/admin/reports") { const a = await fixture("admin_reports.json"); a.reports.forEach(r => Object.assign(r, handled()[r.id] || {})); return json(a); }
     if (k === "POST /api/admin/reports/handle") {
       const b = body(init), all = (await fixture("admin_reports.json")).reports;
       const status = { apply: "applied", dismiss: "dismissed", restore: "pending", withdraw: "dismissed" }[b.action] || "pending";
-      all.filter(r => (b.ids || []).includes(r.id)).forEach(r => Object.assign(r, { status, handled_by: "admin", handled_at: iso(now()), handle_note: b.note || null, reason_code: b.reason || null }));
+      const h = handled();
+      all.filter(r => (b.ids || []).includes(r.id)).forEach(r => { h[r.id] = { status, handled_by: "admin", handled_at: iso(now()), handle_note: b.note || null, reason_code: b.reason || null }; Object.assign(r, h[r.id]); });
+      sessionStorage.setItem("sg-demo-admin", JSON.stringify(h));  // 목록 · 상세 화면을 오가도 처리한 결과가 남게
       return json({ handled: (b.ids || []).length, status });
     }
     if (path === "/api/admin/usage") return json(await fixture("admin_usage.json"));

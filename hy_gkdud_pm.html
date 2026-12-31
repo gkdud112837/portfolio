@@ -3017,9 +3017,9 @@ a.role-node { display:block; text-decoration:none; }
           </div>
           <div class="laptop-wrap">
             <div class="laptop-frame">
-              <div class="laptop-bar duo-bar"><b>주민 웹</b><span>악취 예보 · 킁이 원인 안내 · 동네별 비교 · 동네 상세</span></div>
-              <div class="laptop-screen" style="aspect-ratio:1280/603">
-                <div class="demo-embed" data-demo data-unload data-src="public/demo/soomgil/video/web.webm" data-w="1280" data-h="603">
+              <div class="laptop-bar duo-bar"><b>주민 웹</b><span>3D 지도 · 킁이 안내 · 전체 보기 · 악취 제보 반영</span></div>
+              <div class="laptop-screen">
+                <div class="demo-embed" data-demo data-unload data-src="public/demo/soomgil/live/demo.html#web+autoplay+kiosk" data-w="1280" data-h="800">
                   <div class="demo-embed__scaler"></div>
                   <div class="demo-embed__shield" aria-hidden="true"></div>
                 </div>
@@ -3028,9 +3028,9 @@ a.role-node { display:block; text-decoration:none; }
           </div>
           <div class="laptop-wrap">
             <div class="laptop-frame">
-              <div class="laptop-bar duo-bar"><b>숨길 관리자 화면</b><span>AI가 판단하지 못한 제보 · 이용 현황 · 서비스 상태</span></div>
+              <div class="laptop-bar duo-bar"><b>숨길 관리자 화면</b><span>AI 자동 반영 · 보류 제보 직접 반영 · 제보 거절</span></div>
               <div class="laptop-screen">
-                <div class="demo-embed" data-demo data-unload data-src="public/demo/soomgil/video/admin.webm" data-w="1280" data-h="800">
+                <div class="demo-embed" data-demo data-unload data-src="public/demo/soomgil/live/demo.html#admin+autoplay+kiosk" data-w="1280" data-h="800">
                   <div class="demo-embed__scaler"></div>
                   <div class="demo-embed__shield" aria-hidden="true"></div>
                 </div>
@@ -3039,16 +3039,16 @@ a.role-node { display:block; text-decoration:none; }
           </div>
           <div class="laptop-wrap">
             <div class="laptop-frame">
-              <div class="laptop-bar duo-bar"><b>구청 담당자 화면</b><span>실시간 악취 현황 · 배출 변경 시뮬레이션 · 리포트</span></div>
+              <div class="laptop-bar duo-bar"><b>구청 담당자 화면</b><span>배출 변경 시뮬레이션 · 일주일 리포트 작성</span></div>
               <div class="laptop-screen">
-                <div class="demo-embed" data-demo data-unload data-src="public/demo/soomgil/video/officer.webm" data-w="1280" data-h="800">
+                <div class="demo-embed" data-demo data-unload data-src="public/demo/soomgil/live/demo.html#officer+autoplay+kiosk" data-w="1280" data-h="800">
                   <div class="demo-embed__scaler"></div>
                   <div class="demo-embed__shield" aria-hidden="true"></div>
                 </div>
               </div>
             </div>
           </div>
-          <div class="soomgil-multi"><button type="button" class="duo-expand" data-dual-expand data-w="1280" data-h="800" data-dual-frames='[["public/demo/soomgil/video/web.webm","주민 웹"],["public/demo/soomgil/video/admin.webm","숨길 관리자 화면"],["public/demo/soomgil/video/officer.webm","구청 담당자 화면"]]' data-expand-title="숨길 · 주민 / 관리자 / 구청 화면 동시 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>세 화면 동시에 전체보기</button></div>
+          <div class="soomgil-multi"><button type="button" class="duo-expand" data-dual-expand data-w="1280" data-h="800" data-dual-frames='[["public/demo/soomgil/live/demo.html#web+autoplay+kiosk","주민 웹"],["public/demo/soomgil/live/demo.html#admin+autoplay+kiosk","숨길 관리자 화면"],["public/demo/soomgil/live/demo.html#officer+autoplay+kiosk","구청 담당자 화면"]]' data-expand-title="숨길 · 주민 / 관리자 / 구청 화면 동시 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>세 화면 동시에 전체보기</button></div>
           <div class="cover-sub">주민 앱 · 안드로이드</div>
           <div class="phone-wrap phone-wrap--bare">
             <div class="phone-shell" aria-hidden="true"></div>
@@ -3876,8 +3876,7 @@ document.querySelectorAll('[data-demo]').forEach((host) => {
 let lightboxCleanup = null;
 /* 숨길 데모는 서버(http)에서만 돎: 파일(file://)로 열었으면 녹화 영상으로 대신 보여 줌. 카드 · 전체보기 모두 이걸로 만든다 */
 function demoFrame(src) {
-  // 주민 웹 · 관리자 · 구청 담당자 화면은 실제 화면 녹화 영상(.webm)을 늘 씀 (라이브 데모는 느리고 중간에 끊겼음)
-  const sg = /\.webm$/.test(src) ? [0, src.match(/(\w+)\.webm$/)[1]] : location.protocol === 'file:' && src.match(/soomgil\/live\/demo\.html#(\w+)/);
+  const sg = location.protocol === 'file:' && src.match(/soomgil\/live\/demo\.html#(\w+)/);
   if (!sg) { const f = document.createElement('iframe'); f.src = src; return f; }
   const v = document.createElement('video');
   Object.assign(v, { src: `public/demo/soomgil/video/${sg[1]}.webm`, autoplay: true, muted: true, loop: true, playsInline: true });
@@ -4172,6 +4171,9 @@ window.addEventListener('message', (e) => {
   const LINE = 0.95, MAX = Infinity;  // 책상 아래끝이 화면 95% 높이를 넘으면 막음, 물건을 누를 때까지 계속
   let jump = 0;  // 메뉴 · 링크로 이동할 때는 안 막음
   document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('a[href^="#"]')) jump = Date.now(); }, true);
+  let userAt = 0;  // 사람이 직접 스크롤한 때만 붙잡음 (프로젝트 링크 · 페이지가 스스로 옮기는 스크롤은 그대로)
+  ['wheel', 'touchmove', 'keydown'].forEach((t) => addEventListener(t, () => { userAt = Date.now(); }, { capture: true, passive: true }));
+  addEventListener('hashchange', () => { jump = Date.now(); });
   const atGate = () => { const r = desk.getBoundingClientRect(); return r.bottom > 0 && r.bottom < innerHeight * LINE; };
   const nudge = () => {
     const now = Date.now();
@@ -4189,7 +4191,7 @@ window.addEventListener('message', (e) => {
     if (desk.getBoundingClientRect().bottom < 0) opened = true;  // 한 번 책상 아래로 지나갔으면 다시 올라와도 안 막음
     if (opened || tries >= MAX || !down) return;
     const over = innerHeight * LINE - desk.getBoundingClientRect().bottom;
-    if (over > 0 && over < innerHeight * 2 && Date.now() - jump > 1500) { scrollTo({ top: y - over, behavior: 'instant' }); prevY = y - over; nudge(); }
+    if (over > 0 && over < innerHeight * 2 && Date.now() - jump > 1500 && Date.now() - userAt < 1200) { scrollTo({ top: y - over, behavior: 'instant' }); prevY = y - over; nudge(); }
   }, { passive: true });
   const block = (e) => {
     if (opened || tries >= MAX || !atGate() || (e.target.closest && e.target.closest('#lightbox,.xp-page'))) return;
