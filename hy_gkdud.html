@@ -1914,6 +1914,28 @@ header { background:rgba(255,255,255,.38); border-bottom:1px solid var(--glass-l
 /* 책상: 물건을 누르면 바로 아래에 그 분야 내용이 펼쳐짐 (같은 물건을 다시 누르면 접힘) */
 .desk-hot.is-on{background:radial-gradient(closest-side,rgba(255,255,255,.55),rgba(255,255,255,0))}
 .desk-hot.is-on span{background:#101522;color:#fff}
+/* 책상 물건: 그림에서 오린 물건을 위에 겹쳐, 마우스를 올리거나 고르면 바닥 기준으로 살짝 커짐 (아래로 원본이 비치지 않게 위치 이동 없이 확대만) */
+.desk-item{position:absolute;height:auto;pointer-events:none;transform-origin:50% 100%;transition:transform .35s cubic-bezier(.34,1.56,.64,1),filter .35s ease}
+.desk-hot:hover,.desk-hot.is-on{background:transparent}
+.desk-hot:focus-visible{background:transparent;outline:3px solid var(--violet);outline-offset:2px}
+.desk:has(.desk-hot[data-track="pm"]:is(:hover,:focus-visible)) .desk-item[data-item="pm"],
+.desk:has(.desk-hot[data-track="web"]:is(:hover,:focus-visible)) .desk-item[data-item="web"],
+.desk:has(.desk-hot[data-track="mobile"]:is(:hover,:focus-visible)) .desk-item[data-item="mobile"],
+.desk:has(.desk-hot[data-track="ai"]:is(:hover,:focus-visible)) .desk-item[data-item="ai"]{animation:none;transform:scale(1.1);filter:drop-shadow(0 16px 18px rgba(40,50,110,.30))}
+.desk:has(.desk-hot[data-track="pm"].is-on) .desk-item[data-item="pm"],
+.desk:has(.desk-hot[data-track="web"].is-on) .desk-item[data-item="web"],
+.desk:has(.desk-hot[data-track="mobile"].is-on) .desk-item[data-item="mobile"],
+.desk:has(.desk-hot[data-track="ai"].is-on) .desk-item[data-item="ai"]{animation:none;transform:scale(1.06);filter:drop-shadow(0 12px 14px rgba(40,50,110,.26))}
+/* 책상이 보이면 물건이 차례로 통통 튐 (누르기 전까지 5초마다 반복) */
+@keyframes desk-hop{0%,14%,100%{transform:none}5%{transform:scale(1.12)}9%{transform:scale(.97)}}
+@keyframes desk-tag{0%,14%,100%{box-shadow:0 6px 16px rgba(40,50,110,.18)}5%{box-shadow:0 0 0 6px rgba(107,92,255,.25),0 6px 16px rgba(40,50,110,.18)}}
+.desk.desk--hint .desk-item{animation:desk-hop 5s ease-in-out infinite}
+.desk.desk--hint .desk-hot span{animation:desk-tag 5s ease-in-out infinite}
+.desk.desk--hint .desk-item[data-item="web"],.desk.desk--hint .desk-hot[data-track="web"] span{animation-delay:.18s}
+.desk.desk--hint .desk-item[data-item="mobile"],.desk.desk--hint .desk-hot[data-track="mobile"] span{animation-delay:.36s}
+.desk.desk--hint .desk-item[data-item="ai"],.desk.desk--hint .desk-hot[data-track="ai"] span{animation-delay:.54s}
+.desk.desk--hint:has(.desk-hot:is(:hover,:focus-visible)) .desk-item,.desk.desk--hint:has(.desk-hot:is(:hover,:focus-visible)) .desk-hot span{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.desk.desk--hint .desk-item,.desk.desk--hint .desk-hot span{animation:none}.desk-item{transition:none}}
 .desk-panel{margin:18px 0 8px;padding:8px clamp(20px,3vw,40px) 4px;border-radius:28px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.8);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);animation:deskIn .35s ease}
 .desk-panel[hidden]{display:none}
 .xs-stat b{word-break:keep-all}
@@ -2513,7 +2535,7 @@ a.role-node { display:block; text-decoration:none; }
         </article>
         <article class="review-card">
           <div class="review-head"><span class="review-no">02</span><b>진행 상황을 먼저 공유함</b></div>
-          <p>자리 비울 때 공유 · 지각 안 하기 · 데일리 스크럼으로 진행도와 당일 계획을 공유<br>할 일은 Jira로 잘게 나눔<br>숨길에서는 팀장으로 데일리 스크럼 · Git 커밋 컨벤션 · 슬랙 기록 방식을 정해 운영함</p>
+          <p>데일리 스크럼으로 진행도와 당일 계획을 공유<br>할 일은 Jira로 잘게 나눔<br>숨길에서는 팀장으로 데일리 스크럼 · Git 커밋 컨벤션 · 슬랙 기록 방식을 정해 운영함</p>
         </article>
         <article class="review-card">
           <div class="review-head"><span class="review-no">03</span><b>의견을 정리해 결정으로 이끎</b></div>
@@ -2537,6 +2559,10 @@ a.role-node { display:block; text-decoration:none; }
     <div class="exp-hub" id="expHub">
       <div class="desk">
         <img src="public/exp/desk.webp" alt="기획서 · 컴퓨터 · 휴대폰 · 인형이 놓인 책상" width="1348" height="888">
+        <img class="desk-item" data-item="pm" src="public/exp/items/pm.webp" alt="" aria-hidden="true" style="left:12.02%;top:45.61%;width:24.18%">
+        <img class="desk-item" data-item="web" src="public/exp/items/web.webp" alt="" aria-hidden="true" style="left:31.31%;top:10.36%;width:30.64%">
+        <img class="desk-item" data-item="mobile" src="public/exp/items/mobile.webp" alt="" aria-hidden="true" style="left:61.05%;top:25.45%;width:10.39%">
+        <img class="desk-item" data-item="ai" src="public/exp/items/ai.webp" alt="" aria-hidden="true" style="left:71.59%;top:17.34%;width:19.29%">
         <button type="button" class="desk-hot" aria-expanded="false" data-track="pm" style="left:12.2%;top:46.2%;width:24.3%;height:26.4%" aria-label="기획서: 기획 경험 보기"><span>기획</span></button>
         <button type="button" class="desk-hot" aria-expanded="false" data-track="web" style="left:31.4%;top:10.2%;width:30.5%;height:42.5%" aria-label="컴퓨터: 웹 경험 보기"><span>웹</span></button>
         <button type="button" class="desk-hot" aria-expanded="false" data-track="mobile" style="left:61.5%;top:25.7%;width:9.5%;height:28.8%" aria-label="휴대폰: 모바일 경험 보기"><span>모바일</span></button>
@@ -4086,7 +4112,14 @@ window.addEventListener('message', (e) => {
   const hots = Array.from(document.querySelectorAll('.desk-hot'));
   const panels = Array.from(document.querySelectorAll('.desk-panel'));
   if (!hots.length) return;
+  const desk = hots[0].closest('.desk');
+  /* 책상이 화면에 들어오면 물건이 차례로 튀는 힌트 시작, 하나라도 누르면 멈춤 */
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { desk.classList.add('desk--hint'); io.disconnect(); } }, { threshold: 0.5 });
+    io.observe(desk);
+  }
   hots.forEach((b) => b.addEventListener('click', () => {
+    desk.classList.remove('desk--hint');
     const on = !b.classList.contains('is-on');
     hots.forEach((h) => { h.classList.toggle('is-on', on && h === b); h.setAttribute('aria-expanded', String(on && h === b)); });
     panels.forEach((p) => { p.hidden = !(on && p.dataset.page === b.dataset.track); });
